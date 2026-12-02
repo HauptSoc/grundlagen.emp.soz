@@ -1135,14 +1135,14 @@
     "href": "slides/05-Skalierung.html#guttman-skalierung",
     "title": "Unterscheiden: Skalierung",
     "section": "Guttman-Skalierung",
-    "text": "Guttman-Skalierung\n\n\n\n\n\nLouis E. Guttman (1916-1987)\n\n\n\nEin weiteres Verfahren zur Erfassung latenter Eigenschaften wurde von Louis E. Guttman entwickelt.\nDiese Art der Skalierung setzt voraus, dass die latente Eigenschaft Ausprägungen (in überschauberer Anzahl) hat, die streng hierarchisch geordnet sind."
+    "text": "Guttman-Skalierung\n\n\n\n\n\nLouis E. Guttman (1916-1987)\n\n\n\nAuch Louis E. Guttman entwickelte ein Verfahren zur Erfassung latenter Eigenschaften.\nDiese Art der Skalierung setzt voraus, dass die latente Eigenschaft Ausprägungen (in überschauberer Anzahl) hat, die streng hierarchisch geordnet sind und sich perfekt trennscharf verhalten."
   },
   {
     "objectID": "slides/05-Skalierung.html#guttman-skalierung-1",
     "href": "slides/05-Skalierung.html#guttman-skalierung-1",
     "title": "Unterscheiden: Skalierung",
     "section": "Guttman-Skalierung",
-    "text": "Guttman-Skalierung\n\nEntwickle eine Liste von Items, die alle Ausprägungen des Merkmals erfassen. Die Items müssen sich streng nach der Hierarchie der Ausprägungen sortieren lassen (z.B.: von nicht hilfsbedürftig bis stark hilfsbedürftig) und dürfen sich nicht überschneiden.\nLege die Liste Personen vor, die binär reagieren müssen: z.B.: ablehnen oder zustimmen / lösen oder nicht lösen.\nDie Anzahl aller positiven Reaktionen pro Person bildet eine Rangfolge, die die Ausprägung der latenten Eigenschaft wiedergibt."
+    "text": "Guttman-Skalierung\n\nEntwickle eine Liste von Items, die alle Ausprägungen des Merkmals erfassen. Die Items müssen sich streng nach der Hierarchie der Ausprägungen sortieren lassen (z.B.: von gelegentlichen Sorgen bis zu Sorgen, die den Alltag bestimmen) und dürfen sich nicht überschneiden.\nLege die Liste Personen vor, die binär reagieren müssen: z.B.: ablehnen oder zustimmen / lösen oder nicht lösen.\nDie Anzahl aller positiven Reaktionen pro Person bildet eine Rangfolge, die die Ausprägung der latenten Eigenschaft wiedergibt."
   },
   {
     "objectID": "slides/05-Skalierung.html#guttman-skalierung-antisemitismus",
@@ -1170,7 +1170,7 @@
     "href": "slides/05-Skalierung.html#likert-skalierung",
     "title": "Unterscheiden: Skalierung",
     "section": "Likert-Skalierung",
-    "text": "Likert-Skalierung\n\n\n\nRensis Likert (1903-1981)\n\nDie von Louis Thurstone oder Louis Guttman entwickelten Skalierungen nutzen die Unterschiedlichkeit der Items (über Scores oder ihre Position in einer Ausprägungshierachie) um Unterschiede der Ausprägungen zu erfassen. Das ist allerdings nicht immer praktikabel. Thurstone-Skalierungen können darüber hinaus sehr aufwändig und teuer sein.\nRensis Likert entwickelte eine Alternative, die besonders (aber nicht nur!) über die Antwortkategorien der Items die Unterschiedlichkeit von latenten Ausprägungen erfassen soll.\nDiese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durch ihre Reaktionen konsitent in Bezug auf eine Eigenschaft zu positionieren."
+    "text": "Likert-Skalierung\n\n\n\nRensis Likert (1903-1981)\n\nRensis Likert entwickelte ein Verfahren, das besonders (aber nicht nur!) über die Antwortkategorien der Items Unterschiede in den latenten Ausprägungen erfassen soll.\nDiese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durch ihre Reaktionen konsistent in Bezug auf eine Eigenschaft zu positionieren."
   },
   {
     "objectID": "slides/05-Skalierung.html#likert-skalierung-1",
@@ -8892,5 +8892,341 @@
     "title": "Test: Mittelwert, Varianz, Standardabweichung",
     "section": "Standardabweichung",
     "text": "Standardabweichung"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung",
+    "href": "slides/05-Skalierung.html#rasch-skalierung",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung",
+    "text": "Rasch-Skalierung\n\n\nGeorg Rasch (1901-1980)\n\nDas einfachste Modell der Item-Response-Theorie geht auf den dänischen Mathematiker Georg Rasch zurück. Er formulierte es 1960 zunächst für Intelligenz- und Leistungstests.\nDas Rasch-Modell ist ein “Ein-Parameter-Model”: Je Item wird nur die Schwierigkeit geschätzt, die Trennschärfe ist für alle Items gleich, es gibt nur binäre Reaktionsmöglichkeiten (ja/nein; falsch/richtig)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-grundidee",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-grundidee",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Grundidee",
+    "text": "Rasch-Skalierung: Grundidee\n\nDie Wahrscheinlichkeit einer positiven Reaktion hängt von zwei Parametern ab: der Ausprägung der Person (\\(\\theta\\)) und der Schwierigkeit des Items (\\(\\beta\\)).\nPersonen und Items liegen auf derselben Skala, gemessen in Logits.\nLiegt die Ausprägung einer Person über der Schwierigkeit eines Items, ist eine positive Reaktion wahrscheinlicher als eine negative und umgekehrt."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-das-modell",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-das-modell",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Das Modell",
+    "text": "Rasch-Skalierung: Das Modell\n\\[P(X_{vi} = 1 \\mid \\theta_v, \\beta_i) = \\frac{e^{\\theta_v - \\beta_i}}{1 + e^{\\theta_v - \\beta_i}}\\]\n\n\\(X_{vi}\\): Reaktion der Person \\(v\\) auf Item \\(i\\) (1 = Zustimmung, 0 = keine Zustimmung)\n\\(\\theta_v\\): Neurotizismus der Person \\(v\\)\n\\(\\beta_i\\): Schwierigkeit (bzw. Zustimmungsschwelle) von Item \\(i\\)"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-item-charakteristik",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-item-charakteristik",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Item-Charakteristik",
+    "text": "Rasch-Skalierung: Item-Charakteristik\n\n\n\n\n\n\n\n\nFigure 2: Wahrscheinlichkeit der Zustimmung in Abhängigkeit von Neurotizismus für drei dichotomisierte B5T-Items mit unterschiedlicher Schwierigkeit (Werte zur Veranschaulichung gewählt)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-rechenbeispiel",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-rechenbeispiel",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Rechenbeispiel",
+    "text": "Rasch-Skalierung: Rechenbeispiel\nEine Person mit \\(\\theta = 0{,}5\\) beantwortet zwei Items:\n\n“Ich grübele viel über meine Zukunft nach.” (\\(\\beta = -1\\)): \\(P = e^{1{,}5} / (1 + e^{1{,}5}) \\approx 0{,}82\\)\n“Ich bin oft ohne Grund traurig.” (\\(\\beta = 1\\)): \\(P = e^{-0{,}5} / (1 + e^{-0{,}5}) \\approx 0{,}38\\)\n\nDie Reaktion ist also weder sicher noch ausgeschlossen. Ihre Wahrscheinlichkeit hängt vom Abstand zwischen Person und Item ab."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-annahmen",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-annahmen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Annahmen",
+    "text": "Rasch-Skalierung: Annahmen\nZusätzlich zu den allgemeinen IRT-Annahmen gelten im Rasch-Modell:\n\nGleiche Steigung der Kennlinien: Alle Items trennen gleich stark zwischen Ausprägungen und unterscheiden sich nur in ihrer Schwierigkeit.\nBinäre Reaktionen: Das Grundmodell kennt nur zwei Antwortkategorien. Erweiterungen wie das Partial-Credit-Modell erlauben mehrstufige Antworten."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-rohscore-und-objektivität",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-rohscore-und-objektivität",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Rohscore und Objektivität",
+    "text": "Rasch-Skalierung: Rohscore und Objektivität\n\nDie Summe der positiven Reaktionen einer Person ist im Rasch-Modell eine suffiziente Statistik: Sie enthält die gesamte Information der Daten über die Ausprägung der Person.\nPersonen mit gleichem Rohscore werden daher gleich eingeordnet, unabhängig davon, welchen Items sie zugestimmt haben.\nSpezifische Objektivität: Der Vergleich zweier Personen hängt nicht von den verwendeten Items ab, der Vergleich zweier Items nicht von den befragten Personen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-vorgehen",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-vorgehen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Vorgehen",
+    "text": "Rasch-Skalierung: Vorgehen\n\nItempool anlegen und binäre Reaktionen erheben (bei uns: B5T-Antworten dichotomisieren).\nModell schätzen: Item-Schwierigkeiten \\(\\beta_i\\) und Personen-Ausprägungen \\(\\theta_v\\) liegen danach auf einer gemeinsamen Skala.\nItems mit schlechter Passung ausschließen oder überarbeiten.\nPersonen auf der Skala positionieren und Items über ihre Schwierigkeit ordnen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-vs.-guttman",
+    "href": "slides/05-Skalierung.html#rasch-vs.-guttman",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch vs. Guttman",
+    "text": "Rasch vs. Guttman\n\nGuttman verlangt eine deterministische Ordnung: Wer ein schweres Item bejaht, bejaht auch alle leichteren.\nRasch behandelt Abweichungen von dieser Reihenfolge probabilistisch. Sie sind möglich, aber umso unwahrscheinlicher, je größer der Abstand zwischen Person und Item ist.\nBei Guttman wird die Güte über den Reproduzierbarkeitskoeffizienten beurteilt (Faustregel: CR ≥ 0,90), bei Rasch über die statistische Modellpassung."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#rasch-skalierung-grenzen",
+    "href": "slides/05-Skalierung.html#rasch-skalierung-grenzen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Rasch-Skalierung: Grenzen",
+    "text": "Rasch-Skalierung: Grenzen\n\nDie Passung ist eine Annahme, die geprüft werden muss. Passen die Daten nicht zum Modell, sind die Ergebnisse nicht interpretierbar.\nDie Annahme der Eindimensionalität ist in Befragungen oft nur näherungsweise erfüllt.\nDie Schätzung benötigt in der Regel größere Stichproben als einfache Summenscores. Mit einer Vorlesungsstichprobe sind die Schätzungen entsprechend unsicher."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#item-response-theorie-grundidee",
+    "href": "slides/05-Skalierung.html#item-response-theorie-grundidee",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Item-Response-Theorie: Grundidee",
+    "text": "Item-Response-Theorie: Grundidee\n\n\n\n\n\n\n\n\n\n\nFigure 1: Wahrscheinlichkeit jeder Antwortkategorie in Abhängigkeit von Neurotizismus für das B5T-Item „Ich mache mir oft unnütze Sorgen.“ Die Parameter sind zur Veranschaulichung gewählt.\n\n\n\n\n\n\n\nDie Ausprägung einer Person in der latenten Eigenschaft \\(\\theta\\) (hier: Neurotizismus) bestimmt, wie wahrscheinlich eine bestimmte Reaktion auf ein Item ist.\nFür jedes Item beschreibt eine Itemkennlinie (engl. item characteristic curve), wie sich diese Wahrscheinlichkeit mit \\(\\theta\\) verändert.\nEin Modell schätzt diese Veränderungen (gemeinsam mit den Personenausprägungen). Dadurch erkennen wir, ob wir Items verwenden, die zu einseitig “oben”, “mittig”, oder “unten” auf latenten Eigenschaft liegen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#item-response-theorie-parameter-der-kennlinie",
+    "href": "slides/05-Skalierung.html#item-response-theorie-parameter-der-kennlinie",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Item-Response-Theorie: Parameter der Kennlinie",
+    "text": "Item-Response-Theorie: Parameter der Kennlinie\nDie Itemparameter sind die Bausteine der rechten Seite \\(f_i(\\theta_v)\\):\n\n\n\n\n\n\n\n\n\nParameter\nin der Formel\nBedeutung\nModelle\n\n\n\n\nSchwierigkeit \\(\\beta_i\\)\n\\(\\theta_v - \\beta_i\\)\nLage: Ausprägung, bei der die Wahrscheinlichkeit 0,5 erreicht (ohne Ratepegel)\n1PL, 2PL, 3PL\n\n\nTrennschärfe \\(\\alpha_i\\)\n\\(\\alpha_i(\\theta_v - \\beta_i)\\)\nSteigung der Kennlinie an dieser Stelle\n2PL, 3PL\n\n\nRatepegel \\(\\gamma_i\\)\n\\(\\gamma_i + (1-\\gamma_i) \\cdot \\dots\\)\nUntergrenze, die auch Personen mit sehr niedriger Ausprägung erreichen\n3PL\n\n\nSchwellen \\(\\delta_{ik}\\)\n\\(\\theta_v - \\delta_{ik}\\)\nbei mehrstufigen Items: eine Lage je Grenze zwischen zwei Kategorien\nPCM, GRM\n\n\n\nDie Modelle unterscheiden sich darin, welche Parameter frei geschätzt werden. Im 1PL-Modell (Rasch) ist nur \\(\\beta_i\\) je Item frei, die Trennschärfe ist für alle Items gleich. Bei Persönlichkeitsitems spricht man statt von “Schwierigkeit” auch von der Zustimmungsschwelle."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#item-response-theorie-itemkennlinien",
+    "href": "slides/05-Skalierung.html#item-response-theorie-itemkennlinien",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Item-Response-Theorie: Itemkennlinien",
+    "text": "Item-Response-Theorie: Itemkennlinien\nDie Lage (β) verschiebt die Kennlinie, die Steigung (α) bestimmt, wie stark das Item zwischen Ausprägungen trennt, und der Ratepegel (γ) hebt die Untergrenze an.\n\n\n\n\n\n\n\n\nFigure 2: Itemkennlinien dreier Neurotizismus-Items (Zustimmung ja/nein) mit unterschiedlichen, zur Veranschaulichung gewählten Parametern (3PL-Form). Ein Ratepegel kann bei Fragebögen z. B. durch eine allgemeine Zustimmungstendenz entstehen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#item-response-theorie-annahmen",
+    "href": "slides/05-Skalierung.html#item-response-theorie-annahmen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Item-Response-Theorie: Annahmen",
+    "text": "Item-Response-Theorie: Annahmen\n\nEindimensionalität: Alle Items erfassen dieselbe latente Eigenschaft.\nLokale Unabhängigkeit: Bei gegebener Ausprägung hängen die Reaktionen auf verschiedene Items nicht zusammen.\nMonotonie: Mit steigender Ausprägung steigt die Wahrscheinlichkeit einer positiven Reaktion."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#likert-skalierung-in-der-irt-schwellenmodell",
+    "href": "slides/05-Skalierung.html#likert-skalierung-in-der-irt-schwellenmodell",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Likert-Skalierung in der IRT: Schwellenmodell",
+    "text": "Likert-Skalierung in der IRT: Schwellenmodell\n\nDie Antwortkategorien werden durch Schwellen getrennt, z. B. zwischen “trifft eher nicht zu” und “trifft eher zu”.\nIn einem Modell mit diesen Schwellen (=Partial-Credit-Modell) bestimmt jede Schwelle das Verhältnis zweier benachbarter Kategorien:\n\n\\[\\frac{P(X_{vi} = k \\mid \\theta_v)}{P(X_{vi} = k-1 \\mid \\theta_v)} = e^{\\alpha_i(\\theta_v - \\delta_{ik})}\\]\n\nDer Likert-Summenscore unterstellt gleiche Abstände zwischen den Kategorien. Das Modell schätzt die Abstände dagegen aus den Daten und macht die Annahme so überprüfbar."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#guttman-skalierung-in-der-irt-grenzfall",
+    "href": "slides/05-Skalierung.html#guttman-skalierung-in-der-irt-grenzfall",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Guttman-Skalierung in der IRT: Grenzfall",
+    "text": "Guttman-Skalierung in der IRT: Grenzfall\n\nDie Kennlinie ist eine Sprungfunktion: Oberhalb der Schwelle \\(\\beta_i\\) ist eine positive Reaktion sicher, darunter ausgeschlossen.\n\n\\[P(X_{vi} = 1 \\mid \\theta_v) = \\begin{cases} 1 & \\text{für } \\theta_v \\geq \\beta_i \\\\ 0 & \\text{für } \\theta_v &lt; \\beta_i \\end{cases}\\]\n\nFormal entspricht das dem Grenzfall einer unendlichen Trennschärfe (\\(\\alpha_i \\to \\infty\\)).\nAbweichungen von der Reihenfolge sind im (einfachen!) Modell nicht vorgesehen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#guttman-vs.-rasch-kennlinien",
+    "href": "slides/05-Skalierung.html#guttman-vs.-rasch-kennlinien",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Guttman vs. Rasch: Kennlinien",
+    "text": "Guttman vs. Rasch: Kennlinien\n\n\n\n\n\n\n\n\nFigure 3: Kennlinie des Items „… habe ich wegen Grübeleien schlecht eingeschlafen“ mit Schwelle β = 0: deterministisch nach Guttman (Sprungfunktion) und probabilistisch nach Rasch (logistisch)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#einordnung-verfahren-im-überblick",
+    "href": "slides/05-Skalierung.html#einordnung-verfahren-im-überblick",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Einordnung: Verfahren im Überblick",
+    "text": "Einordnung: Verfahren im Überblick\n\n\n\n\n\n\n\n\nVerfahren\nAntworten\nGeschätzte Parameter\n\n\n\n\nRasch\nbinär\nSchwierigkeit \\(\\beta_i\\) je Item\n\n\nLikert (Schwellenmodell)\nordinal\nSchwellen \\(\\delta_{ik}\\) und \\(\\alpha_i\\)\n\n\nGuttman\nSprungfunktion\nSchwelle je Item, keine Abweichungen"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#mitmachen-wie-neurotisch-sind-wir",
+    "href": "slides/05-Skalierung.html#mitmachen-wie-neurotisch-sind-wir",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Mitmachen: Wie neurotisch sind wir?",
+    "text": "Mitmachen: Wie neurotisch sind wir?\n\n\n\n\nScannen Sie den QR-Code oder öffnen Sie\nhttps://www.shiny-appserver.org/neurotizismus/\n15 Aussagen, ca. 2 Minuten. Die Teilnahme ist freiwillig und anonym; gezeigt werden nur zusammengefasste Ergebnisse.\nTeil A: Skala Neurotizismus aus dem B5T Big-Five-Persönlichkeitstest (Satow 2021). Teil B: eigene Beispielitems für diese Vorlesung."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unser-beispiel-neurotizismus",
+    "href": "slides/05-Skalierung.html#unser-beispiel-neurotizismus",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unser Beispiel: Neurotizismus",
+    "text": "Unser Beispiel: Neurotizismus\nNeurotizismus ist eine der fünf Persönlichkeitsdimensionen des Big-Five-Modells. Sie beschreibt Unterschiede in emotionaler Stabilität: Personen mit hohen Werten erleben häufiger Angst, Unsicherheit, Nervosität und Traurigkeit.\nDer B5T misst Neurotizismus mit 10 Aussagen und vier Antwortstufen von “trifft gar nicht zu” (1) bis “trifft genau zu” (4)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#ein-item-vier-antworten",
+    "href": "slides/05-Skalierung.html#ein-item-vier-antworten",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Ein Item, vier Antworten",
+    "text": "Ein Item, vier Antworten\n\n\n\n\n\n\n\n\nFigure 1: Wahrscheinlichkeit jeder Antwortkategorie in Abhängigkeit von Neurotizismus für das B5T-Item „Ich mache mir oft unnütze Sorgen.“ Die Parameter sind zur Veranschaulichung gewählt (Partial-Credit-Modell, α = 1,5; Schwellen δ = −1,9 / −0,6 / 1,0), Darstellung nach Reeve (2008)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#ein-item-vier-antworten-so-lesen-wir-die-grafik",
+    "href": "slides/05-Skalierung.html#ein-item-vier-antworten-so-lesen-wir-die-grafik",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Ein Item, vier Antworten: So lesen wir die Grafik",
+    "text": "Ein Item, vier Antworten: So lesen wir die Grafik\n\nJede Kurve gehört zu einer Antwortkategorie. An jeder Stelle von \\(\\theta\\) summieren sich die vier Wahrscheinlichkeiten zu 1.\nPersonen mit niedrigem Neurotizismus antworten sehr wahrscheinlich “trifft gar nicht zu”, Personen mit hohem Neurotizismus “trifft genau zu”.\nDazwischen ist jeweils eine mittlere Kategorie am wahrscheinlichsten. Wo sich zwei benachbarte Kurven schneiden, liegt eine Schwelle (dazu gleich mehr).\nDie Antwort einer Person ist also nicht festgelegt, sondern wahrscheinlich. Erst viele Items zusammen erlauben einen genauen Rückschluss auf \\(\\theta\\).\nOffen ist noch: Was legt die Form der Kurven fest? Das steckt in der rechten Seite der Grundgleichung, \\(f_{ik}(\\theta_v)\\)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-θ-im-hörsaal",
+    "href": "slides/05-Skalierung.html#unsere-daten-θ-im-hörsaal",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: θ im Hörsaal",
+    "text": "Unsere Daten: θ im Hörsaal"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-ich-mache-mir-oft-unnütze-sorgen.",
+    "href": "slides/05-Skalierung.html#unsere-daten-ich-mache-mir-oft-unnütze-sorgen.",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: “Ich mache mir oft unnütze Sorgen.”",
+    "text": "Unsere Daten: “Ich mache mir oft unnütze Sorgen.”"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#neurotizismus-als-rasch-skala",
+    "href": "slides/05-Skalierung.html#neurotizismus-als-rasch-skala",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Neurotizismus als Rasch-Skala",
+    "text": "Neurotizismus als Rasch-Skala\n\n\n\nB5T-Antwort\nRasch-Kodierung\n\n\n\n\ntrifft gar nicht zu / trifft eher nicht zu\n0 = keine Zustimmung\n\n\ntrifft eher zu / trifft genau zu\n1 = Zustimmung\n\n\n\n\nEin Item ist “schwer”, wenn ihm nur Personen mit hohem Neurotizismus zustimmen (z. B. “Ich bin oft ohne Grund traurig”).\nEin Item ist “leicht”, wenn ihm schon Personen mit niedrigem Neurotizismus zustimmen (z. B. “Ich grübele viel über meine Zukunft nach”).\nDie Zusammenfassung kostet Information: Ob jemand “eher” oder “genau” zustimmt, geht verloren."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-rasch-modell",
+    "href": "slides/05-Skalierung.html#unsere-daten-rasch-modell",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: Rasch-Modell",
+    "text": "Unsere Daten: Rasch-Modell"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-summenscore-und-θ",
+    "href": "slides/05-Skalierung.html#unsere-daten-summenscore-und-θ",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: Summenscore und θ",
+    "text": "Unsere Daten: Summenscore und θ"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#neurotizismus-als-likert-skala",
+    "href": "slides/05-Skalierung.html#neurotizismus-als-likert-skala",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Neurotizismus als Likert-Skala",
+    "text": "Neurotizismus als Likert-Skala\n\n10 Aussagen, jeweils vier Antwortstufen von 1 (“trifft gar nicht zu”) bis 4 (“trifft genau zu”).\nDer Messwert ist die Summe der Punkte über alle Items.1\nDer Summenscore behandelt die Abstände zwischen den Antwortstufen als gleich groß und alle Items als gleich gewichtig.\n\nNegativ formulierte Items müssen vorher “umgepolt” werden."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-antworten-je-item",
+    "href": "slides/05-Skalierung.html#unsere-daten-antworten-je-item",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: Antworten je Item",
+    "text": "Unsere Daten: Antworten je Item"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-summenscore",
+    "href": "slides/05-Skalierung.html#unsere-daten-summenscore",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: Summenscore",
+    "text": "Unsere Daten: Summenscore"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#neurotizismus-als-guttman-skala",
+    "href": "slides/05-Skalierung.html#neurotizismus-als-guttman-skala",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Neurotizismus als Guttman-Skala",
+    "text": "Neurotizismus als Guttman-Skala\n\n\n\n\n\nIn den letzten vier Wochen …\n\n\n\n… habe ich mir über etwas Sorgen gemacht.\n… haben mich Sorgen an mehreren Tagen beschäftigt.\n… habe ich wegen Grübeleien schlecht eingeschlafen.\n… habe ich wegen Sorgen oder Nervosität etwas abgesagt oder vermieden.\n… haben Sorgen oder Nervosität fast jeden Tag meinen Alltag bestimmt.\n\n\n\n\n\n\n\nDie B5T-Items lassen sich nicht streng ordnen: Wer oft nervös ist, muss nicht grundlos traurig sein.\nFür eine Guttman-Skala brauchen wir Items mit aufsteigender Intensität: Wer Item 4 bejaht, sollte auch 1 bis 3 bejahen.\nEigene Beispielitems (Teil B der Befragung), ohne Gewähr auf psychometrische Qualität."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-guttman-skalogramm",
+    "href": "slides/05-Skalierung.html#unsere-daten-guttman-skalogramm",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: Guttman-Skalogramm",
+    "text": "Unsere Daten: Guttman-Skalogramm"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#neurotizismus-eine-dimension-der-big-five",
+    "href": "slides/05-Skalierung.html#neurotizismus-eine-dimension-der-big-five",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Neurotizismus: eine Dimension der Big Five",
+    "text": "Neurotizismus: eine Dimension der Big Five\n\n\n\n  \n    \n    \n    \n    \n    \n  \n  \n  Big Five\n  Offenheit\n  Gewissenhaftigkeit\n  Extraversion\n  Verträglichkeit\n  Neurotizismus\n\n\n  Die Big Five\n  Das Fünf-Faktoren-Modell beschreibt Persönlichkeit mit fünf breiten, weitgehend voneinander unabhängigen Dimensionen. Jede Person hat auf jeder Dimension eine Ausprägung.\n  Klicken Sie auf eine Dimension."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#die-grundgleichung-der-irt",
+    "href": "slides/05-Skalierung.html#die-grundgleichung-der-irt",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Die Grundgleichung der IRT",
+    "text": "Die Grundgleichung der IRT\n\n\n\n\\(P(X_{vi} = k \\mid \\theta_v) = f_{ik}(\\theta_v)\\)\n\n\\(P(\\dots)\\): Wahrscheinlichkeit, eine Zahl zwischen 0 und 1.\n\\(X_{vi}\\): Antwort der Person \\(v\\) auf Item \\(i\\) (z. B. Person 17 auf “Ich mache mir oft unnütze Sorgen.”).\n\\(k\\): Antwortkategorie, 1 = “trifft gar nicht zu” bis 4 = “trifft genau zu”.\n\\(\\mid\\): “gegeben”, die Wahrscheinlichkeit gilt für eine bestimmte Ausprägung.\n\\(\\theta_v\\): Personenparameter, der latente Neurotizismus der Person \\(v\\). In der App ziehbar.\n\\(f_{ik}\\): Kennlinie von Item \\(i\\) für Kategorie \\(k\\). Ihre Form legen die Itemparameter fest (nächste Folien).\nRechts steht nur \\(\\theta_v\\): Die Antwortwahrscheinlichkeit hängt (neben dem Item) nur vom Neurotizismus ab."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#die-rechte-seite-itemparameter-in-der-kennlinie",
+    "href": "slides/05-Skalierung.html#die-rechte-seite-itemparameter-in-der-kennlinie",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Die rechte Seite: Itemparameter in der Kennlinie",
+    "text": "Die rechte Seite: Itemparameter in der Kennlinie\n\n\n\nZur Vereinfachung ein Item mit zwei Antworten (Zustimmung ja/nein):\n\\(f_i(\\theta_v) = \\gamma_i + (1 - \\gamma_i) \\cdot \\frac{e^{\\alpha_i(\\theta_v - \\beta_i)}}{1 + e^{\\alpha_i(\\theta_v - \\beta_i)}}\\)\n\n\\(\\frac{e^{z}}{1+e^{z}}\\): logistische Funktion, macht aus jeder Zahl eine Wahrscheinlichkeit.\n\\(\\theta_v - \\beta_i\\): Abstand zwischen Person und Item. Bei \\(\\theta_v = \\beta_i\\) ist \\(z = 0\\) und \\(P = 0{,}5\\) (ohne \\(\\gamma\\)).\n\\(\\alpha_i\\): multipliziert den Abstand, bestimmt die Steigung.\n\\(\\gamma_i\\): Untergrenze.\n\nVorführen: β ziehen (Kurve verschiebt sich), α ziehen (steiler/flacher), γ ziehen (Boden hebt sich), θ ziehen (Punkt wandert)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#schwellen-schnittpunkte-benachbarter-kurven",
+    "href": "slides/05-Skalierung.html#schwellen-schnittpunkte-benachbarter-kurven",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Schwellen: Schnittpunkte benachbarter Kurven",
+    "text": "Schwellen: Schnittpunkte benachbarter Kurven\nBei mehrstufigen Items (wie im B5T) hat jede Kategoriengrenze eine eigene Schwelle \\(\\delta_{ik}\\). Dann gilt (typischerweise) für zwei benachbarte Kategorien:\n\\[\\frac{P(X_{vi} = k \\mid \\theta_v)}{P(X_{vi} = k-1 \\mid \\theta_v)} = e^{\\alpha_i(\\theta_v - \\delta_{ik})}\\]\n\nLiegt die Person unterhalb der Schwelle (\\(\\theta_v &lt; \\delta_{ik}\\)), ist der Exponent negativ, das Verhältnis kleiner 1: Kategorie \\(k-1\\) ist wahrscheinlicher.\nLiegt sie oberhalb (\\(\\theta_v &gt; \\delta_{ik}\\)), ist das Verhältnis größer 1: Kategorie \\(k\\) ist wahrscheinlicher."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#schwellen-ausprobieren",
+    "href": "slides/05-Skalierung.html#schwellen-ausprobieren",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Schwellen ausprobieren",
+    "text": "Schwellen ausprobieren\n\n\n\nVorführen: θ auf δ2 = −0,6 stellen → P(3)/P(2) = 1,00, die Kurven von “trifft eher nicht zu” und “trifft eher zu” schneiden sich genau dort. Dann δ3 nach rechts ziehen: “trifft genau zu” wird erst bei höherem Neurotizismus wahrscheinlich, die mittlere Kategorie wird breiter. Überleitung: Die Abstände zwischen den Schwellen sind die Frage der Äquidistanz (Likert-Teil)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#latenter-neurotizismus-beobachtete-antworten",
+    "href": "slides/05-Skalierung.html#latenter-neurotizismus-beobachtete-antworten",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Latenter Neurotizismus, beobachtete Antworten",
+    "text": "Latenter Neurotizismus, beobachtete Antworten\n\nNeurotizismus ist kontinuierlich: Zwischen zwei Personen gibt es beliebig feine Unterschiede.\nDer B5T beobachtet pro Item nur vier Kategorien. Drei Cutpoints teilen die latente Achse in vier Abschnitte: Wer unterhalb des ersten Cutpoints liegt, antwortet “trifft gar nicht zu”, wer oberhalb des dritten liegt, “trifft genau zu”.\nDer Summenscore vergibt 1, 2, 3, 4 Punkte. Damit unterstellt er Äquidistanz: Der Schritt von “trifft gar nicht zu” zu “trifft eher nicht zu” soll für Neurotizismus genauso groß sein wie der Schritt von “trifft eher zu” zu “trifft genau zu”.\nOb das stimmt, hängt davon ab, wo die Cutpoints auf der latenten Achse liegen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#ausprobieren-cutpoints-für-ich-mache-mir-oft-unnütze-sorgen.",
+    "href": "slides/05-Skalierung.html#ausprobieren-cutpoints-für-ich-mache-mir-oft-unnütze-sorgen.",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Ausprobieren: Cutpoints für “Ich mache mir oft unnütze Sorgen.”",
+    "text": "Ausprobieren: Cutpoints für “Ich mache mir oft unnütze Sorgen.”\n\n\n\nVoreingestellt: Cutpoints −1,5 / −0,3 / 0,9 bei normalverteiltem Neurotizismus. Das ergibt ungefähr 7 / 31 / 43 / 18 % und damit einen Mittelwert nahe 2,7–2,9 wie im B5T-Manual für dieses Item (M = 2,9).\nAufgaben:\n\n“Äquidistante Cutpoints” anklicken: gleiche Abstände auf der latenten Achse, die Antwortverteilung ändert sich trotzdem, weil die Dichte nicht gleichmäßig ist.\nLage nach rechts schieben (ein “neurotischerer” Hörsaal): Gleiche Cutpoints, andere Antwortverteilung.\nCutpoint 3 weit nach rechts: “trifft genau zu” wird selten. Ein Punkt Unterschied zwischen 3 und 4 steht jetzt für einen viel größeren Unterschied im Neurotizismus als zwischen 1 und 2.\nRechtsschiefe Verteilung wählen: Die meisten Menschen haben niedrigen Neurotizismus, wenige sehr hohen.\n\nHinweis: Die Cutpoints des latenten Antwortmodells entsprechen inhaltlich den Schwellen δ der IRT (beide trennen benachbarte Kategorien auf der latenten Achse); formal sind die Modelle nicht identisch."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#äquidistanz-beim-neurotizismus",
+    "href": "slides/05-Skalierung.html#äquidistanz-beim-neurotizismus",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Äquidistanz beim Neurotizismus",
+    "text": "Äquidistanz beim Neurotizismus\n\nDie Cutpoints sind itemspezifisch: Bei “Ich grübele viel über meine Zukunft nach” liegen sie weiter links (viele stimmen zu), bei “Ich bin oft ohne Grund traurig” weiter rechts.\nSind die Abstände zwischen den Cutpoints ungleich, bedeutet ein Punkt mehr im Gesamtscore nicht überall gleich viel mehr Neurotizismus.\nDer Gesamtscore ist dann eine ordinale Information, die wie eine metrische behandelt wird. Für Rangfolgen ist das unproblematisch, für Abstände und Mittelwertvergleiche nicht unbedingt.\nDie IRT macht die Annahme prüfbar: Die geschätzten Schwellen \\(\\delta_{ik}\\) sind die Cutpoints jedes Items. In “θ im Hörsaal” sehen wir sie für unsere Daten (1|2, 2|3, 3|4)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten-schwellen-der-b5t-items",
+    "href": "slides/05-Skalierung.html#unsere-daten-schwellen-der-b5t-items",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten: Schwellen der B5T-Items",
+    "text": "Unsere Daten: Schwellen der B5T-Items\n\n\n\nFrage an den Hörsaal: Sind die Abstände zwischen 1|2, 2|3 und 3|4 bei allen Items gleich? Liegen sie bei allen Items an derselben Stelle? Wenn nicht: Der Summenscore unterstellt Äquidistanz und gleiche Items, die IRT schätzt beides aus den Daten."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#neurotizismus-in-den-big-five",
+    "href": "slides/05-Skalierung.html#neurotizismus-in-den-big-five",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Neurotizismus in den Big Five",
+    "text": "Neurotizismus in den Big Five\n\n\n\n  \n    \n    \n    \n    \n    \n  \n  \n  Big Five\n  Offenheit\n  Gewissenhaftigkeit\n  Extraversion\n  Verträglichkeit\n  Neurotizismus\n\n\n  Die Big Five\n  Das Fünf-Faktoren-Modell beschreibt Persönlichkeit mit fünf breiten, weitgehend voneinander unabhängigen Dimensionen. Jede Person hat auf jeder Dimension eine Ausprägung."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#problem-wie-decken-wir-die-notwendige-bandbreite-für-latente-ausprägungen-ab",
+    "href": "slides/05-Skalierung.html#problem-wie-decken-wir-die-notwendige-bandbreite-für-latente-ausprägungen-ab",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Problem: Wie decken wir die notwendige Bandbreite für latente Ausprägungen ab?",
+    "text": "Problem: Wie decken wir die notwendige Bandbreite für latente Ausprägungen ab?\n\nDie Indikatoren müssen die volle Bandbreite der (theoretisch postulierten) Unterschiede (= Dimensionen + Ausprägungen) erfassen können.1\n\nDazu wird in der Regel ein Indikatorenpool angelegt, der im Rahmen einer Befragung auch als Itempool bezeichnet wird.\nAus diesem Pool müssen die geeignetsten Indikatoren oder Items selektiert werden.\n\n\nDas bedeutet nicht, dass wir alle möglichen Ausprägungen mit Indikatoren erfassen müssen, sondern nur, dass wir nicht systematisch einen Teil der zugrunde liegenden Unterschiede ignorieren."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#so-lesen-wir-die-grafik",
+    "href": "slides/05-Skalierung.html#so-lesen-wir-die-grafik",
+    "title": "Unterscheiden: Skalierung",
+    "section": "So lesen wir die Grafik",
+    "text": "So lesen wir die Grafik\n\nJede Kurve gehört zu einer Antwortkategorie. An jeder Stelle von \\(\\theta\\) summieren sich die vier Wahrscheinlichkeiten zu 1.\nPersonen mit niedrigem Neurotizismus antworten sehr wahrscheinlich “trifft gar nicht zu”, Personen mit hohem Neurotizismus “trifft genau zu”.\nDazwischen ist jeweils eine mittlere Kategorie am wahrscheinlichsten. Wo sich zwei benachbarte Kurven schneiden, liegt eine Schwelle.\nDie Antwort einer Person ist also nicht festgelegt, sondern wahrscheinlich. Erst viele Items zusammen erlauben einen genauen Rückschluss auf \\(\\theta\\)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#welche-itemeigenschaften-bedingen-die-wahl-einer-antwort",
+    "href": "slides/05-Skalierung.html#welche-itemeigenschaften-bedingen-die-wahl-einer-antwort",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Welche Itemeigenschaften bedingen die Wahl einer Antwort?",
+    "text": "Welche Itemeigenschaften bedingen die Wahl einer Antwort?\n\nSchwierigkeit/Zustimmungsschwelle: Anteil der Personen, die ein Item richtig beantwortet oder eine Form der Zustimmung/Ablehnung wählt.1\nTrennschärfe: Wie gut unterscheidet ein Item eine zugrunde liegende Ausprägung von der nächst niedrigeren?\nRatepegel: Was würden wir erwarten, wenn Personen raten oder “zufällig” ankreuzen würden?\nDie Zahl der Reaktionsmöglichkeiten.\n\nJe nach theoretischem Konstrukt oder Operationalisierung können Trennschärfe oder der Ratepegel “auf null/eins gesetzt” werden.\nDas heißt Schwierigkeit, weil diese “Denke” von Intelligenz- und Leistungstests kommt. In einem Leistungstest sollten nur die besonders leistungsfähigen Personen die schwierigsten Aufgaben lösen können."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#itemeigenschaften-in-mathematik-gegossen",
+    "href": "slides/05-Skalierung.html#itemeigenschaften-in-mathematik-gegossen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Itemeigenschaften in Mathematik gegossen",
+    "text": "Itemeigenschaften in Mathematik gegossen\n\n\n\nZur Vereinfachung ein Item mit zwei Antworten (Zustimmung ja/nein):\n\\(f_i(\\theta_v) = \\gamma_i + (1 - \\gamma_i) \\cdot \\frac{e^{\\alpha_i(\\theta_v - \\beta_i)}}{1 + e^{\\alpha_i(\\theta_v - \\beta_i)}}\\)\n\n\\(\\frac{e^{z}}{1+e^{z}}\\): logistische Funktion, macht aus jeder Zahl eine Wahrscheinlichkeit.\n\\(\\theta_v - \\beta_i\\): Abstand zwischen Person und Item. Bei \\(\\theta_v = \\beta_i\\) ist \\(z = 0\\) und \\(P = 0{,}5\\) (ohne \\(\\gamma\\)).\n\\(\\alpha_i\\): multipliziert den Abstand, bestimmt die Steigung.\n\\(\\gamma_i\\): Untergrenze.\n\nVorführen: β ziehen (Kurve verschiebt sich), α ziehen (steiler/flacher), γ ziehen (Boden hebt sich), θ ziehen (Punkt wandert)."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#why-care-about-schwellen",
+    "href": "slides/05-Skalierung.html#why-care-about-schwellen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Why care about “Schwellen”?",
+    "text": "Why care about “Schwellen”?\n\nWir können nicht nur wissen wollen, warum Personen unterschiedliche Ausprägungen haben, sondern auch, warum Personen, die “eigentlich” die gleiche Ausprägung haben, systematisch eine unterschiedliche Reaktion auf ein Item haben. U.a. können hineinspielen:\n\nStress\nsoziale Erwünschtheit\nkulturelle Unterschiede\n\nSchwellen sind Bereiche, in denen zwei Reaktionen fallen. Die “Cutpoints” zwischen diesen Bereichen teilen die zugrunde liegende latente Verteilung in Teile, die für “Antwortkategorien” stehen. Wir sehen nur die Reaktionen auf Items, wollen aber die latente Verteilung konstruieren. Je nachdem, was wir für Schwellenwerte annehmen können, ergeben sich aus beobachteten Daten andere latente Verteilungen."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#einschätzung-der-körperlichen-behinderung-als-guttman-skala",
+    "href": "slides/05-Skalierung.html#einschätzung-der-körperlichen-behinderung-als-guttman-skala",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Einschätzung der körperlichen Behinderung als Guttman-Skala",
+    "text": "Einschätzung der körperlichen Behinderung als Guttman-Skala"
   }
 ]

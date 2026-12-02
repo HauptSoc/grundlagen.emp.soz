@@ -27,57 +27,98 @@ execute:
   warning: false
 ---
 
-## Skalierung und Typisierung
 
-Besteht das Konstrukt aus verschiedenen Subdimensionen, müssen die Ausprägungen jeder einzelnen Dimension in Kombination gesetzt werden.
+## Neurotizismus in den Big Five {.midi}
 
--   Ist das Resultat dieser Kombination eine metrische Unterscheidung, wird dies auch als *Skala* oder *Index* bezeichnet.
+```{=html}
+<style>
+  .b5-wrap { display: flex; gap: 2rem; align-items: center; }
+  .b5-wrap svg { flex: 0 0 56%; max-height: 520px; }
+  .b5-node { cursor: pointer; }
+  .b5-node rect { fill: #f4f6f8; stroke: #5b6770; stroke-width: 2; transition: fill .2s; }
+  .b5-node:hover rect { fill: #e2e8ee; }
+  .b5-node.is-active rect { fill: #dbe9f8; stroke: #246bce; stroke-width: 3; }
+  .b5-node.b5-focus rect { stroke: #b02a37; stroke-width: 4; }
+  .b5-node text { font-size: 17px; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .b5-panel { flex: 1; font-size: .8em; border-left: 4px solid #246bce; padding: .4rem 1rem; min-height: 14rem; }
+  .b5-panel h4 { margin: 0 0 .5rem 0; font-size: 1.15em; }
+  .b5-panel .b5-item { color: #555; font-style: italic; margin-top: .6rem; }
+</style>
+<div class="b5-wrap">
+<svg viewBox="0 0 520 420" role="img" aria-label="Die fünf Dimensionen der Big Five">
+  <g stroke="#9aa5ad" stroke-width="2">
+    <line x1="260" y1="210" x2="260" y2="60"/>
+    <line x1="260" y1="210" x2="403" y2="164"/>
+    <line x1="260" y1="210" x2="348" y2="331"/>
+    <line x1="260" y1="210" x2="172" y2="331"/>
+    <line x1="260" y1="210" x2="117" y2="164"/>
+  </g>
+  <circle cx="260" cy="210" r="62" fill="#333"/>
+  <text x="260" y="210" fill="#fff" font-size="22" font-weight="bold" text-anchor="middle" dominant-baseline="middle">Big Five</text>
+  <g class="b5-node" data-dim="O" transform="translate(260,60)"><rect x="-85" y="-24" width="170" height="48" rx="10"/><text>Offenheit</text></g>
+  <g class="b5-node" data-dim="C" transform="translate(403,164)"><rect x="-95" y="-24" width="190" height="48" rx="10"/><text>Gewissenhaftigkeit</text></g>
+  <g class="b5-node" data-dim="E" transform="translate(348,331)"><rect x="-80" y="-24" width="160" height="48" rx="10"/><text>Extraversion</text></g>
+  <g class="b5-node" data-dim="A" transform="translate(172,331)"><rect x="-85" y="-24" width="170" height="48" rx="10"/><text>Verträglichkeit</text></g>
+  <g class="b5-node b5-focus" data-dim="N" transform="translate(117,164)"><rect x="-90" y="-24" width="180" height="48" rx="10"/><text font-weight="bold">Neurotizismus</text></g>
+</svg>
+<div class="b5-panel" id="b5-panel">
+  <h4>Die Big Five</h4>
+  <p>Das Fünf-Faktoren-Modell beschreibt Persönlichkeit mit fünf breiten, weitgehend voneinander unabhängigen Dimensionen. Jede Person hat auf jeder Dimension eine Ausprägung.</p>
+</div>
+</div>
+<script>
+(function () {
+  var defs = {
+    O: ["Offenheit für Erfahrungen",
+        "Neugier, Fantasie und Interesse an neuen Ideen, Kunst und ungewohnten Erfahrungen. Niedrige Werte: Vorliebe für Vertrautes und Bewährtes.",
+        "Ich lerne immer wieder gerne neue Dinge."],
+    C: ["Gewissenhaftigkeit",
+        "Sorgfalt, Ordnung, Zuverlässigkeit und Selbstdisziplin beim Verfolgen von Zielen. Niedrige Werte: spontaner, flexibler, weniger planvoll.",
+        "Meine Aufgaben erledige ich immer sehr genau."],
+    E: ["Extraversion",
+        "Geselligkeit, Aktivität, Durchsetzungsfähigkeit und positive Stimmung im Kontakt mit anderen. Niedrige Werte (Introversion): zurückhaltender, lieber für sich.",
+        "Ich bin sehr kontaktfreudig."],
+    A: ["Verträglichkeit",
+        "Mitgefühl, Vertrauen, Kooperationsbereitschaft und Rücksichtnahme gegenüber anderen. Niedrige Werte: kritischer, wettbewerbsorientierter, misstrauischer.",
+        "Ich achte darauf, immer freundlich zu sein."],
+    N: ["Neurotizismus",
+        "Neigung zu negativen Gefühlen wie Angst, Unsicherheit, Nervosität und Traurigkeit sowie zu Grübeln und Sorgen. Gegenpol: emotionale Stabilität. Diese Dimension messen wir heute.",
+        "Ich fühle mich oft unsicher."]
+  };
+  document.querySelectorAll(".b5-node").forEach(function (node) {
+    node.addEventListener("click", function () {
+      var d = defs[node.dataset.dim];
+      document.querySelectorAll(".b5-node").forEach(function (n) { n.classList.remove("is-active"); });
+      node.classList.add("is-active");
+      document.getElementById("b5-panel").innerHTML =
+        "<h4>" + d[0] + "</h4><p>" + d[1] + "</p>" +
+        "<p class='b5-item'>Beispielitem (B5T, Satow 2021): „" + d[2] + "“</p>";
+    });
+  });
+})();
+</script>
+```
 
--   Ist das Resultat eine ordinale oder nominale Unterscheidung, wird dies auch als *Typisierung* bezeichnet.
-
-## Misanthrophie
+## Mitmachen: Wie neurotisch sind wir? {.smaller}
 
 ::::: columns
-::: {.column width="30%"}
-![](images/hate-girl.jpeg)
+::: {.column width="45%"}
+![](images/qr-neurotizismus.svg){width="90%"}
 :::
 
-::: {.column width="70%"}
-Bitte diesem [Link](https://f25ju5-andreas-haupt.shinyapps.io/misanthro) folgen oder ![](images/poll_misanthro.png)
+::: {.column width="55%"}
+Scannen Sie den QR-Code oder öffnen Sie
+
+<https://www.shiny-appserver.org/neurotizismus/>
+
+15 Aussagen, ca. 2 Minuten. Die Teilnahme ist freiwillig und anonym; gezeigt werden nur zusammengefasste Ergebnisse.
+
+Teil A: Skala Neurotizismus aus dem B5T Big-Five-Persönlichkeitstest ([Satow 2021](https://www.testarchiv.eu/de/test/9008218)). Teil B: eigene Beispielitems für diese Vorlesung.
 :::
 :::::
 
-## Die Messung latenter Eigenschaften
 
--   Wir können Unterschiede in den Ausprägungen latenter Eigenschaften durch mehrere Beobachtungen erfassen.
-
--   Die zugrunde liegende, latente Eigenschaft führt zu unterschiedlichem Verhalten/Zuständen der Untersuchungseinheiten.
-
--   Die Kombination der unterschiedlichen Verhaltensweisen oder Zustände kann uns einen Rückschluss auf die latente Eigenschaft ermöglichen.
-
--   Wenn wir jeder beobachteten Verhaltensweise oder Zustand einen Zahlenwert zuweisen, können wir für die latente Eigenschaft eine/n Skala/Index erstellen.
-
-## Die Messung latenter Eigenschaften
-
-::::: columns
-::: {.column width="50%"}
-![](images/faktor-multi-item.svg){width="90%"}
-:::
-
-::: {.column width="50%"}
-Annahmen:
-
--   Die die Ausprägungen in systematischen Zusammenhang miteinander und zu der latenten Eigenschaft stehen.
-
--   Die Störfaktoren sind voneinander unabhängig und treten zufällig auf.
-:::
-:::::
-
-## Ausprägungen und Indikatoren
-
-![](images/faktor-ausprägung-variablen.svg){width="70%"}
-
-## Auswahl von Indikatoren: Bandbreite
+## Problem: Wie decken wir die notwendige Bandbreite für latente Ausprägungen ab? {.midi}
 
 -   Die Indikatoren müssen die volle **Bandbreite** der (theoretisch postulierten) Unterschiede (= Dimensionen + Ausprägungen) erfassen können.[^1]
 
@@ -87,147 +128,278 @@ Annahmen:
 
 [^1]: Das bedeutet nicht, dass wir alle möglichen Ausprägungen mit Indikatoren erfassen müssen, sondern nur, dass wir nicht systematisch einen Teil der zugrunde liegenden Unterschiede ignorieren.
 
-## Auswahl von Indikatoren: Ein-Eindeutigkeit
 
--   Die resultierenden numerischen Unterschiede (pro Subdimension) müssen so sein erhoben werden, dass jeder Untersuchungseinheit ein spezifischer Wert zugeordnet werden kann.
+## Item-Response-Theorie: Grundidee {.smaller}
 
-    ```         
-    - Dadurch können alle Untersuchungseinheiten nach ihrer Unterschiedlichkeit sortiert werden können (sofern ordinale oder metrische Ausprägungen vorliegen).
 
-    - Ausprägungen von Subdimensionen müssen so kombinierbar sein, dass ebenfalls eine ein-eindeutige Zuordnung von Gesamtwert zur Gesamtausprägung möglich ist. 
-    ```
+::::: {.columns}
 
-## Thurstone-Skalierung
+::: {.column}
 
-::::: columns
-::: {.column width="20%"}
-[Louis Leon Thurstone (1887-1955)](https://www.biografiasyvidas.com/biografia/t/fotos/thurstone.jpg)
+```{r}
+#| label: fig-irt-item
+#| fig-height: 4.5
+#| fig-width: 9
+#| fig-cap: "Wahrscheinlichkeit jeder Antwortkategorie in Abhängigkeit von Neurotizismus für das B5T-Item „Ich mache mir oft unnütze Sorgen.“ Die Parameter sind zur Veranschaulichung gewählt."
+library(ggplot2)
+
+th <- seq(-3, 3, length.out = 300)
+a <- 1.5
+delta <- c(-1.9, -0.6, 1.0)
+
+# Partial-Credit-Modell: P(X = k) proportional zu exp(sum_{j <= k} a * (theta - delta_j))
+eta <- cbind(0, sapply(seq_along(delta), \(k) a * (k * th - sum(delta[seq_len(k)]))))
+p <- exp(eta) / rowSums(exp(eta))
+
+kat <- c("trifft gar\nnicht zu", "trifft eher\nnicht zu", "trifft\neher zu", "trifft\ngenau zu")
+df_kat <- data.frame(theta = th, p = as.vector(p), kat = rep(kat, each = length(th)))
+lab_kat <- data.frame(theta = c(-2.55, -1.3, 0.2, 2.55), p = c(0.95, 0.66, 0.72, 0.72), kat = kat)
+
+ggplot(df_kat, aes(theta, p, group = kat)) +
+  geom_line(linewidth = 0.9) +
+  geom_text(data = lab_kat, aes(label = kat), size = 4.5, lineheight = 0.9) +
+  annotate("text", x = c(-3, 3), y = -0.14, label = c("niedrig", "hoch"),
+           fontface = "bold", size = 4.5) +
+  coord_cartesian(ylim = c(0, 1.02), clip = "off") +
+  scale_x_continuous(breaks = -3:3, labels = \(x) format(x, nsmall = 2)) +
+  scale_y_continuous(breaks = seq(0, 1, 0.2), expand = c(0, 0)) +
+  labs(title = "„Ich mache mir oft unnütze Sorgen.“",
+       x = "Neurotizismus (θ)", y = "Wahrscheinlichkeit der Antwort") +
+  theme_classic(base_size = 15) +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold"),
+        plot.margin = margin(5, 10, 30, 5))
+```
+
+
 :::
 
-::: {.column width="80%"}
-Eine Möglichkeit, latente Eigenschaften durch Befragungen oder psychologische Tests zu erfassen, wurde von Louis Leon Thurstone entwickelt.
+::: {.column}
 
-Die Methode wird insbesondere für Intelligenztests und die Erfassung von Einstellungen angewandt.
 
-Sie setzt voraus, dass die Ausprägungen der latenten Eigenschaften eine Hierarchie haben (also mindestens ordinal skaliert sind).
+-   Die Ausprägung einer Person in der latenten Eigenschaft $\theta$ (hier: Neurotizismus) bestimmt, wie wahrscheinlich eine bestimmte Reaktion auf ein Item ist.
+
+-   Für jedes Item beschreibt eine **Itemkennlinie** (engl. *item characteristic curve*), wie sich diese Wahrscheinlichkeit mit $\theta$ verändert.
+
+-  Ein Modell schätzt diese Veränderungen (gemeinsam mit den Personenausprägungen). Dadurch erkennen wir, ob wir Items verwenden, die zu einseitig "oben", "mittig", oder "unten" auf latenten Eigenschaft liegen.
+
 :::
+
 :::::
 
-## Thurstone-Skalierung
 
-1.  Anlage eines großen Itempools, der das gesamte Spektrum aller Reaktionen/Einstellungen/Verhaltensweisen enthalten soll, das theoretisch erfasst werden soll.
 
-2.  Die Items werden Expert:innen zum bewerten (engl.: *rating*) vorgelegt. Die Bewertungen orientieren sich an der Hierarchie der Ausprägungen der latenten Eigenschaft.
 
-3.  Items, bei denen Uneinigkeit zwischen den Expert:innen besteht, werden ausgechlossen.
+## Die Grundgleichung der IRT
 
-## Thurstone-Skalierung
+<iframe src="https://www.shiny-appserver.org/tangle/irt-gleichung/" width="100%" height="440" style="border:none;"></iframe>
 
-4.  Jedes Item erhält den Durchschnittsbewertung aller Expert:innen. Dadurch lassen sich die Items in eine Ordnung bringen, die die "Position" des Items in der Hierarchie der latenten Eigenschaft darstellt.
+::: notes
+$P(X_{vi} = k \mid \theta_v) = f_{ik}(\theta_v)$
 
-5.  Die Items werden Probanten vorgelegt. Als Antwortkategorien sind nur binäre Kategorien zugelassen: ja (= 1)/nein (= 0); Aufgabe gelöst (= 1)/nicht gelöst (= 0); Reaktion gezeigt (= 1) / nicht gezeigt (= 0).
-
-6.  Für jeden Probant wird die Summe aus allen ja/gelöst/Reaktion gezeigt (= 1) Itemscores gebildet. Mit diesem Wert lassen sich die Personen nach ihrer Ausprägung der latenten Eigenschaft unterscheiden.
-
-## Thurstone Skalierung
-
-![](images/skalierung-thurston.svg)
-
-## Thurstone-Skalierung
-
-![Wahrscheinlichkeitsverteilungen von zwei Personen über vier Punkten einer latenten Skala. Quelle: [Lee et al. (2014)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0096431)](https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0096431.g001){width="50%"}
-
-## Thurstone-Skalierung {.midi}
-
-:::{.callout}
-
-## Skala für die Kontaktsituation in Wohnsiedlungen
-
-1.  Ich komme mir in dieser Siedlung oft vor wie ein Fremder. (-2,00)
-
-2.  Keinem Menschen in der Nachbarschaft würde es auffallen, wenn mir etwas zustieße. (-3,05)
-
-3.  Hier in der Siedlung haben die Menschen keine Geheimnisse voreinander. (+3,30)
-
-4.  Ich habe oft den Eindruck, dass sich die Menschen in meinem Wohnbezirk nur flüchtig kennen. (-0,53)
-
-5.  Ich kenne kaum jemanden in meinem Wohnbezirk, mit dem ich über private Dinge reden könnte. (-0,33)
-
-6.  In diesem Wohnbezirk ist es kaum möglich, sich auch nur für kurze Zeit von den anderen zurückzuziehen. (+1,79)
-
-7.  Ich kenne hier in der Nachbarschaft fast jeden mit Namen. (+0,90)
+- $P(\dots)$: Wahrscheinlichkeit, eine Zahl zwischen 0 und 1.
+- $X_{vi}$: Antwort der Person $v$ auf Item $i$ (z. B. Person 17 auf "Ich mache mir oft unnütze Sorgen.").
+- $k$: Antwortkategorie, 1 = "trifft gar nicht zu" bis 4 = "trifft genau zu".
+- $\mid$: "gegeben", die Wahrscheinlichkeit gilt für eine bestimmte Ausprägung.
+- $\theta_v$: Personenparameter, der latente Neurotizismus der Person $v$. In der App ziehbar.
+- $f_{ik}$: Kennlinie von Item $i$ für Kategorie $k$. Ihre Form legen die Itemparameter fest (nächste Folien).
+- Rechts steht nur $\theta_v$: Die Antwortwahrscheinlichkeit hängt (neben dem Item) nur vom Neurotizismus ab.
 :::
 
-## Guttman-Skalierung
+##  So lesen wir die Grafik {.midi}
+
+-   Jede Kurve gehört zu einer Antwortkategorie. An jeder Stelle von $\theta$ summieren sich die vier Wahrscheinlichkeiten zu 1.
+
+-   Personen mit niedrigem Neurotizismus antworten sehr wahrscheinlich "trifft gar nicht zu", Personen mit hohem Neurotizismus "trifft genau zu".
+
+-   Dazwischen ist jeweils eine mittlere Kategorie am wahrscheinlichsten. Wo sich zwei benachbarte Kurven schneiden, liegt eine **Schwelle**.
+
+-   Die Antwort einer Person ist also nicht festgelegt, sondern wahrscheinlich. Erst viele Items zusammen erlauben einen genauen Rückschluss auf $\theta$.
+
+## Welche Itemeigenschaften bedingen die Wahl einer Antwort? {.smaller}
+
+1. *Schwierigkeit/Zustimmungsschwelle*: Anteil der Personen, die ein Item richtig beantwortet oder eine Form der Zustimmung/Ablehnung wählt.[^2]
+2. *Trennschärfe*: Wie gut unterscheidet ein Item eine zugrunde liegende Ausprägung von der nächst niedrigeren? 
+3. *Ratepegel*: Was würden wir erwarten, wenn Personen raten oder "zufällig" ankreuzen würden? 
+4. Die Zahl der *Reaktionsmöglichkeiten*.
+
+Je nach theoretischem Konstrukt oder Operationalisierung können Trennschärfe oder der Ratepegel "auf null/eins gesetzt" werden.  
+
+[^2]: Das heißt *Schwierigkeit*, weil diese "Denke" von Intelligenz- und Leistungstests kommt. In einem Leistungstest sollten nur die besonders leistungsfähigen Personen die schwierigsten Aufgaben lösen können. 
+
+## Itemeigenschaften in Mathematik gegossen {.smaller}
+
+<iframe src="https://www.shiny-appserver.org/tangle/irt-kennlinie/" width="100%" height="470" style="border:none;"></iframe>
+
+::: notes
+Zur Vereinfachung ein Item mit zwei Antworten (Zustimmung ja/nein):
+
+$f_i(\theta_v) = \gamma_i + (1 - \gamma_i) \cdot \frac{e^{\alpha_i(\theta_v - \beta_i)}}{1 + e^{\alpha_i(\theta_v - \beta_i)}}$
+
+- $\frac{e^{z}}{1+e^{z}}$: logistische Funktion, macht aus jeder Zahl eine Wahrscheinlichkeit.
+- $\theta_v - \beta_i$: Abstand zwischen Person und Item. Bei $\theta_v = \beta_i$ ist $z = 0$ und $P = 0{,}5$ (ohne $\gamma$).
+- $\alpha_i$: multipliziert den Abstand, bestimmt die Steigung.
+- $\gamma_i$: Untergrenze.
+
+Vorführen: β ziehen (Kurve verschiebt sich), α ziehen (steiler/flacher), γ ziehen (Boden hebt sich), θ ziehen (Punkt wandert).
+:::
+
+## Schwellen: Schnittpunkte benachbarter Kurven {.smaller}
+
+Bei mehrstufigen Items (wie im B5T) hat jede Kategoriengrenze eine eigene Schwelle $\delta_{ik}$. Dann gilt (typischerweise) für zwei benachbarte Kategorien:
+
+$$\frac{P(X_{vi} = k \mid \theta_v)}{P(X_{vi} = k-1 \mid \theta_v)} = e^{\alpha_i(\theta_v - \delta_{ik})}$$
+
+-   Liegt die Person **unterhalb** der Schwelle ($\theta_v < \delta_{ik}$), ist der Exponent negativ, das Verhältnis kleiner 1: Kategorie $k-1$ ist wahrscheinlicher.
+
+-   Liegt sie **oberhalb** ($\theta_v > \delta_{ik}$), ist das Verhältnis größer 1: Kategorie $k$ ist wahrscheinlicher.
+
+## Why care about "Schwellen"? {.smaller}
+
+- Wir können nicht nur wissen wollen, warum Personen unterschiedliche Ausprägungen haben, sondern auch, warum Personen, die "eigentlich" die gleiche Ausprägung haben, systematisch eine unterschiedliche Reaktion auf ein Item haben. U.a. können hineinspielen:
+    - Stress 
+    - soziale Erwünschtheit
+    - kulturelle Unterschiede 
+
+- Schwellen sind Bereiche, in denen zwei Reaktionen fallen. Die "Cutpoints" zwischen diesen Bereichen teilen die zugrunde liegende latente Verteilung in Teile, die für "Antwortkategorien" stehen. Wir sehen nur die Reaktionen auf Items, wollen aber die latente Verteilung konstruieren. Je nachdem, was wir für Schwellenwerte annehmen können, ergeben sich aus beobachteten Daten andere latente Verteilungen. 
+
+
+
+## Ausprobieren: Cutpoints für "Ich mache mir oft unnütze Sorgen."
+
+<iframe src="https://www.shiny-appserver.org/ordinal-distributions/?k=4&labels=b5t&cuts=-1.5,-0.3,0.9&h=540&compact=1" width="100%" height="610" style="border:none;"></iframe>
+
+::: notes
+Voreingestellt: Cutpoints −1,5 / −0,3 / 0,9 bei normalverteiltem Neurotizismus. Das ergibt ungefähr 7 / 31 / 43 / 18 % und damit einen Mittelwert nahe 2,7–2,9 wie im B5T-Manual für dieses Item (M = 2,9).
+
+Aufgaben:
+
+1. "Äquidistante Cutpoints" anklicken: gleiche Abstände auf der latenten Achse, die Antwortverteilung ändert sich trotzdem, weil die Dichte nicht gleichmäßig ist.
+2. Lage nach rechts schieben (ein "neurotischerer" Hörsaal): Gleiche Cutpoints, andere Antwortverteilung.
+3. Cutpoint 3 weit nach rechts: "trifft genau zu" wird selten. Ein Punkt Unterschied zwischen 3 und 4 steht jetzt für einen viel größeren Unterschied im Neurotizismus als zwischen 1 und 2.
+4. Rechtsschiefe Verteilung wählen: Die meisten Menschen haben niedrigen Neurotizismus, wenige sehr hohen.
+
+Hinweis: Die Cutpoints des latenten Antwortmodells entsprechen inhaltlich den Schwellen δ der IRT (beide trennen benachbarte Kategorien auf der latenten Achse); formal sind die Modelle nicht identisch.
+:::
+
+## Äquidistanz beim Neurotizismus {.smaller}
+
+-   Die Cutpoints sind **itemspezifisch**: Bei "Ich grübele viel über meine Zukunft nach" liegen sie weiter links (viele stimmen zu), bei "Ich bin oft ohne Grund traurig" weiter rechts.
+
+-   Sind die Abstände zwischen den Cutpoints ungleich, bedeutet ein Punkt mehr im Gesamtscore nicht überall gleich viel mehr Neurotizismus.
+
+-   Der Gesamtscore ist dann eine **ordinale** Information, die wie eine metrische behandelt wird. Für Rangfolgen ist das unproblematisch, für Abstände und Mittelwertvergleiche nicht unbedingt.
+
+-   Die IRT macht die Annahme prüfbar: Die geschätzten Schwellen $\delta_{ik}$ sind die Cutpoints jedes Items. In "θ im Hörsaal" sehen wir sie für unsere Daten (1|2, 2|3, 3|4).
+
+## Item-Response-Theorie: Annahmen
+
+-   **Eindimensionalität:** Alle Items erfassen dieselbe latente Eigenschaft.
+
+-   **Lokale Unabhängigkeit:** Bei gegebener Ausprägung hängen die Reaktionen auf verschiedene Items nicht zusammen.
+
+-   **Monotonie:** Mit steigender Ausprägung steigt die Wahrscheinlichkeit einer positiven Reaktion.
+
+## Unsere Daten: θ im Hörsaal
+
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=theta" width="100%" height="580" style="border:none;"></iframe>
+
+## Unsere Daten: "Ich mache mir oft unnütze Sorgen."
+
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=kurven&item=4" width="100%" height="580" style="border:none;"></iframe>
+
+## Rasch-Skalierung
 
 ::::: columns
 ::: {.column width="30%"}
-![[Louis E. Guttman (1916-1987)](https://doritalt80.wixsite.com/ftas)](https://static.wixstatic.com/media/c8a426_46aa46baed894860ba6a15675c613d04~mv2.jpg/v1/fill/w_120,h_120,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c8a426_46aa46baed894860ba6a15675c613d04~mv2.jpg){width="130%"}
+[Georg Rasch (1901-1980)](https://www.rasch.org/gifs/rasch.gif)
 :::
 
 ::: {.column width="70%"}
-Ein weiteres Verfahren zur Erfassung latenter Eigenschaften wurde von Louis E. Guttman entwickelt.
+Das einfachste Modell der Item-Response-Theorie geht auf den dänischen Mathematiker Georg Rasch zurück. Er formulierte es 1960 zunächst für Intelligenz- und Leistungstests.
 
-Diese Art der Skalierung setzt voraus, dass die latente Eigenschaft Ausprägungen (in überschauberer Anzahl) hat, die streng hierarchisch geordnet sind.
+Das Rasch-Modell ist ein "Ein-Parameter-Model": Je Item wird nur die Schwierigkeit geschätzt, die Trennschärfe ist für alle Items gleich, es gibt nur binäre Reaktionsmöglichkeiten (ja/nein; falsch/richtig).  
 :::
 :::::
 
-## Guttman-Skalierung
+## Neurotizismus als Rasch-Skala
 
-1.  Entwickle eine Liste von Items, die alle Ausprägungen des Merkmals erfassen. Die Items müssen sich streng nach der Hierarchie der Ausprägungen sortieren lassen (z.B.: von nicht hilfsbedürftig bis stark hilfsbedürftig) und dürfen sich nicht überschneiden.
+| B5T-Antwort | Rasch-Kodierung |
+|-----------------------------------|----------------------|
+| trifft gar nicht zu / trifft eher nicht zu | 0 = keine Zustimmung |
+| trifft eher zu / trifft genau zu | 1 = Zustimmung |
 
-2.  Lege die Liste Personen vor, die binär reagieren müssen: z.B.: ablehnen oder zustimmen / lösen oder nicht lösen.
+-   Ein Item ist "schwer", wenn ihm nur Personen mit hohem Neurotizismus zustimmen (z. B. "Ich bin oft ohne Grund traurig").
 
-3.  Die Anzahl aller positiven Reaktionen pro Person bildet eine Rangfolge, die die Ausprägung der latenten Eigenschaft wiedergibt.
+-   Ein Item ist "leicht", wenn ihm schon Personen mit niedrigem Neurotizismus zustimmen (z. B. "Ich grübele viel über meine Zukunft nach").
 
-## Guttman-Skalierung: Antisemitismus {.midi}
+-   Die Zusammenfassung kostet Information: Ob jemand "eher" oder "genau" zustimmt, geht verloren.
 
-:::::: columns
-::: {.column .callout width="50%"}
-## Würden Sie es begrüßen, wenn
+## Rasch-Skalierung: Das Modell {.midi}
 
-1.  Juden Deutschland besuchen.
+$$P(X_{vi} = 1 \mid \theta_v, \beta_i) = \frac{e^{\theta_v - \beta_i}}{1 + e^{\theta_v - \beta_i}}$$
 
-2.  Juden sich in Deutschland niederlassen.
+-   $X_{vi}$: Reaktion der Person $v$ auf Item $i$ (1 = Zustimmung, 0 = keine Zustimmung)
 
-3.  Sie einen Juden als Arbeitskollegen haben.
+-   $\theta_v$: Neurotizismus der Person $v$
 
-4.  Sie einen Juden als Freund haben.
+-   $\beta_i$: Schwierigkeit (bzw. Zustimmungsschwelle) von Item $i$
 
-5.  Sie einen Juden heiraten würden.
-:::
+## Rasch-Skalierung: Item-Charakteristik
 
-::: {.column width="5%"}
-:::
+```{r}
+#| label: fig-rasch-icc
+#| fig-height: 4
+#| fig-width: 8
+#| fig-cap: "Wahrscheinlichkeit der Zustimmung in Abhängigkeit von Neurotizismus für drei dichotomisierte B5T-Items mit unterschiedlicher Schwierigkeit (Werte zur Veranschaulichung gewählt)."
+library(ggplot2)
 
-::: {.column width="45%"}
-Für eine Skala von Antisemitismus können wir eine Hierarchie sozialer Beziehungen nach "persönlicher Nähe" aufstellen.
+df_icc <- transform(
+  expand.grid(theta = seq(-4, 4, length.out = 200), beta = c(-1, 0, 1)),
+  p = plogis(theta - beta)
+)
+df_icc$item <- factor(df_icc$beta, levels = c(-1, 0, 1),
+                      labels = c("Grübeln Zukunft (β = -1)",
+                                 "oft unsicher (β = 0)",
+                                 "grundlos traurig (β = 1)"))
 
-Wir können dann Personen danach unterscheiden, wie nah sie jüdische Personen an sich heranlassen.
-:::
-::::::
+ggplot(df_icc, aes(x = theta, y = p, colour = item)) +
+  geom_line(linewidth = 1) +
+  labs(
+    x = "Neurotizismus (θ)",
+    y = "P(Zustimmung)",
+    colour = "Item"
+  ) +
+  theme_classic()
+```
 
-## Grad der körperlichen Behinderung
+## Rasch-Skalierung: Rechenbeispiel
 
-::::: columns
-::: {.column width="50%"}
-![](images/guttmann-behinderung.svg)
-:::
+Eine Person mit $\theta = 0{,}5$ beantwortet zwei Items:
 
-::: {.column width="50%"}
-Gesundheitsfachkräfte wollen pflegebedürftige Personen nach dem Grad ihrer Beeinträchtigung unterscheiden.
+-   "Ich grübele viel über meine Zukunft nach." ($\beta = -1$): $P = e^{1{,}5} / (1 + e^{1{,}5}) \approx 0{,}82$
 
-Eine Möglichkeit ist, eine Guttman-Skala zu bilden, die verschiedene Tätigkeiten in der Hierarchie ihrer motorischen Komplexität bringt und zu erheben, ob Personen diese Motorik noch aufbringen können.
-:::
-:::::
+-   "Ich bin oft ohne Grund traurig." ($\beta = 1$): $P = e^{-0{,}5} / (1 + e^{-0{,}5}) \approx 0{,}38$
 
-## Unterschiede zwischen Guttman und Thurstone Skalierungen
+Die Reaktion ist also weder sicher noch ausgeschlossen. Ihre Wahrscheinlichkeit hängt vom Abstand zwischen Person und Item ab.
 
--   Positive und negative Reaktionen können sich bei einer Thurstone-Skala gegenseitig aufheben, aber nicht bei einer Guttman-Skala.
+## Rasch-Skalierung: Vorgehen
 
--   Bei der Guttman-Skala gibt es (offiziell) keine Expert:innen, die für die Vorselektion sorgen.
+1.  Itempool anlegen und binäre Reaktionen erheben (bei uns: B5T-Antworten dichotomisieren).
 
--   Guttman-Skalen sind praktisch auf Eigenschaften mit überschaubaren Ausprägungen begrenzt.
+2.  Modell schätzen: Item-Schwierigkeiten $\beta_i$ und Personen-Ausprägungen $\theta_v$ liegen danach auf einer gemeinsamen Skala.
+
+3.  Items mit schlechter Passung ausschließen oder überarbeiten.
+
+4.  Personen auf der Skala positionieren und Items über ihre Schwierigkeit ordnen.
+
+## Unsere Daten: Rasch-Modell
+
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=rasch" width="100%" height="580" style="border:none;"></iframe>
+
+## Unsere Daten: Summenscore und θ
+
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=summe_theta" width="100%" height="580" style="border:none;"></iframe>
+
 
 ## Likert-Skalierung {.midi}
 
@@ -239,28 +411,167 @@ Eine Möglichkeit ist, eine Guttman-Skala zu bilden, die verschiedene Tätigkeit
 :::
 
 ::: {.column width="85%"}
-Die von Louis Thurstone oder Louis Guttman entwickelten Skalierungen nutzen die Unterschiedlichkeit der Items (über Scores oder ihre Position in einer Ausprägungshierachie) um Unterschiede der Ausprägungen zu erfassen. Das ist allerdings nicht immer praktikabel. Thurstone-Skalierungen können darüber hinaus sehr aufwändig und teuer sein.
+Rensis Likert entwickelte ein Verfahren, das besonders (aber nicht nur!) über die Antwortkategorien der Items Unterschiede in den latenten Ausprägungen erfassen soll.
 
-Rensis Likert entwickelte eine Alternative, die besonders (aber nicht nur!) über die Antwortkategorien der Items die Unterschiedlichkeit von latenten Ausprägungen erfassen soll.
-
-Diese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durch ihre Reaktionen **konsitent** in Bezug auf eine Eigenschaft zu positionieren.
+Diese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durch ihre Reaktionen **konsistent** in Bezug auf eine Eigenschaft zu positionieren.
 :::
 :::::
 
-## Likert-Skalierung
+## Neurotizismus als Likert-Skala
 
-1.  Entwickle eine Liste von Items, die Variationen oder Aspekte des zugrunde liegenden Merkmals darstellen.
+-   10 Aussagen, jeweils vier Antwortstufen von 1 ("trifft gar nicht zu") bis 4 ("trifft genau zu"). 
 
-2.  Lege die Liste der Items Personen vor, die auf die Items mit unterschiedlichen Graden positiv, neutral oder negativ reagieren können. Die Ausprägungen der Reaktionen sind daher stets ordinal!
+-   Der Messwert ist die **Summe** der Punkte über alle Items.[^3]
 
-3.  Personen mit einer Ausprägung im unteren Bereich der Eigenschaft sollten daher sehr oft negativ auf Items reagieren und Personen mit einer hohen Ausprägung der Eigenschaft sollten sehr oft positiv reagieren.
+-   Der Summenscore behandelt die Abstände zwischen den Antwortstufen als gleich groß und alle Items als gleich gewichtig.
 
-4.  Ein Wert aus allen Reaktionen ist der Meßwert für jede Person.
+[^3]:  Negativ formulierte Items müssen vorher "umgepolt" werden.
 
-## Likert-Skalierung
+## Unsere Daten: Antworten je Item
 
-![Das Verhältnis der Verteilung der latenten Ausprägungen in der Population und der ordinalen Likert-Antworten. Quelle: [Taylor et al. (2023)](https://link.springer.com/article/10.3758/s13428-022-01814-7)](images/likert-latent1.png){width=40%}
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=items" width="100%" height="580" style="border:none;"></iframe>
 
-## Likert-Skalierung
+## Unsere Daten: Summenscore
 
-![Wahrscheinlichkeitsverteilung pro Antwortkategorie auf der zugrunde liegenden mentalen Gesundheitsausprägung; Quelle: [Reeve (2008)](https://methods.sagepub.com/ency/edvol/encyclopedia-of-survey-research-methods/chpt/item-response-theory)](images/IRT-mentalhealth.jpg){width=50%}
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=summe" width="100%" height="580" style="border:none;"></iframe>
+
+## Latenter Neurotizismus, beobachtete Antworten
+
+-   Neurotizismus ist **kontinuierlich**: Zwischen zwei Personen gibt es beliebig feine Unterschiede.
+
+-   Der B5T beobachtet pro Item nur **vier Kategorien**. Drei **Cutpoints** teilen die latente Achse in vier Abschnitte: Wer unterhalb des ersten Cutpoints liegt, antwortet "trifft gar nicht zu", wer oberhalb des dritten liegt, "trifft genau zu".
+
+-   Der Summenscore vergibt 1, 2, 3, 4 Punkte. Damit unterstellt er **Äquidistanz**: Der Schritt von "trifft gar nicht zu" zu "trifft eher nicht zu" soll für Neurotizismus genauso groß sein wie der Schritt von "trifft eher zu" zu "trifft genau zu".
+
+-   Ob das stimmt, hängt davon ab, wo die Cutpoints auf der latenten Achse liegen.
+
+
+## Unsere Daten: Schwellen der B5T-Items
+
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=theta" width="100%" height="580" style="border:none;"></iframe>
+
+::: notes
+Frage an den Hörsaal: Sind die Abstände zwischen 1|2, 2|3 und 3|4 bei allen Items gleich? Liegen sie bei allen Items an derselben Stelle? Wenn nicht: Der Summenscore unterstellt Äquidistanz und gleiche Items, die IRT schätzt beides aus den Daten.
+:::
+
+## Likert-Skalierung in der IRT: Schwellenmodell
+
+-   Die Antwortkategorien werden durch **Schwellen** getrennt, z. B. zwischen "trifft eher nicht zu" und "trifft eher zu".
+
+-   In einem Modell mit diesen Schwellen (=Partial-Credit-Modell) bestimmt jede Schwelle das Verhältnis zweier benachbarter Kategorien:
+
+$$\frac{P(X_{vi} = k \mid \theta_v)}{P(X_{vi} = k-1 \mid \theta_v)} = e^{\alpha_i(\theta_v - \delta_{ik})}$$
+
+-   Der Likert-Summenscore unterstellt gleiche Abstände zwischen den Kategorien. Das Modell schätzt die Abstände dagegen aus den Daten und macht die Annahme so überprüfbar.
+
+
+## Guttman-Skalierung
+
+::::: columns
+::: {.column width="30%"}
+![[Louis E. Guttman (1916-1987)](https://doritalt80.wixsite.com/ftas)](https://static.wixstatic.com/media/c8a426_46aa46baed894860ba6a15675c613d04~mv2.jpg/v1/fill/w_120,h_120,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c8a426_46aa46baed894860ba6a15675c613d04~mv2.jpg){width="130%"}
+:::
+
+::: {.column width="70%"}
+Auch Louis E. Guttman entwickelte ein Verfahren zur Erfassung latenter Eigenschaften.
+
+Diese Art der Skalierung setzt voraus, dass die latente Eigenschaft Ausprägungen (in überschauberer Anzahl) hat, die streng hierarchisch geordnet sind und sich perfekt trennscharf verhalten.
+:::
+:::::
+
+## Guttman-Skalierung
+
+1.  Entwickle eine Liste von Items, die alle Ausprägungen des Merkmals erfassen. Die Items müssen sich streng nach der Hierarchie der Ausprägungen sortieren lassen (z.B.: von gelegentlichen Sorgen bis zu Sorgen, die den Alltag bestimmen) und dürfen sich nicht überschneiden.
+
+2.  Lege die Liste Personen vor, die binär reagieren müssen: z.B.: ablehnen oder zustimmen / lösen oder nicht lösen.
+
+3.  Die Anzahl aller positiven Reaktionen pro Person bildet eine Rangfolge, die die Ausprägung der latenten Eigenschaft wiedergibt.
+
+## Neurotizismus als Guttman-Skala {.midi}
+
+:::::: columns
+::: {.column .callout width="55%"}
+## In den letzten vier Wochen ...
+
+1.  ... habe ich mir über etwas Sorgen gemacht.
+
+2.  ... haben mich Sorgen an mehreren Tagen beschäftigt.
+
+3.  ... habe ich wegen Grübeleien schlecht eingeschlafen.
+
+4.  ... habe ich wegen Sorgen oder Nervosität etwas abgesagt oder vermieden.
+
+5.  ... haben Sorgen oder Nervosität fast jeden Tag meinen Alltag bestimmt.
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="40%"}
+Die B5T-Items lassen sich nicht streng ordnen: Wer oft nervös ist, muss nicht grundlos traurig sein.
+
+Für eine Guttman-Skala brauchen wir Items mit **aufsteigender Intensität**: Wer Item 4 bejaht, sollte auch 1 bis 3 bejahen.
+
+*Eigene Beispielitems (Teil B der Befragung), ohne Gewähr auf psychometrische Qualität.*
+:::
+::::::
+
+## Einschätzung der körperlichen Behinderung als Guttman-Skala
+
+![](images/guttmann-behinderung.svg){width=100%}
+
+## Unsere Daten: Guttman-Skalogramm
+
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=guttman" width="100%" height="580" style="border:none;"></iframe>
+
+## Guttman-Skalierung in der IRT: Grenzfall
+
+-   Die Kennlinie ist eine **Sprungfunktion**: Oberhalb der Schwelle $\beta_i$ ist eine positive Reaktion sicher, darunter ausgeschlossen.
+
+$$P(X_{vi} = 1 \mid \theta_v) = \begin{cases} 1 & \text{für } \theta_v \geq \beta_i \\ 0 & \text{für } \theta_v < \beta_i \end{cases}$$
+
+-   Formal entspricht das dem Grenzfall einer unendlichen Trennschärfe ($\alpha_i \to \infty$).
+
+-   Abweichungen von der Reihenfolge sind im (einfachen!) Modell nicht vorgesehen. 
+
+## Guttman vs. Rasch: Kennlinien
+
+```{r}
+#| label: fig-guttman-rasch
+#| fig-height: 4
+#| fig-width: 8
+#| fig-cap: "Kennlinie des Items „... habe ich wegen Grübeleien schlecht eingeschlafen“ mit Schwelle β = 0: deterministisch nach Guttman (Sprungfunktion) und probabilistisch nach Rasch (logistisch)."
+library(ggplot2)
+
+theta <- seq(-4, 4, length.out = 400)
+
+df_gr <- rbind(
+  data.frame(theta = theta, p = as.numeric(theta >= 0), Modell = "Guttman (deterministisch)"),
+  data.frame(theta = theta, p = plogis(theta - 0), Modell = "Rasch (probabilistisch)")
+)
+
+ggplot(df_gr, aes(x = theta, y = p, colour = Modell)) +
+  geom_line(linewidth = 1) +
+  labs(
+    x = "Neurotizismus (θ)",
+    y = "P(ja)",
+    colour = NULL
+  ) +
+  theme_classic()
+```
+
+## Rasch vs. Guttman
+
+-   Guttman verlangt eine **deterministische** Ordnung: Wer ein schweres Item bejaht, bejaht auch alle leichteren.
+
+-   Rasch behandelt Abweichungen von dieser Reihenfolge **probabilistisch**. Sie sind möglich, aber umso unwahrscheinlicher, je größer der Abstand zwischen Person und Item ist.
+
+-   Bei Guttman wird die Güte über den Reproduzierbarkeitskoeffizienten beurteilt (Faustregel: CR ≥ 0,90), bei Rasch über die statistische Modellpassung.
+
+## Einordnung: Verfahren im Überblick {.midi}
+
+| Verfahren  | Antworten | Geschätzte Parameter | unsere Daten |
+|----------------|---------------|----------------------|
+| Rasch   | binär | Schwierigkeit $\beta_i$ je Item | B5T-Items, dichotomisiert |
+| Likert (Schwellenmodell) |  ordinal | Schwellen $\delta_{ik}$ und $\alpha_i$ | B5T-Items, vierstufig |
+| Guttman | Sprungfunktion | Schwelle je Item, keine Abweichungen | 5 eigene Items mit steigender Intensität |

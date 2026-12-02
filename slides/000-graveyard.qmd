@@ -1,0 +1,58 @@
+# Aus 05-Skalierung.qmd entfernt (Umstellung auf das Neurotizismus-Beispiel)
+
+## Misanthrophie
+
+::::: columns
+::: {.column width="30%"}
+![](images/hate-girl.jpeg)
+:::
+
+::: {.column width="70%"}
+Bitte diesem [Link](https://f25ju5-andreas-haupt.shinyapps.io/misanthro) folgen oder ![](images/poll_misanthro.png)
+:::
+:::::
+
+## Guttman-Skalierung: Antisemitismus {.midi}
+
+:::::: columns
+::: {.column .callout width="50%"}
+## Würden Sie es begrüßen, wenn
+
+1.  Juden Deutschland besuchen.
+
+2.  Juden sich in Deutschland niederlassen.
+
+3.  Sie einen Juden als Arbeitskollegen haben.
+
+4.  Sie einen Juden als Freund haben.
+
+5.  Sie einen Juden heiraten würden.
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="45%"}
+Für eine Skala von Antisemitismus können wir eine Hierarchie sozialer Beziehungen nach "persönlicher Nähe" aufstellen.
+
+Wir können dann Personen danach unterscheiden, wie nah sie jüdische Personen an sich heranlassen.
+:::
+::::::
+
+## Grad der körperlichen Behinderung
+
+::::: columns
+::: {.column width="50%"}
+![](images/guttmann-behinderung.svg)
+:::
+
+::: {.column width="50%"}
+Gesundheitsfachkräfte wollen pflegebedürftige Personen nach dem Grad ihrer Beeinträchtigung unterscheiden.
+
+Eine Möglichkeit ist, eine Guttman-Skala zu bilden, die verschiedene Tätigkeiten in der Hierarchie ihrer motorischen Komplexität bringt und zu erheben, ob Personen diese Motorik noch aufbringen können.
+:::
+:::::
+
+## Likert-Skalierung
+
+![Wahrscheinlichkeitsverteilung pro Antwortkategorie auf der zugrunde liegenden mentalen Gesundheitsausprägung; Quelle: [Reeve (2008)](https://methods.sagepub.com/ency/edvol/encyclopedia-of-survey-research-methods/chpt/item-response-theory)](images/IRT-mentalhealth.jpg){width=50%}

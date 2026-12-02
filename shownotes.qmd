@@ -529,3 +529,44 @@ Für die Messung heißt das: Ein Hochsensibilitätstest ist kein Autismus-Screen
 
 \[13\] American Psychiatric Association. (2013). *Diagnostic and statistical manual of mental disorders* (5. Aufl.). <https://doi.org/10.1176/appi.books.9780890425596>
 :::
+
+# Vertiefung zu Skalierungsverfahren
+
+Die Folien zur Skalierung stellen mehrere Verfahren nebeneinander. Die folgende Erläuterung geht auf die Thurstone-Skalierung ausführlicher ein.
+
+## Thurstone-Skalierung
+
+### Ausgangspunkt
+
+Louis Leon Thurstone (1887-1955) wollte Einstellungen so messen, dass die Abstände zwischen den Aussagen einer Skala vergleichbar sind. Seine Grundidee: Nicht die Forschenden legen fest, wie weit zwei Aussagen auseinanderliegen, sondern Menschen beurteilen die Aussagen. Die Methode beruht auf Überlegungen zum Vergleichsurteil: Bei wiederholtem Vergleichen zweier Reize schwankt die Wahrnehmung, und aus den Vergleichsurteilen lassen sich Abstände auf einer latenten Skala schätzen. Das Verfahren der gleicherscheinenden Intervalle, das hier beschrieben wird, veröffentlichten Thurstone und Chave 1929 als Messverfahren für Einstellungen.
+
+### Das Verfahren in sechs Schritten
+
+1.  **Itempool:** Es wird eine große Zahl von Aussagen gesammelt, die das gesamte Spektrum der Einstellung zum Gegenstand abdeckt. Jede Aussage soll möglichst eindeutig nur eine Position ausdrücken.
+
+2.  **Beurteilung durch Expert:innen (engl. *judges*):** Die Aussagen werden Beurteiler:innen vorgelegt, die jede Aussage auf einer Skala von sehr ungünstig bis sehr günstig einordnen. Klassisch geschieht dies in 11 Stapeln, in die die Aussagen sortiert werden.
+
+3.  **Skalenwert:** Für jede Aussage wird der Median der Einordnungen aller Beurteiler:innen bestimmt. Der Skalenwert gibt die Position der Aussage auf dem Kontinuum an. Die Folien sprechen vom Durchschnitt; der Median ist gegenüber Ausreißern in den Urteilen robuster.
+
+4.  **Eindeutigkeit:** Für jede Aussage wird die Streuung der Urteile berechnet, meist als Quartilsabweichung (halbe Distanz zwischen 1. und 3. Quartil). Aussagen mit großer Streuung, bei denen sich die Beurteiler:innen uneinig sind, werden ausgeschlossen.
+
+5.  **Auswahl:** Aus den verbleibenden Aussagen wird eine Auswahl getroffen, deren Skalenwerte das Kontinuum möglichst gleichmäßig abdecken. Erst dadurch entstehen Intervalle, die von den Beurteiler:innen als gleich groß wahrgenommen werden.
+
+6.  **Anwendung und Score:** Befragte kreuzen jede Aussage an, der sie zustimmen. Der Score einer Person ist der Median der Skalenwerte aller zugestimmten Aussagen. Eine einfache Summe der Antworten wäre dagegen von der Zahl der zugestimmten Aussagen abhängig und würde die Skalenwerte nicht berücksichtigen.
+
+### Beispiel: Kontakt in Wohnsiedlungen
+
+In der Folie zur Skala für die Kontaktsituation in Wohnsiedlungen stehen sieben Aussagen mit Skalenwerten zwischen -3,05 und +3,30. Die Vorzeichen sind hier keine Richtung der Zustimmung, sondern markieren die Position auf dem Kontinuum. Die Aussage "Keinem Menschen in der Nachbarschaft würde es auffallen, wenn mir etwas zustieße" (-3,05) liegt am einen Ende, "Hier in der Siedlung haben die Menschen keine Geheimnisse voreinander" (+3,30) am anderen. Dass die Aussage zur Zurückgezogenheit (+1,79) im oberen Bereich liegt, zeigt, dass sich der Skalenwert nicht allein aus dem Wortlaut ergibt, sondern aus der Einordnung durch die Beurteiler:innen.
+
+### Stärken und Schwächen
+
+-   Die Skalenwerte stammen von den Beurteiler:innen und nicht aus den Befragten. Die Abstände sind damit vor der Befragung festgelegt.
+-   Das Verfahren ist aufwändig: Es braucht viele Aussagen, viele Beurteiler:innen und eine Sortierarbeit, die sich nur schwer abkürzen lässt.
+-   Die Einordnung durch die Beurteiler:innen kann kulturell und zeitlich geprägt sein. Die Skalenwerte gelten daher nur für die Population, aus der die Beurteiler:innen stammen, und für die Aussagen, die sie erhalten haben.
+-   Befragte können nur zustimmen oder ablehnen. Abstufungen der Zustimmung gehen verloren. Hier setzt die Likert-Skalierung an, die auf Antwortabstufungen setzt, dafür aber auf die Gleichabständigkeit verzichtet.
+
+### Literatur
+
+Thurstone, L. L. (1928). Attitudes can be measured. *American Journal of Sociology*, 33(4), 529-554.
+
+Thurstone, L. L., & Chave, E. J. (1929). *The Measurement of Attitude*. University of Chicago Press.
