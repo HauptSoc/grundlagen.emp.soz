@@ -67,12 +67,20 @@ def icc(th, v):
     return v["gamma"] + (1 - v["gamma"]) / (1 + np.exp(-v["alpha"] * (th - v["beta"])))
 
 
+# Nur für diese Karte: 60/40-Aufteilung und kleinere Formel
+LAYOUT_STYLE = """
+.kennlinie-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: center; }
+.kennlinie-grid > * { min-width: 0; }
+.kennlinie-grid .latex-tangle__stage { font-size: 0.8em; }
+"""
+
 app_ui = ui.page_fluid(
     style_tag(),
-    ui.layout_columns(
+    ui.tags.style(LAYOUT_STYLE),
+    ui.div(
         output_widget("formel"),
         ui.output_plot("kennlinie", height="340px"),
-        col_widths=[5, 7],
+        class_="kennlinie-grid",
     ),
 )
 
@@ -89,7 +97,7 @@ def server(input, output, session):
     def kennlinie():
         v = reactive_read(formel_widget(), "values")
         vc = reactive_read(formel_widget(), "committed_values")
-        fig, ax = neue_figur(width=7.2, height=3.6)
+        fig, ax = neue_figur(width=5.2, height=3.6)
         ax.plot(THETA, icc(THETA, vc), color=COL["f"], lw=1.5, ls=":", label="vor dem Ziehen")
         ax.plot(THETA, icc(THETA, v), color=COL["f"], lw=2.5, label="aktuell")
         p = icc(v["theta"], v)
@@ -101,8 +109,8 @@ def server(input, output, session):
             ax.text(-2.95, v["gamma"] + 0.02, f"γ = {v['gamma']:.2f}", color=COL["gamma"])
         ax.set_ylabel("P(Zustimmung | θ)")
         ax.set_title(
-            f"„Ich mache mir oft unnütze Sorgen.“ (ja/nein)   "
-            f"θ = {v['theta']:.1f}  →  P = {p:.2f}", fontsize=11)
+            f"„Ich mache mir oft unnütze Sorgen.“ (ja/nein)\n"
+            f"θ = {v['theta']:.1f}  →  P = {p:.2f}", fontsize=10)
         ax.legend(loc="lower right", frameon=False, fontsize=9)
         fig.tight_layout()
         return fig
