@@ -311,7 +311,7 @@ Hinweis: Die Cutpoints des latenten Antwortmodells entsprechen inhaltlich den Sc
 
 ::::: columns
 ::: {.column width="30%"}
-[Georg Rasch (1901-1980)](https://www.rasch.org/gifs/rasch.gif)
+![Georg Rasch (1901-1980)](https://www.rasch.org/gifs/rasch.gif)
 :::
 
 ::: {.column width="70%"}
@@ -372,15 +372,6 @@ ggplot(df_icc, aes(x = theta, y = p, colour = item)) +
   theme_classic()
 ```
 
-## Rasch-Skalierung: Rechenbeispiel
-
-Eine Person mit $\theta = 0{,}5$ beantwortet zwei Items:
-
--   "Ich grübele viel über meine Zukunft nach." ($\beta = -1$): $P = e^{1{,}5} / (1 + e^{1{,}5}) \approx 0{,}82$
-
--   "Ich bin oft ohne Grund traurig." ($\beta = 1$): $P = e^{-0{,}5} / (1 + e^{-0{,}5}) \approx 0{,}38$
-
-Die Reaktion ist also weder sicher noch ausgeschlossen. Ihre Wahrscheinlichkeit hängt vom Abstand zwischen Person und Item ab.
 
 ## Rasch-Skalierung: Vorgehen
 
@@ -435,7 +426,7 @@ Diese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durc
 
 <iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=summe" width="100%" height="580" style="border:none;"></iframe>
 
-## Latenter Neurotizismus, beobachtete Antworten
+## Latenter Neurotizismus, beobachtete Antworten {.smaller}
 
 -   Neurotizismus ist **kontinuierlich**: Zwischen zwei Personen gibt es beliebig feine Unterschiede.
 
@@ -454,7 +445,7 @@ Diese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durc
 Frage an den Hörsaal: Sind die Abstände zwischen 1|2, 2|3 und 3|4 bei allen Items gleich? Liegen sie bei allen Items an derselben Stelle? Wenn nicht: Der Summenscore unterstellt Äquidistanz und gleiche Items, die IRT schätzt beides aus den Daten.
 :::
 
-## Likert-Skalierung in der IRT: Schwellenmodell
+## Likert-Skalierung in der IRT: Schwellenmodell {.smaller}
 
 -   Die Antwortkategorien werden durch **Schwellen** getrennt, z. B. zwischen "trifft eher nicht zu" und "trifft eher zu".
 
@@ -512,15 +503,52 @@ Die B5T-Items lassen sich nicht streng ordnen: Wer oft nervös ist, muss nicht g
 
 Für eine Guttman-Skala brauchen wir Items mit **aufsteigender Intensität**: Wer Item 4 bejaht, sollte auch 1 bis 3 bejahen.
 
-*Eigene Beispielitems (Teil B der Befragung), ohne Gewähr auf psychometrische Qualität.*
 :::
 ::::::
 
-## Einschätzung der körperlichen Behinderung als Guttman-Skala
 
-![](images/guttmann-behinderung.svg){width=100%}
+## Guttman-Skalierung: Antisemitismus {.midi}
 
-## Unsere Daten: Guttman-Skalogramm
+:::::: columns
+::: {.column .callout width="50%"}
+## Würden Sie es begrüßen, wenn
+
+1.  Juden Deutschland besuchen.
+
+2.  Juden sich in Deutschland niederlassen.
+
+3.  Sie einen Juden als Arbeitskollegen haben.
+
+4.  Sie einen Juden als Freund haben.
+
+5.  Sie einen Juden heiraten würden.
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="45%"}
+Für eine Skala von Antisemitismus können wir eine Hierarchie sozialer Beziehungen nach "persönlicher Nähe" aufstellen.
+
+Wir können dann Personen danach unterscheiden, wie nah sie jüdische Personen an sich heranlassen.
+:::
+::::::
+
+## Grad der körperlichen Behinderung
+
+::::: columns
+::: {.column width="50%"}
+![](images/guttmann-behinderung.svg)
+:::
+
+::: {.column width="50%"}
+Gesundheitsfachkräfte wollen pflegebedürftige Personen nach dem Grad ihrer Beeinträchtigung unterscheiden.
+
+Eine Möglichkeit ist, eine Guttman-Skala zu bilden, die verschiedene Tätigkeiten in der Hierarchie ihrer motorischen Komplexität bringt und zu erheben, ob Personen diese Motorik noch aufbringen können.
+:::
+:::::
+
+## Unsere Daten:
 
 <iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=guttman" width="100%" height="580" style="border:none;"></iframe>
 

@@ -8898,7 +8898,7 @@
     "href": "slides/05-Skalierung.html#rasch-skalierung",
     "title": "Unterscheiden: Skalierung",
     "section": "Rasch-Skalierung",
-    "text": "Rasch-Skalierung\n\n\nGeorg Rasch (1901-1980)\n\nDas einfachste Modell der Item-Response-Theorie geht auf den dänischen Mathematiker Georg Rasch zurück. Er formulierte es 1960 zunächst für Intelligenz- und Leistungstests.\nDas Rasch-Modell ist ein “Ein-Parameter-Model”: Je Item wird nur die Schwierigkeit geschätzt, die Trennschärfe ist für alle Items gleich, es gibt nur binäre Reaktionsmöglichkeiten (ja/nein; falsch/richtig)."
+    "text": "Rasch-Skalierung\n\n\n\n\n\nGeorg Rasch (1901-1980)\n\n\n\nDas einfachste Modell der Item-Response-Theorie geht auf den dänischen Mathematiker Georg Rasch zurück. Er formulierte es 1960 zunächst für Intelligenz- und Leistungstests.\nDas Rasch-Modell ist ein “Ein-Parameter-Model”: Je Item wird nur die Schwierigkeit geschätzt, die Trennschärfe ist für alle Items gleich, es gibt nur binäre Reaktionsmöglichkeiten (ja/nein; falsch/richtig)."
   },
   {
     "objectID": "slides/05-Skalierung.html#rasch-skalierung-grundidee",
@@ -9108,7 +9108,7 @@
     "href": "slides/05-Skalierung.html#neurotizismus-als-guttman-skala",
     "title": "Unterscheiden: Skalierung",
     "section": "Neurotizismus als Guttman-Skala",
-    "text": "Neurotizismus als Guttman-Skala\n\n\n\n\n\nIn den letzten vier Wochen …\n\n\n\n… habe ich mir über etwas Sorgen gemacht.\n… haben mich Sorgen an mehreren Tagen beschäftigt.\n… habe ich wegen Grübeleien schlecht eingeschlafen.\n… habe ich wegen Sorgen oder Nervosität etwas abgesagt oder vermieden.\n… haben Sorgen oder Nervosität fast jeden Tag meinen Alltag bestimmt.\n\n\n\n\n\n\n\nDie B5T-Items lassen sich nicht streng ordnen: Wer oft nervös ist, muss nicht grundlos traurig sein.\nFür eine Guttman-Skala brauchen wir Items mit aufsteigender Intensität: Wer Item 4 bejaht, sollte auch 1 bis 3 bejahen.\nEigene Beispielitems (Teil B der Befragung), ohne Gewähr auf psychometrische Qualität."
+    "text": "Neurotizismus als Guttman-Skala\n\n\n\n\n\nIn den letzten vier Wochen …\n\n\n\n… habe ich mir über etwas Sorgen gemacht.\n… haben mich Sorgen an mehreren Tagen beschäftigt.\n… habe ich wegen Grübeleien schlecht eingeschlafen.\n… habe ich wegen Sorgen oder Nervosität etwas abgesagt oder vermieden.\n… haben Sorgen oder Nervosität fast jeden Tag meinen Alltag bestimmt.\n\n\n\n\n\n\n\nDie B5T-Items lassen sich nicht streng ordnen: Wer oft nervös ist, muss nicht grundlos traurig sein.\nFür eine Guttman-Skala brauchen wir Items mit aufsteigender Intensität: Wer Item 4 bejaht, sollte auch 1 bis 3 bejahen."
   },
   {
     "objectID": "slides/05-Skalierung.html#unsere-daten-guttman-skalogramm",
@@ -9228,5 +9228,12 @@
     "title": "Unterscheiden: Skalierung",
     "section": "Einschätzung der körperlichen Behinderung als Guttman-Skala",
     "text": "Einschätzung der körperlichen Behinderung als Guttman-Skala"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#unsere-daten",
+    "href": "slides/05-Skalierung.html#unsere-daten",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Unsere Daten:",
+    "text": "Unsere Daten:"
   }
 ]
