@@ -6,23 +6,29 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+  <meta name="generator" content="quarto-1.11.9">
 
   <title>Methoden empirischer Sozialforschung – Unterscheiden: Skalierung</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -31,7 +37,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0fc9ac058f285ae292f42b84e0fc8eda.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-db399e41a529d148fd67241082db68c0.css">
   <link rel="stylesheet" href="global.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -124,6 +130,10 @@
       margin-right: 0; 
     }
   </style>
+  <meta name="mermaid-theme" content="neutral">
+  <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -713,9 +723,194 @@ Figure&nbsp;3: Kennlinie des Items „… habe ich wegen Grübeleien schlecht ei
 </tr>
 </tbody>
 </table>
-
+</section>
+<section>
+<section id="warum-das-alles" class="title-slide slide level1 center">
+<h1>Warum das alles?</h1>
 
 </section>
+<section id="der-daten-generierende-prozess-dgp" class="slide level2 smaller">
+<h2>Der Daten generierende Prozess (DGP)</h2>
+<ul>
+<li><p>Die Ergebnisse unserer Messungen von Ausprägungen regnen nicht in unsere Datensätze hinein.</p></li>
+<li><p>Sie sind das Resultat eines <em>Daten generierenden Prozesses</em> (DGP) - das ist die <em>Gesamtheit</em> aller Prozesse, die zu den Daten geführt hat, mit denen wir arbeiten.</p></li>
+<li><p>Zum DGP gehören mindestens:</p>
+<ul>
+<li>soziale Prozesse (<span class="math inline">\(X \rightarrow Y\)</span>)</li>
+<li>Operationalisierung, Konzeptspezifikation</li>
+<li>Reaktionen auf Mess-/Beobachtungsinstrumente</li>
+<li>Messfehler</li>
+<li>Grad der Selektion in die Messung/Beobachtung</li>
+<li>Eingabe der Daten</li>
+</ul></li>
+</ul>
+</section>
+<section id="von-dingen-in-der-welt-zu-daten" class="slide level2">
+<h2>Von Dingen “in der Welt” zu “Daten”</h2>
+<p><a href="images/total-survey-error.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img data-src="images/total-survey-error.svg" style="width:100.0%"></a></p>
+</section>
+<section id="does-every-body-count" class="slide level2">
+<h2>Does every(-)body count?</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-natsal-replik" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-natsal-replik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="05-Skalierung_files/figure-revealjs/fig-natsal-replik-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;4: "><img data-src="05-Skalierung_files/figure-revealjs/fig-natsal-replik-1.svg" id="fig-natsal-replik"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-natsal-replik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="does-every-body-count-1" class="slide level2">
+<h2>Does every(-)body count?</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-schema-heaping" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-schema-heaping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="05-Skalierung_files/figure-revealjs/fig-schema-heaping-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;5: Schematische Simulation: latente Verteilung und beobachtete Angaben über eine Response-Funktion mit Rundung."><img data-src="05-Skalierung_files/figure-revealjs/fig-schema-heaping-1.svg"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schema-heaping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Schematische Simulation: latente Verteilung und beobachtete Angaben über eine Response-Funktion mit Rundung.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="does-every-body-count-2" class="slide level2">
+<h2>Does every(-)body count?</h2>
+<div class="cell" data-reveal="true" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["**soziale Prozesse**"]
+  G["Geschlecht"]
+  T["θ: wahre Anzahl&lt;br/&gt;von Sexualpartnern"]
+end
+
+subgraph S2["**Item Response**"]
+direction TB
+  RF["Reaktion auf Item &lt;br/&gt; (=response function)"]
+  RA["Auf/Abrunden &lt;br/&gt; bei Unsicherheit"]
+  SE["Soziale Erwünschtheit"] --&gt; UO["Under-/Overreporting"]
+end 
+
+subgraph S3["**Datenerhebung**"]
+  Y["Y: **Angabe** der Anzahl&lt;br/&gt; von Sexualpartnern"]
+end
+
+  G --&gt;|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  RA &amp; UO ---|"weiteres Element von"| RF
+
+  S2 --&gt;|"führt bei identischer Anzahl &lt;br/&gt;von Sexualpartnern &lt;br/&gt; zu Unterschieden in der"| Y 
+
+
+  
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="fühlen-sie-sich-öfter-einsam" class="slide level2">
+<h2>Fühlen Sie sich öfter einsam?</h2>
+<div class="cell" data-reveal="true" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["**soziale Prozesse**"]
+  G["Geschlecht"]
+  T["θ: wahrem &lt;br/&gt; Einsamkeitsempfinden"]
+end
+
+subgraph S2["**Item Response**"]
+direction TB
+  G2["Geschlecht"]
+  subgraph E["Aktivierung von"]
+    GE(["`Sozial einsam`"])
+    IE(["`Emotional einsam`"])
+    AE(["`Affiliativ einsam`"])
+  end
+  RF["Reaktion auf Item &lt;br/&gt; (=response function)"]
+end 
+
+subgraph S3["**Datenerhebung**"]
+  Y["Y: ja/nein"]
+end
+
+  G --&gt;|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  G2 --&gt; E
+  E --&gt; RF
+
+  S2 --&gt;|"führt bei gleichem θ &lt;br/&gt; zu Unterschieden in der Reaktion"| Y 
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sexismus-in-evaluationen" class="slide level2">
+<h2>Sexismus in Evaluationen</h2>
+<div class="cell" data-reveal="true" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["**soziale Prozesse**"]
+  G["Qualität der Lehre"]
+  T["θ: wahrer &lt;br/&gt; Zufriedenheit"]
+end
+
+subgraph S2["**Item Response**"]
+direction LR
+  SE["Sexismus"]
+  G2["Geschlecht Dozent:in"]
+  RF["Reaktion auf Item &lt;br/&gt; (=response function)"]
+  E@{shape: f-circ}
+end 
+
+subgraph S3["**Datenerhebung**"]
+  Y["Y: Evaluationswert"]
+end
+
+  G --&gt;|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  G2 --- E --&gt; RF
+  SE --&gt; E
+  S2 --&gt;|"führt bei gleichem θ &lt;br/&gt; zu Unterschieden in der Reaktion"| Y 
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+
+
+</section></section>
 
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -752,7 +947,7 @@ Figure&nbsp;3: Kennlinie des Items „… habe ich wegen Grübeleien schlecht ei
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1083,7 +1278,8 @@ Figure&nbsp;3: Kennlinie des Items „… habe ich wegen Grübeleien schlecht ei
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1092,8 +1288,69 @@ Figure&nbsp;3: Kennlinie des Items „… habe ich wegen Grübeleien schlecht ei
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1107,6 +1364,7 @@ Figure&nbsp;3: Kennlinie des Items „… habe ich wegen Grübeleien schlecht ei
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

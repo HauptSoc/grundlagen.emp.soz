@@ -9235,5 +9235,89 @@
     "title": "Unterscheiden: Skalierung",
     "section": "Unsere Daten:",
     "text": "Unsere Daten:"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#warum-das-alles",
+    "href": "slides/05-Skalierung.html#warum-das-alles",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Warum das alles?",
+    "text": "Warum das alles?\n\n\n\n\n\n\nflowchart TB\n  G[\"Geschlecht\"]\n  T[\"θ: wahre Anzahl&lt;br/&gt;Sexualpartner\"]\n  RF[\"Response-Funktion\"]\n  Y[\"Y: **Angabe** der Anzahl&lt;br/&gt; von Sexualpartnern\"]\n\n  G --&gt;|\"führt zu Unterschieden in\"| T \n  T --&gt;|\"Element von\"| RF\n  G --&gt;|\"Element von\"| RF \n  RF --&gt;|\"führt bei identischer Anzahl &lt;br/&gt;von Sexualpartnern &lt;br/&gt; zu Unterschieden in der\"| Y"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#does-every-body-count",
+    "href": "slides/05-Skalierung.html#does-every-body-count",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Does every(-)body count?",
+    "text": "Does every(-)body count?\n\n\n\n\n\n\n\n\nFigure 4"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#berichtete-sexualpartner-natsal-3",
+    "href": "slides/05-Skalierung.html#berichtete-sexualpartner-natsal-3",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Berichtete Sexualpartner: Natsal-3",
+    "text": "Berichtete Sexualpartner: Natsal-3\n\n\n\n\n\n\n\n\nFigure 4: Nachzeichnung von Figure 1 (Natsal-3), Werte grob abgelesen; Achse bei 50 abgeschnitten."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#schematisch-latent-vs.-beobachtet",
+    "href": "slides/05-Skalierung.html#schematisch-latent-vs.-beobachtet",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Schematisch: latent vs. beobachtet",
+    "text": "Schematisch: latent vs. beobachtet\n\n\n\n\n\n\n\n\nFigure 5: Schematische Simulation: latente Verteilung und beobachtete Angaben über eine Response-Funktion mit Rundung."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#does-every-body-count-1",
+    "href": "slides/05-Skalierung.html#does-every-body-count-1",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Does every(-)body count?",
+    "text": "Does every(-)body count?\n\n\n\n\n\n\n\n\nFigure 5: Schematische Simulation: latente Verteilung und beobachtete Angaben über eine Response-Funktion mit Rundung."
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#does-every-body-count-2",
+    "href": "slides/05-Skalierung.html#does-every-body-count-2",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Does every(-)body count?",
+    "text": "Does every(-)body count?\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Geschlecht\"]\n  T[\"θ: wahre Anzahl&lt;br/&gt;von Sexualpartnern\"]\nend\n\nsubgraph S2[\"**Item Response**\"]\ndirection TB\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\n  RA[\"Auf/Abrunden &lt;br/&gt; bei Unsicherheit\"]\n  SE[\"Soziale Erwünschtheit\"] --&gt; UO[\"Under-/Overreporting\"]\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: **Angabe** der Anzahl&lt;br/&gt; von Sexualpartnern\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  RA & UO ---|\"weiteres Element von\"| RF\n\n  S2 --&gt;|\"führt bei identischer Anzahl &lt;br/&gt;von Sexualpartnern &lt;br/&gt; zu Unterschieden in der\"| Y"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#does-every-body-count-3",
+    "href": "slides/05-Skalierung.html#does-every-body-count-3",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Does every(-)body count?",
+    "text": "Does every(-)body count?\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Geschlecht\"]\n  T[\"θ: wahrem Einsamkeitsempfinden\"]\nend\n\nsubgraph S2[\"**Item Response**: Fühlen Sie sich öfter einsam?\"]\ndirection TB\n  G2[\"Geschlecht\"]\n  subgraph E[\"Aktivierung von\"]\n    GE([\"`Sozial einsam`\"])\n    IE([\"`Emotional einsam`\"])\n    AE([\"`Affiliativ einsam`\"])\n  end\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: ja/nein\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  G2 --&gt; E\n  E --&gt; RF\n\n  S2 --&gt;|\"führt bei gleichem &lt;br/&gt; Einsamkeitsempfinden &lt;br/&gt; zu Unterschieden in der Reaktion\"| Y"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#fühlen-sie-sich-öfter-einsam",
+    "href": "slides/05-Skalierung.html#fühlen-sie-sich-öfter-einsam",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Fühlen Sie sich öfter einsam?",
+    "text": "Fühlen Sie sich öfter einsam?\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Geschlecht\"]\n  T[\"θ: wahrem &lt;br/&gt; Einsamkeitsempfinden\"]\nend\n\nsubgraph S2[\"**Item Response**\"]\ndirection TB\n  G2[\"Geschlecht\"]\n  subgraph E[\"Aktivierung von\"]\n    GE([\"`Sozial einsam`\"])\n    IE([\"`Emotional einsam`\"])\n    AE([\"`Affiliativ einsam`\"])\n  end\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: ja/nein\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  G2 --&gt; E\n  E --&gt; RF\n\n  S2 --&gt;|\"führt bei gleichem θ &lt;br/&gt; zu Unterschieden in der Reaktion\"| Y"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#sexismus-in-evaluationen",
+    "href": "slides/05-Skalierung.html#sexismus-in-evaluationen",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Sexismus in Evaluationen",
+    "text": "Sexismus in Evaluationen\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Qualität der Lehre\"]\n  T[\"θ: wahrer &lt;br/&gt; Zufriedenheit\"]\nend\n\nsubgraph S2[\"**Item Response**\"]\ndirection LR\n  SE[\"Sexismus\"]\n  G2[\"Geschlecht Dozent:in\"]\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\n  E@{shape: f-circ}\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: Evaluationswert\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  G2 --- E --&gt; RF\n  SE --&gt; E\n  S2 --&gt;|\"führt bei gleichem θ &lt;br/&gt; zu Unterschieden in der Reaktion\"| Y"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#der-daten-generierende-prozess-dgp",
+    "href": "slides/05-Skalierung.html#der-daten-generierende-prozess-dgp",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Der Daten generierende Prozess (DGP)",
+    "text": "Der Daten generierende Prozess (DGP)\n\nDie Ergebnisse unserer Messungen von Ausprägungen regnen nicht in unsere Datensätze hinein.\nSie sind das Resultat eines Daten generierenden Prozesses (DGP) - das ist die Gesamtheit aller Prozesse, die zu den Daten geführt hat, mit denen wir arbeiten.\nZum DGP gehören mindestens:\n\nsoziale Prozesse (\\(X \\rightarrow Y\\))\nOperationalisierung, Konzeptspezifikation\nReaktionen auf Mess-/Beobachtungsinstrumente\nMessfehler\nGrad der Selektion in die Messung/Beobachtung\nEingabe der Daten"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#total-survey-error",
+    "href": "slides/05-Skalierung.html#total-survey-error",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Total Survey Error",
+    "text": "Total Survey Error"
+  },
+  {
+    "objectID": "slides/05-Skalierung.html#von-dingen-in-der-welt-zu-daten",
+    "href": "slides/05-Skalierung.html#von-dingen-in-der-welt-zu-daten",
+    "title": "Unterscheiden: Skalierung",
+    "section": "Von Dingen “in der Welt” zu “Daten”",
+    "text": "Von Dingen “in der Welt” zu “Daten”"
   }
 ]

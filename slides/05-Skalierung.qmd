@@ -307,6 +307,7 @@ Hinweis: Die Cutpoints des latenten Antwortmodells entsprechen inhaltlich den Sc
 
 <iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=kurven&item=4" width="100%" height="580" style="border:none;"></iframe>
 
+
 ## Rasch-Skalierung
 
 ::::: columns
@@ -603,3 +604,184 @@ ggplot(df_gr, aes(x = theta, y = p, colour = Modell)) +
 | Rasch   | binär | Schwierigkeit $\beta_i$ je Item | B5T-Items, dichotomisiert |
 | Likert (Schwellenmodell) |  ordinal | Schwellen $\delta_{ik}$ und $\alpha_i$ | B5T-Items, vierstufig |
 | Guttman | Sprungfunktion | Schwelle je Item, keine Abweichungen | 5 eigene Items mit steigender Intensität |
+
+# Warum das alles?
+
+## Der Daten generierende Prozess (DGP) {.smaller}
+
+- Die Ergebnisse unserer Messungen von Ausprägungen regnen nicht in unsere Datensätze hinein. 
+
+- Sie sind das Resultat eines *Daten generierenden Prozesses* (DGP) - das ist die *Gesamtheit* aller Prozesse, die zu den Daten geführt hat, mit denen wir arbeiten. 
+
+- Zum DGP gehören mindestens: 
+    - soziale Prozesse ($X \rightarrow Y$)
+    - Operationalisierung, Konzeptspezifikation
+    - Reaktionen auf Mess-/Beobachtungsinstrumente
+    - Messfehler 
+    - Grad der Selektion in die Messung/Beobachtung
+    - Eingabe der Daten 
+
+## Von Dingen "in der Welt" zu "Daten"
+
+![](images/total-survey-error.svg){width="100%"}
+
+
+## Does every(-)body count?
+
+```{r}
+#| label: fig-natsal-replik
+#| fig-height: 4.5
+#| fig-width: 10
+library(ggplot2)
+
+m_vals <- c(`0`=5.5,`1`=13.7,`2`=8.3,`3`=8.0,`4`=6.9,`5`=6.6,`6`=6.0,`7`=4.2,`8`=4.1,`9`=2.4,`10`=5.1,`11`=1.1,`12`=2.9,`13`=0.6,`14`=1.0,`15`=2.8,`16`=0.8,`17`=0.3,`18`=0.6,`19`=0.2,`20`=3.9,`21`=0.2,`22`=0.1,`23`=0.5,`24`=0.1,`25`=1.6,`26`=0.2,`27`=0.1,`28`=0.1,`29`=0.1,`30`=3.1,`35`=1.0,`40`=1.2,`45`=0.3,`50`=1.4)
+f_vals <- c(`0`=4.1,`1`=22.5,`2`=11.1,`3`=10.5,`4`=8.6,`5`=8.2,`6`=5.8,`7`=3.9,`8`=3.2,`9`=2.1,`10`=4.9,`11`=1.3,`12`=2.0,`13`=0.5,`14`=0.7,`15`=2.2,`16`=0.3,`17`=0.3,`18`=0.3,`19`=0.2,`20`=2.2,`21`=0.2,`22`=0.3,`23`=0.3,`24`=0.1,`25`=1.0,`26`=0.1,`27`=0.1,`28`=0.1,`29`=0.1,`30`=1.0,`35`=0.2,`40`=0.2,`45`=0.1,`50`=0.4)
+
+full <- function(v) { out <- setNames(rep(0.05, 51), 0:50); out[names(v)] <- v; out }
+rep_df <- data.frame(
+  Anzahl = rep(0:50, 2),
+  Anteil = c(full(m_vals), full(f_vals)),
+  Geschlecht = rep(c("männlich", "weiblich"), each = 51)
+)
+
+ggplot(rep_df, aes(x = Anzahl, y = Anteil, fill = Geschlecht)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
+  scale_fill_manual(values = c(männlich = "grey75", weiblich = "grey40")) +
+  scale_x_continuous(breaks = seq(0, 50, 10)) +
+  labs(x = "Anzahl berichteter Sexualpartner (lebenslang)", y = "Prozent", fill = NULL) +
+  theme_classic()
+```
+
+## Does every(-)body count?
+
+```{r}
+#| label: fig-schema-heaping
+#| fig-height: 4.5
+#| fig-width: 10
+#| fig-cap: "Schematische Simulation: latente Verteilung und beobachtete Angaben über eine Response-Funktion mit Rundung."
+x <- 0:60
+p_lat <- dnbinom(x, size = 1.2, mu = 8)
+p_lat <- p_lat / sum(p_lat)
+
+h <- plogis(-2.5 + 0.12 * x)
+r5 <- 5 * round(x / 5)
+r10 <- 10 * round(x / 10)
+
+resp <- rbind(
+  data.frame(x = x, y = x,   pr = (1 - h)),
+  data.frame(x = x, y = r5,  pr = h * 0.6),
+  data.frame(x = x, y = r10, pr = h * 0.4)
+)
+resp$w <- resp$pr * p_lat[match(resp$x, x)]
+p_obs <- tapply(resp$w, resp$y, sum)
+
+df <- rbind(
+  data.frame(Stufe = "Latente Ausprägung (θ)", Anzahl = x, p = p_lat),
+  data.frame(Stufe = "Beobachtete Angabe", Anzahl = as.numeric(names(p_obs)), p = as.numeric(p_obs))
+)
+df$Stufe <- factor(df$Stufe, levels = c("Latente Ausprägung (θ)", "Beobachtete Angabe"))
+
+ggplot(df, aes(x = Anzahl, y = p)) +
+  geom_col(width = 0.8) +
+  facet_wrap(~Stufe, ncol = 1) +
+  scale_x_continuous(breaks = seq(0, 60, 10)) +
+  labs(x = "Anzahl Sexualpartner", y = "Anteil") +
+  theme_classic()
+```
+
+## Does every(-)body count?
+
+```{mermaid}
+%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["**soziale Prozesse**"]
+  G["Geschlecht"]
+  T["θ: wahre Anzahl<br/>von Sexualpartnern"]
+end
+
+subgraph S2["**Item Response**"]
+direction TB
+  RF["Reaktion auf Item <br/> (=response function)"]
+  RA["Auf/Abrunden <br/> bei Unsicherheit"]
+  SE["Soziale Erwünschtheit"] --> UO["Under-/Overreporting"]
+end 
+
+subgraph S3["**Datenerhebung**"]
+  Y["Y: **Angabe** der Anzahl<br/> von Sexualpartnern"]
+end
+
+  G -->|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  RA & UO ---|"weiteres Element von"| RF
+
+  S2 -->|"führt bei identischer Anzahl <br/>von Sexualpartnern <br/> zu Unterschieden in der"| Y 
+
+
+  
+``` 
+
+## Fühlen Sie sich öfter einsam?
+
+```{mermaid}
+%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["**soziale Prozesse**"]
+  G["Geschlecht"]
+  T["θ: wahrem <br/> Einsamkeitsempfinden"]
+end
+
+subgraph S2["**Item Response**"]
+direction TB
+  G2["Geschlecht"]
+  subgraph E["Aktivierung von"]
+    GE(["`Sozial einsam`"])
+    IE(["`Emotional einsam`"])
+    AE(["`Affiliativ einsam`"])
+  end
+  RF["Reaktion auf Item <br/> (=response function)"]
+end 
+
+subgraph S3["**Datenerhebung**"]
+  Y["Y: ja/nein"]
+end
+
+  G -->|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  G2 --> E
+  E --> RF
+
+  S2 -->|"führt bei gleichem θ <br/> zu Unterschieden in der Reaktion"| Y 
+``` 
+
+
+## Sexismus in Evaluationen
+
+```{mermaid}
+%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["**soziale Prozesse**"]
+  G["Qualität der Lehre"]
+  T["θ: wahrer <br/> Zufriedenheit"]
+end
+
+subgraph S2["**Item Response**"]
+direction LR
+  SE["Sexismus"]
+  G2["Geschlecht Dozent:in"]
+  RF["Reaktion auf Item <br/> (=response function)"]
+  E@{shape: f-circ}
+end 
+
+subgraph S3["**Datenerhebung**"]
+  Y["Y: Evaluationswert"]
+end
+
+  G -->|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  G2 --- E --> RF
+  SE --> E
+  S2 -->|"führt bei gleichem θ <br/> zu Unterschieden in der Reaktion"| Y 
+``` 

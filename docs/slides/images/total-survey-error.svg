@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 620" width="1460" height="620" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- Zeilenbeschriftungen -->
+  <text x="20" y="55" font-size="22" font-weight="bold">Wen können wir beobachten?</text>
+  <text x="20" y="342" font-size="22" font-weight="bold">Mit was beobachten / messen wir?</text>
+
+  <!-- Obere Reihe: Repräsentation -->
+  <g fill="#fff" stroke="#000" stroke-width="2">
+    <rect x="17.5" y="170" width="165" height="60"/>
+    <rect x="227.5" y="170" width="165" height="60"/>
+    <rect x="437.5" y="170" width="165" height="60"/>
+    <rect x="647.5" y="170" width="165" height="60"/>
+    <rect x="1277.5" y="170" width="165" height="60"/>
+  </g>
+  <g font-size="16" text-anchor="middle" dominant-baseline="middle">
+    <text x="100" y="200">Inferenzpopulation</text>
+    <text x="310" y="200">Zielpopulation</text>
+    <text x="520" y="200">Auswahlgrundlage</text>
+    <text x="730" y="200">Brutto-Stichprobe</text>
+    <text x="1360" y="200">Netto-Stichprobe</text>
+  </g>
+  <g stroke="#000" stroke-width="2" marker-end="url(#arr)">
+    <line x1="182.5" y1="200" x2="225" y2="200"/>
+    <line x1="392.5" y1="200" x2="435" y2="200"/>
+    <line x1="602.5" y1="200" x2="645" y2="200"/>
+    <line x1="812.5" y1="200" x2="1275" y2="200"/>
+  </g>
+  <!-- Fehlerquellen obere Reihe -->
+  <g fill="#fff" stroke="#000" stroke-width="2">
+    <ellipse cx="415" cy="130" rx="90" ry="25"/>
+    <ellipse cx="625" cy="130" rx="90" ry="25"/>
+    <ellipse cx="940" cy="270" rx="85" ry="25"/>
+  </g>
+  <g font-size="16" text-anchor="middle" dominant-baseline="middle">
+    <text x="415" y="130">Abdeckungsfehler</text>
+    <text x="625" y="130">Stichprobenfehler</text>
+    <text x="940" y="270">Nonresponse-Fehler</text>
+  </g>
+  <g stroke="#000" stroke-width="2" marker-end="url(#arr)">
+    <line x1="415" y1="156" x2="415" y2="196"/>
+    <line x1="625" y1="156" x2="625" y2="196"/>
+    <line x1="940" y1="245" x2="940" y2="206"/>
+  </g>
+
+  <!-- Kopplungen: Messung an Brutto-Stichprobe, Netto definiert durch Datensatz -->
+  <g stroke="#555" stroke-width="2" stroke-dasharray="6 5" fill="none">
+    <line x1="730" y1="230" x2="730" y2="368"/>
+    <line x1="1360" y1="230" x2="1360" y2="368"/>
+  </g>
+  <text x="1368" y="300" font-size="14" font-style="italic" fill="#555">definiert</text>
+
+  <!-- Untere Reihe: Messung -->
+  <g fill="#fff" stroke="#000" stroke-width="2">
+    <rect x="17.5" y="370" width="165" height="60"/>
+    <rect x="647.5" y="370" width="165" height="60"/>
+    <rect x="857.5" y="370" width="165" height="60"/>
+    <rect x="1067.5" y="370" width="165" height="60"/>
+    <rect x="1277.5" y="370" width="165" height="60"/>
+  </g>
+  <g font-size="16" text-anchor="middle" dominant-baseline="middle">
+    <text x="100" y="400">Konstrukt</text>
+    <text x="730" y="400">Messung</text>
+    <text x="940" y="400">Antwortverhalten</text>
+    <text x="1150" y="400">Dateneingabe</text>
+    <text x="1360" y="400">Datensatz</text>
+  </g>
+  <g stroke="#000" stroke-width="2" marker-end="url(#arr)">
+    <line x1="182.5" y1="400" x2="645" y2="400"/>
+    <line x1="812.5" y1="400" x2="855" y2="400"/>
+    <line x1="1022.5" y1="400" x2="1065" y2="400"/>
+    <line x1="1232.5" y1="400" x2="1275" y2="400"/>
+  </g>
+  <!-- Fehlerquellen untere Reihe -->
+  <g fill="#fff" stroke="#000" stroke-width="2">
+    <ellipse cx="415" cy="495" rx="90" ry="25"/>
+    <ellipse cx="835" cy="495" rx="85" ry="25"/>
+    <ellipse cx="1045" cy="495" rx="95" ry="25"/>
+    <ellipse cx="1254" cy="495" rx="70" ry="25"/>
+  </g>
+  <g font-size="16" text-anchor="middle" dominant-baseline="middle">
+    <text x="415" y="495">Validität</text>
+    <text x="835" y="495">Messfehler</text>
+    <text x="1045" y="495">Verarbeitungsfehler</text>
+    <text x="1254" y="495">Datenverlust</text>
+  </g>
+  <g stroke="#000" stroke-width="2" marker-end="url(#arr)">
+    <line x1="415" y1="470" x2="415" y2="407"/>
+    <line x1="835" y1="470" x2="835" y2="407"/>
+    <line x1="1045" y1="470" x2="1045" y2="407"/>
+    <line x1="1254" y1="470" x2="1254" y2="407"/>
+    <line x1="940" y1="368" x2="940" y2="296"/>
+  </g>
+
+</svg>
