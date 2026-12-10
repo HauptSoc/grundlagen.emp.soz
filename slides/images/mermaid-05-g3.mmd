@@ -1,0 +1,25 @@
+%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["soziale Prozesse"]
+  G["Qualität der Lehre"]
+  T["θ: wahrer <br/> Zufriedenheit"]
+end
+
+subgraph S2["Item Response"]
+direction LR
+  SE["Sexismus"]
+  G2["Geschlecht Dozent:in"]
+  RF["Reaktion auf Item <br/> (=response function)"]
+  E@{shape: f-circ}
+end 
+
+subgraph S3["Datenerhebung"]
+  Y["Y: Evaluationswert"]
+end
+
+  G -->|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  G2 --- E --> RF
+  SE --> E
+  S2 -->|"führt bei gleichem θ <br/> zu Unterschieden in der Reaktion"| Y 

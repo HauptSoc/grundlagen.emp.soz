@@ -1,0 +1,29 @@
+%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["soziale Prozesse"]
+  G["Geschlecht"]
+  T["θ: wahrem <br/> Einsamkeitsempfinden"]
+end
+
+subgraph S2["Item Response"]
+direction TB
+  G2["Geschlecht"]
+  subgraph E["Aktivierung von"]
+    GE(["`Sozial einsam`"])
+    IE(["`Emotional einsam`"])
+    AE(["`Affiliativ einsam`"])
+  end
+  RF["Reaktion auf Item <br/> (=response function)"]
+end 
+
+subgraph S3["Datenerhebung"]
+  Y["Y: ja/nein"]
+end
+
+  G -->|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  G2 --> E
+  E --> RF
+
+  S2 -->|"führt bei gleichem θ <br/> zu Unterschieden in der Reaktion"| Y 

@@ -691,97 +691,13 @@ ggplot(df, aes(x = Anzahl, y = p)) +
 
 ## Does every(-)body count?
 
-```{mermaid}
-%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
-flowchart LR
-
-subgraph S1["**soziale Prozesse**"]
-  G["Geschlecht"]
-  T["θ: wahre Anzahl<br/>von Sexualpartnern"]
-end
-
-subgraph S2["**Item Response**"]
-direction TB
-  RF["Reaktion auf Item <br/> (=response function)"]
-  RA["Auf/Abrunden <br/> bei Unsicherheit"]
-  SE["Soziale Erwünschtheit"] --> UO["Under-/Overreporting"]
-end 
-
-subgraph S3["**Datenerhebung**"]
-  Y["Y: **Angabe** der Anzahl<br/> von Sexualpartnern"]
-end
-
-  G -->|"führt zu Unterschieden in"| T
-  S1 ---|"Grundlage für"| S2 
-  RA & UO ---|"weiteres Element von"| RF
-
-  S2 -->|"führt bei identischer Anzahl <br/>von Sexualpartnern <br/> zu Unterschieden in der"| Y 
-
-
-  
-``` 
+![](images/mermaid-05-g1.svg){width="100%"}
 
 ## Fühlen Sie sich öfter einsam?
 
-```{mermaid}
-%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
-flowchart LR
-
-subgraph S1["**soziale Prozesse**"]
-  G["Geschlecht"]
-  T["θ: wahrem <br/> Einsamkeitsempfinden"]
-end
-
-subgraph S2["**Item Response**"]
-direction TB
-  G2["Geschlecht"]
-  subgraph E["Aktivierung von"]
-    GE(["`Sozial einsam`"])
-    IE(["`Emotional einsam`"])
-    AE(["`Affiliativ einsam`"])
-  end
-  RF["Reaktion auf Item <br/> (=response function)"]
-end 
-
-subgraph S3["**Datenerhebung**"]
-  Y["Y: ja/nein"]
-end
-
-  G -->|"führt zu Unterschieden in"| T
-  S1 ---|"Grundlage für"| S2 
-  G2 --> E
-  E --> RF
-
-  S2 -->|"führt bei gleichem θ <br/> zu Unterschieden in der Reaktion"| Y 
-``` 
+![](images/mermaid-05-g2.svg){width="100%"}
 
 
 ## Sexismus in Evaluationen
 
-```{mermaid}
-%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
-flowchart LR
-
-subgraph S1["**soziale Prozesse**"]
-  G["Qualität der Lehre"]
-  T["θ: wahrer <br/> Zufriedenheit"]
-end
-
-subgraph S2["**Item Response**"]
-direction LR
-  SE["Sexismus"]
-  G2["Geschlecht Dozent:in"]
-  RF["Reaktion auf Item <br/> (=response function)"]
-  E@{shape: f-circ}
-end 
-
-subgraph S3["**Datenerhebung**"]
-  Y["Y: Evaluationswert"]
-end
-
-  G -->|"führt zu Unterschieden in"| T
-  S1 ---|"Grundlage für"| S2 
-  G2 --- E --> RF
-  SE --> E
-  S2 -->|"führt bei gleichem θ <br/> zu Unterschieden in der Reaktion"| Y 
-``` 
+![](images/mermaid-05-g3.svg){width="100%"}
