@@ -301,11 +301,11 @@ Hinweis: Die Cutpoints des latenten Antwortmodells entsprechen inhaltlich den Sc
 
 ## Unsere Daten: θ im Hörsaal
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=theta" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=theta" width="100%" height="580" style="border:none;"></iframe>
 
 ## Unsere Daten: "Ich mache mir oft unnütze Sorgen."
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=kurven&item=4" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=kurven&item=4" width="100%" height="580" style="border:none;"></iframe>
 
 
 ## Rasch-Skalierung
@@ -386,11 +386,11 @@ ggplot(df_icc, aes(x = theta, y = p, colour = item)) +
 
 ## Unsere Daten: Rasch-Modell
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=rasch" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=rasch" width="100%" height="580" style="border:none;"></iframe>
 
 ## Unsere Daten: Summenscore und θ
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=summe_theta" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=summe_theta" width="100%" height="580" style="border:none;"></iframe>
 
 
 ## Likert-Skalierung {.midi}
@@ -421,11 +421,11 @@ Diese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durc
 
 ## Unsere Daten: Antworten je Item
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=items" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=items" width="100%" height="580" style="border:none;"></iframe>
 
 ## Unsere Daten: Summenscore
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=summe" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=summe" width="100%" height="580" style="border:none;"></iframe>
 
 ## Latenter Neurotizismus, beobachtete Antworten {.smaller}
 
@@ -440,7 +440,7 @@ Diese Art der Skalierung setzt voraus, dass Personen in der Lage sind, sich durc
 
 ## Unsere Daten: Schwellen der B5T-Items
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=theta" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=theta" width="100%" height="580" style="border:none;"></iframe>
 
 ::: notes
 Frage an den Hörsaal: Sind die Abstände zwischen 1|2, 2|3 und 3|4 bei allen Items gleich? Liegen sie bei allen Items an derselben Stelle? Wenn nicht: Der Summenscore unterstellt Äquidistanz und gleiche Items, die IRT schätzt beides aus den Daten.
@@ -551,7 +551,7 @@ Eine Möglichkeit ist, eine Guttman-Skala zu bilden, die verschiedene Tätigkeit
 
 ## Unsere Daten:
 
-<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?plot=guttman" width="100%" height="580" style="border:none;"></iframe>
+<iframe src="https://www.shiny-appserver.org/neurotizismus-live/?w=2026-12-03&plot=guttman" width="100%" height="580" style="border:none;"></iframe>
 
 ## Guttman-Skalierung in der IRT: Grenzfall
 
