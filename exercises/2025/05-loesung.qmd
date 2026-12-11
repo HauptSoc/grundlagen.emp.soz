@@ -1,0 +1,54 @@
+---
+title: "Lösungshinweise: IRT und Skalierung (05)"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+df1 <- read.csv("../data/05/b5t-offenheit-szenario1.csv")
+df2 <- read.csv("../data/05/b5t-offenheit-szenario2.csv")
+ac  <- read.csv("../data/05/assessmentcenter-verspieltheit.csv")
+theta  <- df1$theta
+theta2 <- df2$theta
+theta_ac <- ac$theta
+sum1 <- rowSums(df1[, paste0("offen", 1:10)])
+sum2 <- rowSums(df2[, paste0("offen", 1:10)])
+score_A <- rowSums(ac[, paste0("A", 1:7)])
+score_B <- rowSums(ac[, paste0("B", 1:3)])
+score_C <- rowSums(ac[, paste0("C", 1:2)])
+```
+
+Diese Datei ist **nicht** Teil der Website ( liegt unter `exercises/2025/`-Logik); sie dient der Vorbereitung.
+
+## Aufgabe 1 (saubere Skala)
+
+- Die simulierten M/SD liegen nahe an den Manual-Werten (z. B. offen1 M = 2.6 vs. 2.9), die Trennschärfen sind mit .60–.77 höher als im Manual (.48–.67), weil wir wenig Messfehler simuliert haben.
+- r(θ, Summenscore) = `r round(cor(theta, sum1), 2)`; α = `r round((10/9)*(1 - sum(apply(df1[, paste0("offen", 1:10)], 2, var))/var(sum1)), 2)`.
+- Cutpoints: verteilt über die latente Achse, Item 6/2 weiter rechts (Zustimmung erst bei höherer Ausprägung), Item 3 weiter links.
+- Item 4 ohne Umkodierung: Korrelation mit der Skala würde stark negativ (-.9), α kollabiert.
+
+## Aufgabe 2 (kranke Skala)
+
+- Starke Items offen1/5/9: r_it ≈ .5; schwache Items: r_it ≈ 0–.15; offen4 nach Umkodierung ≈ .1.
+- Schwache Items: Cutpoints kollabieren (1|2 ≈ 2|3 ≈ 3|4) — die Items unterscheiden praktisch keine Ausprägungen; die Antwortverteilung ist fast gleichverteilt/zufällig.
+- α = `r round((10/9)*(1 - sum(apply(df2[, paste0("offen", 1:10)], 2, var))/var(sum2)), 2)`; r(θ, Summe) = `r round(cor(theta2, sum2), 2)`.
+- Inter-Item-Muster: die 3 starken Items korrelieren untereinander ≈ .6; schwache untereinander ≈ 0.
+- Item 4 ist im Manual ordentlich (r_it = .48), in unserer Simulation aber fast unkorreliert mit θ: Es erfasst inhaltlich Regelorientierung/Bedürfnis nach Sicherheit — ein benachbartes Konstrukt, nicht Offenheit.
+
+## Aufgabe 3 (Assessment-Center)
+
+- r(A, θ) = `r round(cor(score_A, theta_ac), 2)`; Auswahl nach top 30 score_A: PPV = `r round(mean(theta_ac[rank(-score_A) <= 30] > quantile(theta_ac, .85)), 2)`, Sensitivität = `r round(mean(rank(-score_A)[theta_ac > quantile(theta_ac, .85)] <= 30), 2)`.
+- r(B, θ) = `r round(cor(score_B, theta_ac), 2)`, r(B, Gewissenhaftigkeit) = `r round(cor(score_B, ac$theta_gewiss), 2)`.
+- r(C, θ) = `r round(cor(score_C, theta_ac), 2)`, r(C, intellektuelle Verspieltheit) = `r round(cor(score_C, ac$theta_intell), 2)`.
+- Auswahl nach Summe A+B+C statt A: PPV sinkt auf `r round(mean(theta_ac[rank(-(score_A+score_B+score_C)) <= 30] > quantile(theta_ac, .85)), 2)` — die "zusätzliche Information" verwässert.
+
+## Parameter der Simulationen (für Nachvollziehbarkeit)
+
+- Szenario 1: θ ~ N(0,1), n = 200; Graded-Response-Modell mit α = 2·r_it·1.6 (max 2.5), Item 4: α = 2.2 auf gespiegelter Achse; Cutpoints aus Manual-M/SD.
+- Szenario 2: α = (2.8, .15, .2, .6, 3.0, .2, .25, .3, 2.8, .3); Item 4 revers mit α = .6; schwache Items mit breiten Cutpoints (±1.2 SD um Skalenmitte).
+- Assessment-Center: Rasch; β_A = (-1.0, -0.4, 0.2, 0.7, 1.1, 1.5, 1.9); θ_B (Gewissenhaftigkeit) = .5·θ + .87·ε; θ_C (intellektuell) = .6·θ + .8·ε; β_B = (-1, 0, 1); β_C = (-.5, .5).

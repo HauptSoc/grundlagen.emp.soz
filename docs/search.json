@@ -1700,9 +1700,9 @@
   {
     "objectID": "exercises/05-ex.html",
     "href": "exercises/05-ex.html",
-    "title": "Übung: Ausprägungen kombinieren & Items formulieren",
+    "title": "Übung: IRT und Skalierung",
     "section": "",
-    "text": "Es wird ernst.1 Holen Sie alle bisherigen Messvorschläge, die wir bisher erarbeitet haben, zusammen.\n\nDiskutieren Sie, wie diese Eigenschaften in Beziehung stehen. Was ist von was Ursache oder Wirkung?2\nBauen Sie aus den Items einen vorläufigen Fragebogen. Ignorieren Sie vorerst Antwortvorgaben. Legen Sie jedes Item auf die Goldwaage und überprüfen Sie die Itemqualität.\nWas fehlt? Was ist zuviel?"
+    "text": "Das B5T (Satow 2021) erfasst Offenheit für Erfahrungen mit 10 Items auf einer vierstufigen Antwortskala (1 = “trifft gar nicht zu” bis 4 = “trifft genau zu”). Aus der Verfahrensdokumentation:\n\n\n\n\n\n\n\n\n\n\nItem\nAussage\nM\nSD\nTrennschärfe\n\n\n\n\noffen1\nIch will immer neue Dinge ausprobieren.\n2.9\n0.81\n.63\n\n\noffen2\nIch bin ein neugieriger Mensch.\n3.3\n0.69\n.60\n\n\noffen3\nIch reise viel, um andere Kulturen kennenzulernen.\n2.4\n1.01\n.49\n\n\noffen4\nAm liebsten ist es mir, wenn alles so bleibt, wie es ist. (–)\n2.7\n0.85\n.48\n\n\noffen5\nIch diskutiere gerne.\n2.9\n0.90\n.49\n\n\noffen6\nIch lerne immer wieder gerne neue Dinge.\n3.3\n0.69\n.67\n\n\noffen7\nIch beschäftige mich viel mit Kunst, Musik und Literatur.\n2.6\n0.98\n.54\n\n\noffen8\nIch interessiere mich sehr für philosophische Fragen.\n2.8\n1.01\n.57\n\n\noffen9\nIch lese viel über wissenschaftliche Themen, neue Entdeckungen oder historische Begebenheiten.\n2.6\n1.02\n.58\n\n\noffen10\nIch habe viele Ideen und viel Fantasie.\n3.1\n0.80\n.58\n\n\n\nWir simulieren für 200 Personen die latente Offenheit \\(\\theta\\) aus einer Standardnormalverteilung und lassen jede Person die 10 Items so beantworten, wie es das Schwellenmodell aus der Vorlesung beschreibt:\n\\[P(X_{vi} = k \\mid \\theta_v) \\propto \\exp\\Big(\\sum_{j \\leq k} \\alpha_i (\\theta_v - \\delta_{ij})\\Big)\\]\nDie Schwellen \\(\\delta_{ij}\\) (Cutpoints zwischen den Antwortkategorien) legen wir so, dass die simulierten Itemkennwerte den Werten aus der Verfahrensdokumentation entsprechen. Die Trennschärfen setzen wir bewusst hoch: Die Antworten sollen nur wenig Messfehler enthalten."
   },
   {
     "objectID": "exercises/05-ex.html#aufbau-einer-befragung-zu-ursachen-verbreitung-und-folgen-von-einsamkeit-unter-studierenden",
@@ -9319,5 +9319,54 @@
     "title": "Unterscheiden: Skalierung",
     "section": "Von Dingen “in der Welt” zu “Daten”",
     "text": "Von Dingen “in der Welt” zu “Daten”"
+  },
+  {
+    "objectID": "exercises/05-ex.html#deskriptive-statistiken",
+    "href": "exercises/05-ex.html#deskriptive-statistiken",
+    "title": "Übung: IRT und Skalierung",
+    "section": "2.1 Deskriptive Statistiken",
+    "text": "2.1 Deskriptive Statistiken\n\n\n\nItemkennwerte der simulierten Antworten (n = 200)\n\n\n\n\n\n\n\n\n\n\n\nItem\nAussage\nM\nSD\nTrennschärfe (r_it)\n\n\n\n\noffen1\noffen1\nIch will immer neue Dinge ausprobieren.…\n2.60\n1.02\n0.93\n\n\noffen2\noffen2\nIch bin ein neugieriger Mensch.…\n2.12\n0.82\n0.88\n\n\noffen3\noffen3\nIch reise viel, um andere Kulturen kenne…\n3.23\n1.31\n0.80\n\n\noffen4\noffen4\nAm liebsten ist es mir, wenn alles so bl…\n2.08\n1.38\n-0.95\n\n\noffen5\noffen5\nIch diskutiere gerne.…\n2.63\n1.50\n0.86\n\n\noffen6\noffen6\nIch lerne immer wieder gerne neue Dinge.…\n2.13\n0.80\n0.87\n\n\noffen7\noffen7\nIch beschäftige mich viel mit Kunst, Mus…\n2.96\n1.43\n0.88\n\n\noffen8\noffen8\nIch interessiere mich sehr für philosoph…\n2.74\n1.45\n0.90\n\n\noffen9\noffen9\nIch lese viel über wissenschaftliche The…\n2.98\n1.36\n0.91\n\n\noffen10\noffen10\nIch habe viele Ideen und viel Fantasie.…\n2.35\n1.06\n0.90\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: Antwortverteilungen der 10 Offenheits-Items (Szenario 1, n = 200).\n\n\n\n\n\nDer Summenscore hat M = 25.8 (SD = 8.5), Cronbachs α = 0.86 und korreliert mit 0.92 mit der wahren latenten Offenheit."
+  },
+  {
+    "objectID": "exercises/05-ex.html#auswertung-über-cutpoints",
+    "href": "exercises/05-ex.html#auswertung-über-cutpoints",
+    "title": "Übung: IRT und Skalierung",
+    "section": "2.2 Auswertung über Cutpoints",
+    "text": "2.2 Auswertung über Cutpoints\nWie in der Vorlesung (“05-Skalierung”) schätzen wir aus den beobachteten Antwortverteilungen die implizierten Cutpoints zurück: Unter der Annahme, dass \\(\\theta\\) normalverteilt ist, entspricht der Cutpoint zwischen Kategorie \\(k\\) und \\(k+1\\) dem Quantil der kumulierten Antworthäufigkeit:\n\\[\\hat{\\delta}_{ik} = \\Phi^{-1}\\big(P(X_i \\leq k)\\big)\\]\n\n\n\n\n\n\n\n\nFigure 2: Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoints auf der latenten Achse (Szenario 1). Jede rote Linie ist ein Schwellenwert eines Items.\n\n\n\n\n\n\n\n\n\n\n\nNoteAufgabe 1: Die saubere Skala lesen\n\n\n\n\nVergleichen Sie die simulierten Itemkennwerte mit denen aus der Verfahrensdokumentation. Wo stimmen sie überein, wo nicht — und warum?\nDie Cutpoints liegen bei allen Items in etwa im selben Bereich der latenten Achse. Was würde passieren, wenn ein Item einen Cutpoint weit rechts hätte (z. B. \\(\\delta_3 = 2.5\\))? Was würde das für die Interpretation des Summenscores bedeuten?\nDas Item „Am liebsten ist es mir, wenn alles so bleibt, wie es ist.” wurde für die Auswertung umkodiert (5 − Antwortwert). Warum ist das bei einem Summenscore nötig? Was passiert, wenn man es vergisst?\nDer Summenscore unterstellt Äquidistanz der Antwortkategorien und gleiche Gewichtung der Items. Prüfen Sie an den Cutpoints: Ist die Äquidistanz-Annahme hier gefährdet?"
+  },
+  {
+    "objectID": "exercises/05-ex.html#deskriptive-statistiken-1",
+    "href": "exercises/05-ex.html#deskriptive-statistiken-1",
+    "title": "Übung: IRT und Skalierung",
+    "section": "3.1 Deskriptive Statistiken",
+    "text": "3.1 Deskriptive Statistiken\n\n\n\nItemkennwerte der zweiten Simulation (n = 200)\n\n\n\nItem\nM\nSD\nTrennschärfe (r_it)\n\n\n\n\noffen1\noffen1\n2.64\n0.92\n0.56\n\n\noffen2\noffen2\n2.53\n1.47\n-0.03\n\n\noffen3\noffen3\n2.74\n1.39\n0.13\n\n\noffen4\noffen4\n2.44\n1.29\n0.12\n\n\noffen5\noffen5\n2.62\n0.94\n0.52\n\n\noffen6\noffen6\n2.38\n1.42\n0.13\n\n\noffen7\noffen7\n2.60\n1.39\n0.13\n\n\noffen8\noffen8\n2.55\n1.39\n0.10\n\n\noffen9\noffen9\n2.84\n0.99\n0.53\n\n\noffen10\noffen10\n2.47\n1.38\n0.09\n\n\n\n\n\nDer Summenscore hat Cronbachs α = 0.43 und korreliert nur mit 0.74 mit der wahren Offenheit.\n\n\n\n\n\n\n\n\nFigure 3: Antwortverteilungen der zweiten Simulation. Die schwachen Items verteilen sich fast zufällig."
+  },
+  {
+    "objectID": "exercises/05-ex.html#auswertung-über-cutpoints-1",
+    "href": "exercises/05-ex.html#auswertung-über-cutpoints-1",
+    "title": "Übung: IRT und Skalierung",
+    "section": "3.2 Auswertung über Cutpoints",
+    "text": "3.2 Auswertung über Cutpoints\n\n\n\n\n\n\n\n\nFigure 4: Cutpoints der zweiten Simulation. Bei den schwachen Items kollabieren die Schwellen (1|2 ≈ 2|3 ≈ 3|4): Sie liegen eng beieinander und unterscheiden kaum zwischen Ausprägungen.\n\n\n\n\n\n\n\n\n\n\n\nNoteAufgabe 2: Die kranke Skala diagnostizieren\n\n\n\n\nVergleichen Sie die Itemkennwerte der beiden Simulationen. Welche Items messen Offenheit, welche nicht? Woran erkennen Sie das?\nBetrachten Sie die Cutpoints der schwachen Items: Sie liegen eng beieinander (1|2 ≈ 2|3 ≈ 3|4). Was bedeutet das für die Ausprägungen, die diese Items unterscheiden können? (Tipp: Erinnern Sie sich an die Vorlesung — Cutpoints teilen die latente Verteilung in Abschnitte.)\nDas Item offen4 („Alles soll so bleiben, wie es ist”) korreliert nach Umkodierung kaum noch mit dem Rest. Erklären Sie anhand des Antwortmusters, warum das Item inhaltlich kein guter Indikator für Offenheit ist — obwohl es im B5T-Manual gar nicht so schlecht dasteht.\nBerechnen Sie für beide Simulationen die Korrelation jedes Items mit allen anderen Items (Inter-Item-Korrelation). Wie unterscheiden sich die Muster?\nDie drei starken Items (offen1, offen5, offen9) korrelieren untereinander mit etwa .6. Die schwachen Items untereinander kaum. Was folgt daraus für die Konstruktion einer Skala aus diesem Itempool?"
+  },
+  {
+    "objectID": "exercises/05-ex.html#die-drei-testaufgaben",
+    "href": "exercises/05-ex.html#die-drei-testaufgaben",
+    "title": "Übung: IRT und Skalierung",
+    "section": "4.1 Die drei Testaufgaben",
+    "text": "4.1 Die drei Testaufgaben\nAufgabe A — Improvisationsspiel. Die Kandidat:innen spielen in Kleingruppen sieben improvisierte Szenen. Beobachtet wird je Szene, ob spontan ein Spielangebot gemacht wird (eine neue Regel vorschlagen, eine Rolle übertrieben spielen, das Spiel bewusst “kapern” und weiterentwickeln). Die Szenen sind so konstruiert, dass sie verschieden schwer zu meistern sind: Die einfachste Szene zeigt fast jede verspielte Person, die schwerste nur die verspieltesten.\nAufgabe B — Fachpräsentation. Die Kandidat:innen halten eine vorbereitete Präsentation zu einem Fachthema. Beobachtet wird, ob sie strukturiert, präzise und selbstsicher vortragen.\nAufgabe C — Brainstorming. Die Kandidat:innen sammeln in einer Gruppe Ideen zu einer abstrakten Frage. Beobachtet wird, ob sie ungewöhnliche, geistreiche Ideen beisteuern."
+  },
+  {
+    "objectID": "exercises/05-ex.html#erwartete-aufgabenleistung",
+    "href": "exercises/05-ex.html#erwartete-aufgabenleistung",
+    "title": "Übung: IRT und Skalierung",
+    "section": "4.2 Erwartete Aufgabenleistung",
+    "text": "4.2 Erwartete Aufgabenleistung\n\n\n\n\n\n\n\n\nFigure 5: Erwartete Aufgabenleistung (Mittel über alle Beobachtungseinheiten) in Abhängigkeit von latenter Verspieltheit."
+  },
+  {
+    "objectID": "exercises/05-ex.html#kennwerte",
+    "href": "exercises/05-ex.html#kennwerte",
+    "title": "Übung: IRT und Skalierung",
+    "section": "4.3 Kennwerte",
+    "text": "4.3 Kennwerte\n\n\n\nKorrelation der Aufgabenscores mit latenter Verspieltheit (θ) und mit dem Konstrukt, das die Aufgabe tatsächlich erfasst.\n\n\n\n\n\n\n\n\nAufgabe\nEinheiten\nr_mit_theta\nr_mit_eigentlichem_Konstrukt\n\n\n\n\nA: Improvisationsspiel\n7\n0.72\n—\n\n\nB: Fachpräsentation\n3\n0.31\nr = 0.65 (Gewissenhaftigkeit)\n\n\nC: Brainstorming\n2\n0.32\nr = 0.52 (intellektuelle Verspieltheit)\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 6: Aufgabenwerte gegen wahre latente Verspieltheit. Nur Aufgabe A trennt zuverlässig im oberen Bereich.\n\n\n\n\n\n\n\n\n\n\n\nNoteAufgabe 3: Das Assessment-Center evaluieren\n\n\n\n\nDie Firma will die obersten 15 % der Verspieltheit einstellen. Würde das mit Aufgabe A gelingen? Welche der drei Aufgaben wählen Sie aus — und warum?\nAufgabe B korreliert mit 0.65 mit Gewissenhaftigkeit, aber nur mit 0.31 mit Verspieltheit. Was passiert, wenn Sie Aufgabe B trotzdem in das Assessment-Center aufnehmen und die Kandidat:innen nach der Summe aller Aufgaben auswählen?\nAufgabe C erfasst nur eine Unterform von Verspieltheit (die intellektuell-kognitive, vgl. das OLIW-Modell von Proyer et al. 2018). Erklären Sie mit dem Streudiagramm, warum Aufgabe C trotzdem nicht komplett nutzlos wäre — aber was sie NICHT leisten kann.\nDas Rasch-Modell setzt voraus, dass alle Beobachtungseinheiten gleich trennscharf sind und sich nur in ihrer Schwierigkeit unterscheiden. Prüfen Sie an den ICCs von Aufgabe A: Wäre es einfacher, die obersten 15 % zu identifizieren, wenn alle Einheiten dieselbe Schwierigkeit hätten? Warum ist die Streuung der Schwierigkeiten hier ein Vorteil?\nÜberlegen Sie: Welche der drei Aufgaben wäre geeignet, um eine Guttman-Skala zu bilden — vorausgesetzt, Sie könnten die Beobachtungseinheiten streng nach Intensität ordnen? Was müsste für die Guttman-Annahme gelten, das im Rasch-Modell nicht gelten muss?\n\n\n\n\n\n\n\n\n\nTipBonus: Auswählen mit der falschen Skala\n\n\n\nSimulieren Sie selbst (Code auf Anfrage): Wählen Sie die Kandidat:innen einmal nach score_A aus, einmal nach score_A + score_B + score_C. Wie viele der tatsächlich Verspieltesten finden sich in der Auswahl? Was sagt das über die Praxis aus, “mehr Messinformation” durch zusätzliche Aufgaben zu gewinnen — auch wenn diese ein anderes Konstrukt messen?"
   }
 ]

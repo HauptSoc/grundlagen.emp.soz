@@ -1,0 +1,338 @@
+---
+title: "Übung: IRT und Skalierung"
+author: "Andreas Haupt, Sophia Horn"
+format: 
+  html: 
+    self-contained: false
+    fontsize: 1em
+    mainfont: sans-serif
+    number-sections: true
+    number-depth: 2
+    table-of-contents: true
+    section-divs: true
+    code-block-bg: "#76b5c5"
+    highlight-style: monochrome
+    mermaid:
+      theme: neutral
+editor: source
+execute: 
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(tibble)
+
+df1 <- read.csv("../data/05/b5t-offenheit-szenario1.csv")
+df2 <- read.csv("../data/05/b5t-offenheit-szenario2.csv")
+ac  <- read.csv("../data/05/assessmentcenter-verspieltheit.csv")
+n <- nrow(df1)
+theta  <- df1$theta   # wahre latente Offenheit (Simulation 1)
+theta2 <- df2$theta   # wahre latente Offenheit (Simulation 2)
+
+items <- c(
+  offen1  = "Ich will immer neue Dinge ausprobieren.",
+  offen2  = "Ich bin ein neugieriger Mensch.",
+  offen3  = "Ich reise viel, um andere Kulturen kennenzulernen.",
+  offen4  = "Am liebsten ist es mir, wenn alles so bleibt, wie es ist. (-)",
+  offen5  = "Ich diskutiere gerne.",
+  offen6  = "Ich lerne immer wieder gerne neue Dinge.",
+  offen7  = "Ich beschäftige mich viel mit Kunst, Musik und Literatur.",
+  offen8  = "Ich interessiere mich sehr für philosophische Fragen.",
+  offen9  = "Ich lese viel über wissenschaftliche Themen, neue Entdeckungen oder historische Begebenheiten.",
+  offen10 = "Ich habe viele Ideen und viel Fantasie."
+)
+stopifnot(identical(names(items), names(df1)[-1]))
+
+cutpoints_observed <- function(df) {
+  sapply(names(df), \(i) {
+    cum <- cumsum(prop.table(table(factor(df[[i]], levels = 1:4))))
+    qnorm(cum[1:3])
+  })
+}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.width = 9, fig.height = 4.5)
+```
+
+# Warm-up: Von der latenten Ausprägung zur Antwort
+
+Das B5T ([Satow 2021](https://www.testarchiv.eu/de/test/9008218)) erfasst *Offenheit für Erfahrungen* mit 10 Items auf einer vierstufigen Antwortskala (1 = "trifft gar nicht zu" bis 4 = "trifft genau zu"). Aus der Verfahrensdokumentation:
+
+| Item | Aussage | M | SD | Trennschärfe |
+|---|---|---:|---:|---:|
+| offen1 | Ich will immer neue Dinge ausprobieren. | 2.9 | 0.81 | .63 |
+| offen2 | Ich bin ein neugieriger Mensch. | 3.3 | 0.69 | .60 |
+| offen3 | Ich reise viel, um andere Kulturen kennenzulernen. | 2.4 | 1.01 | .49 |
+| offen4 | Am liebsten ist es mir, wenn alles so bleibt, wie es ist. (–) | 2.7 | 0.85 | .48 |
+| offen5 | Ich diskutiere gerne. | 2.9 | 0.90 | .49 |
+| offen6 | Ich lerne immer wieder gerne neue Dinge. | 3.3 | 0.69 | .67 |
+| offen7 | Ich beschäftige mich viel mit Kunst, Musik und Literatur. | 2.6 | 0.98 | .54 |
+| offen8 | Ich interessiere mich sehr für philosophische Fragen. | 2.8 | 1.01 | .57 |
+| offen9 | Ich lese viel über wissenschaftliche Themen, neue Entdeckungen oder historische Begebenheiten. | 2.6 | 1.02 | .58 |
+| offen10 | Ich habe viele Ideen und viel Fantasie. | 3.1 | 0.80 | .58 |
+
+Wir simulieren für `r n` Personen die latente Offenheit $\theta$ aus einer Standardnormalverteilung und lassen jede Person die 10 Items so beantworten, wie es das Schwellenmodell aus der Vorlesung beschreibt:
+
+$$P(X_{vi} = k \mid \theta_v) \propto \exp\Big(\sum_{j \leq k} \alpha_i (\theta_v - \delta_{ij})\Big)$$
+
+Die Schwellen $\delta_{ij}$ (Cutpoints zwischen den Antwortkategorien) legen wir so, dass die simulierten Itemkennwerte den Werten aus der Verfahrensdokumentation entsprechen. Die Trennschärfen setzen wir bewusst hoch: Die Antworten sollen nur **wenig Messfehler** enthalten.
+
+```{r}
+#| label: sim1-hidden
+#| include: false
+sum1 <- rowSums(df1[, paste0("offen", 1:10)])
+cp1 <- cutpoints_observed(df1[, paste0("offen", 1:10)])
+```
+
+# Teil 1: Likert-Skalierung — die "saubere" Skala
+
+## Deskriptive Statistiken
+
+```{r}
+#| label: tab1
+skim1 <- data.frame(
+  Item = names(items),
+  Aussage = paste0(substr(unname(items), 1, 40), "…"),
+  M = round(colMeans(df1[, paste0("offen", 1:10)]), 2),
+  SD = round(apply(df1[, paste0("offen", 1:10)], 2, sd), 2),
+  r_it = round(sapply(names(items), \(i) cor(df1[[i]], sum1 - df1[[i]])), 2)
+)
+knitr::kable(skim1, digits = 2,
+  caption = "Itemkennwerte der simulierten Antworten (n = 200)",
+  col.names = c("Item", "Aussage", "M", "SD", "Trennschärfe (r_it)"))
+```
+
+```{r}
+#| label: fig-verteilung1
+#| fig-cap: "Antwortverteilungen der 10 Offenheits-Items (Szenario 1, n = 200)."
+df_v1 <- df1[, paste0("offen", 1:10)] |> pivot_longer(everything(), names_to = "Item", values_to = "Antwort")
+ggplot(df_v1, aes(factor(Antwort))) +
+  geom_bar(fill = "grey75", colour = "grey30") +
+  facet_wrap(~Item, ncol = 5) +
+  labs(x = "Antwortkategorie (1–4)", y = "Anzahl") +
+  theme_classic(base_size = 11)
+```
+
+```{r}
+#| label: summen1
+alpha1 <- (10/9) * (1 - sum(apply(df1, 2, var))/var(sum1))
+```
+
+Der **Summenscore** hat M = `r round(mean(sum1), 1)` (SD = `r round(sd(sum1), 1)`), Cronbachs α = `r round(alpha1, 2)` und korreliert mit `r round(cor(theta, sum1), 2)` mit der wahren latenten Offenheit.
+
+## Auswertung über Cutpoints
+
+Wie in der Vorlesung ("05-Skalierung") schätzen wir aus den beobachteten Antwortverteilungen die **implizierten Cutpoints** zurück: Unter der Annahme, dass $\theta$ normalverteilt ist, entspricht der Cutpoint zwischen Kategorie $k$ und $k+1$ dem Quantil der kumulierten Antworthäufigkeit:
+
+$$\hat{\delta}_{ik} = \Phi^{-1}\big(P(X_i \leq k)\big)$$
+
+```{r}
+#| label: fig-cutpoints1
+#| fig-cap: "Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoints auf der latenten Achse (Szenario 1). Jede rote Linie ist ein Schwellenwert eines Items."
+th <- seq(-3.5, 3.5, length.out = 500)
+dens <- data.frame(theta = th, d = dnorm(th))
+cp1_long <- as.data.frame(t(cp1)) |>
+  rownames_to_column("item") |>
+  pivot_longer(-item, names_to = "k", values_to = "cut") |>
+  mutate(k_lab = paste0(item, " ", c("1|2","2|3","3|4")[as.integer(k)]))
+ggplot(dens, aes(theta, d)) +
+  geom_area(fill = "grey85") +
+  geom_vline(data = cp1_long, aes(xintercept = cut), colour = "#b02a37", linewidth = 0.4) +
+  labs(title = "Szenario 1: Cutpoints aus den beobachteten Verteilungen",
+       x = expression(theta ~ "(Offenheit)"), y = "Dichte") +
+  theme_classic(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+::: {.callout-note}
+## Aufgabe 1: Die saubere Skala lesen
+
+1. Vergleichen Sie die simulierten Itemkennwerte mit denen aus der Verfahrensdokumentation. Wo stimmen sie überein, wo nicht — und warum?
+2. Die Cutpoints liegen bei allen Items in etwa im selben Bereich der latenten Achse. Was würde passieren, wenn ein Item einen Cutpoint weit rechts hätte (z. B. $\delta_3 = 2.5$)? Was würde das für die Interpretation des Summenscores bedeuten?
+3. Das Item „Am liebsten ist es mir, wenn alles so bleibt, wie es ist." wurde für die Auswertung **umkodiert** (5 − Antwortwert). Warum ist das bei einem Summenscore nötig? Was passiert, wenn man es vergisst?
+4. Der Summenscore unterstellt **Äquidistanz** der Antwortkategorien und **gleiche Gewichtung** der Items. Prüfen Sie an den Cutpoints: Ist die Äquidistanz-Annahme hier gefährdet?
+:::
+
+# Teil 2: Likert-Skalierung — wenn Items "falsch" messen
+
+In der zweiten Simulation erfassen nur noch **drei Items** (offen1, offen5, offen9) die latente Offenheit mit hoher Trennschärfe. Die übrigen Items laden nur **schwach** oder — wie Item 4 — kaum entgegen der Erwartung.
+
+```{r}
+#| label: sim2-hidden
+#| include: false
+sum2 <- rowSums(df2[, paste0("offen", 1:10)])
+cp2 <- cutpoints_observed(df2[, paste0("offen", 1:10)])
+```
+
+## Deskriptive Statistiken
+
+```{r}
+#| label: tab2
+skim2 <- data.frame(
+  Item = names(items),
+  M = round(colMeans(df2[, paste0("offen", 1:10)]), 2),
+  SD = round(apply(df2[, paste0("offen", 1:10)], 2, sd), 2),
+  r_it = round(sapply(names(items), \(i) cor(df2[[i]], sum2 - df2[[i]])), 2)
+)
+knitr::kable(skim2, digits = 2,
+  caption = "Itemkennwerte der zweiten Simulation (n = 200)",
+  col.names = c("Item", "M", "SD", "Trennschärfe (r_it)"))
+```
+
+```{r}
+#| label: summen2
+alpha2 <- (10/9) * (1 - sum(apply(df2, 2, var))/var(sum2))
+```
+
+Der Summenscore hat Cronbachs α = `r round(alpha2, 2)` und korreliert nur mit `r round(cor(theta2, sum2), 2)` mit der wahren Offenheit.
+
+```{r}
+#| label: fig-verteilung2
+#| fig-cap: "Antwortverteilungen der zweiten Simulation. Die schwachen Items verteilen sich fast zufällig."
+df_v2 <- df2[, paste0("offen", 1:10)] |> pivot_longer(everything(), names_to = "Item", values_to = "Antwort")
+ggplot(df_v2, aes(factor(Antwort))) +
+  geom_bar(fill = "grey75", colour = "grey30") +
+  facet_wrap(~Item, ncol = 5) +
+  labs(x = "Antwortkategorie (1–4)", y = "Anzahl") +
+  theme_classic(base_size = 11)
+```
+
+## Auswertung über Cutpoints
+
+```{r}
+#| label: fig-cutpoints2
+#| fig-cap: "Cutpoints der zweiten Simulation. Bei den schwachen Items kollabieren die Schwellen (1|2 ≈ 2|3 ≈ 3|4): Sie liegen eng beieinander und unterscheiden kaum zwischen Ausprägungen."
+th <- seq(-3.5, 3.5, length.out = 500)
+dens2 <- data.frame(theta = th, d = dnorm(th))
+cp2_long <- as.data.frame(t(cp2)) |>
+  rownames_to_column("item") |>
+  pivot_longer(-item, names_to = "k", values_to = "cut")
+ggplot(dens2, aes(theta, d)) +
+  geom_area(fill = "grey85") +
+  geom_vline(data = cp2_long, aes(xintercept = cut), colour = "#b02a37", linewidth = 0.4) +
+  labs(title = "Szenario 2: Cutpoints der Items",
+       x = expression(theta ~ "(Offenheit)"), y = "Dichte") +
+  theme_classic(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+::: {.callout-note}
+## Aufgabe 2: Die kranke Skala diagnostizieren
+
+1. Vergleichen Sie die Itemkennwerte der beiden Simulationen. Welche Items messen Offenheit, welche nicht? Woran erkennen Sie das?
+2. Betrachten Sie die Cutpoints der schwachen Items: Sie liegen eng beieinander (1|2 ≈ 2|3 ≈ 3|4). Was bedeutet das für die Ausprägungen, die diese Items unterscheiden können? *(Tipp: Erinnern Sie sich an die Vorlesung — Cutpoints teilen die latente Verteilung in Abschnitte.)*
+3. Das Item offen4 („Alles soll so bleiben, wie es ist") korreliert nach Umkodierung kaum noch mit dem Rest. Erklären Sie anhand des Antwortmusters, warum das Item inhaltlich **kein** guter Indikator für Offenheit ist — obwohl es im B5T-Manual gar nicht so schlecht dasteht.
+4. Berechnen Sie für beide Simulationen die Korrelation jedes Items mit allen anderen Items (Inter-Item-Korrelation). Wie unterscheiden sich die Muster?
+5. Die drei starken Items (offen1, offen5, offen9) korrelieren untereinander mit etwa .6. Die schwachen Items untereinander kaum. Was folgt daraus für die Konstruktion einer Skala aus diesem Itempool?
+:::
+
+# Teil 3: Assessment-Center und Rasch-Skalierung
+
+Ihr Team in der Personalabteilung sucht neue Mitarbeitende, die besonders **verspielt** sind — Verspieltheit gilt in Ihrer Firma als Schlüssel für Kreativität und Teamkultur. Ihr Assessment-Center besteht aus Beobachtungseinheiten, die binär bewertet werden (Verhalten gezeigt: ja/nein). Die Bewertungen folgen dem **Rasch-Modell**:
+
+$$P(X_{vi} = 1 \mid \theta_v) = \frac{e^{\theta_v - \beta_i}}{1 + e^{\theta_v - \beta_i}}$$
+
+Jede Beobachtungseinheit $i$ hat eine **Schwierigkeit** $\beta_i$: Je höher die latente Verspieltheit $\theta_v$ einer Kandidatin oder eines Kandidaten, desto wahrscheinlicher zeigt sie/er das verspielte Verhalten. Die Kandidat:innen mit den höchsten $\theta$-Werten (oberste 15 %) sollen eingestellt werden.
+
+```{r}
+#| label: sim-ac-hidden
+#| include: false
+# Assessment-Center: Daten aus CSV, Scores berechnen
+theta_ac <- ac$theta
+n_ac <- nrow(ac)
+A <- as.matrix(ac[, paste0("A", 1:7)])
+B <- as.matrix(ac[, paste0("B", 1:3)])
+C <- as.matrix(ac[, paste0("C", 1:2)])
+beta_A <- c(-1.0, -0.4, 0.2, 0.7, 1.1, 1.5, 1.9)
+beta_B <- c(-1.0, 0.0, 1.0)
+beta_C <- c(-0.5, 0.5)
+score_A <- rowSums(A); score_B <- rowSums(B); score_C <- rowSums(C)
+cutoff <- quantile(theta_ac, 0.85)
+# latente Konstrukte, die die Aufgaben B und C tatsaechlich erfassen
+theta_gew <- ac$theta_gewiss
+theta_int <- ac$theta_intell
+```
+
+## Die drei Testaufgaben
+
+**Aufgabe A — Improvisationsspiel.** Die Kandidat:innen spielen in Kleingruppen sieben improvisierte Szenen. Beobachtet wird je Szene, ob spontan ein Spielangebot gemacht wird (eine neue Regel vorschlagen, eine Rolle übertrieben spielen, das Spiel bewusst "kapern" und weiterentwickeln). Die Szenen sind so konstruiert, dass sie **verschieden schwer** zu meistern sind: Die einfachste Szene zeigt fast jede verspielte Person, die schwerste nur die verspieltesten.
+
+**Aufgabe B — Fachpräsentation.** Die Kandidat:innen halten eine vorbereitete Präsentation zu einem Fachthema. Beobachtet wird, ob sie strukturiert, präzise und selbstsicher vortragen.
+
+**Aufgabe C — Brainstorming.** Die Kandidat:innen sammeln in einer Gruppe Ideen zu einer abstrakten Frage. Beobachtet wird, ob sie ungewöhnliche, geistreiche Ideen beisteuern.
+
+## Erwartete Aufgabenleistung
+
+```{r}
+#| label: fig-icc-ac
+#| fig-cap: "Erwartete Aufgabenleistung (Mittel über alle Beobachtungseinheiten) in Abhängigkeit von latenter Verspieltheit."
+th_seq <- seq(-3, 3, 0.05)
+df_icc_ac <- rbind(
+  data.frame(theta = th_seq, Aufgabe = "A: Improvisationsspiel (gut konstruiert)",
+             p = rowMeans(sapply(beta_A, \(b) plogis(th_seq - b)))),
+  data.frame(theta = th_seq, Aufgabe = "B: Fachpräsentation (misst anderes Konstrukt)",
+             p = rowMeans(sapply(beta_B, \(b) plogis(th_seq - b)))),
+  data.frame(theta = th_seq, Aufgabe = "C: Brainstorming (nur Unterform)",
+             p = rowMeans(sapply(beta_C, \(b) plogis(th_seq - b))))
+)
+ggplot(df_icc_ac, aes(theta, p, colour = Aufgabe)) +
+  geom_line(linewidth = 1) +
+  labs(x = expression(theta ~ "(Verspieltheit)"), y = "Erwarteter Aufgabenwert",
+       colour = NULL) +
+  theme_classic(base_size = 12)
+```
+
+## Kennwerte
+
+```{r}
+#| label: tab-ac
+ac_stats <- data.frame(
+  Aufgabe = c("A: Improvisationsspiel", "B: Fachpräsentation", "C: Brainstorming"),
+  Einheiten = c(ncol(A), ncol(B), ncol(C)),
+  r_mit_theta = round(c(cor(score_A, theta_ac), cor(score_B, theta_ac), cor(score_C, theta_ac)), 2),
+  r_mit_eigentlichem_Konstrukt = c(
+    "—",
+    paste0("r = ", round(cor(score_B, theta_gew), 2), " (Gewissenhaftigkeit)"),
+    paste0("r = ", round(cor(score_C, theta_int), 2), " (intellektuelle Verspieltheit)")
+  )
+)
+knitr::kable(ac_stats, caption = "Korrelation der Aufgabenscores mit latenter Verspieltheit (θ) und mit dem Konstrukt, das die Aufgabe tatsächlich erfasst.")
+```
+
+```{r}
+#| label: fig-scatter-ac
+#| fig-cap: "Aufgabenwerte gegen wahre latente Verspieltheit. Nur Aufgabe A trennt zuverlässig im oberen Bereich."
+df_sc <- data.frame(
+  theta = rep(theta_ac, 3),
+  score = c(score_A, score_B, score_C),
+  Aufgabe = rep(c("A: Improvisationsspiel", "B: Fachpräsentation", "C: Brainstorming"), each = n_ac)
+)
+ggplot(df_sc, aes(theta, score)) +
+  geom_jitter(height = 0.15, alpha = 0.5, colour = "#246bce") +
+  geom_smooth(method = "lm", se = FALSE, colour = "#b02a37") +
+  facet_wrap(~Aufgabe) +
+  labs(x = expression(theta ~ "(wahre Verspieltheit)"), y = "Aufgabenwert (Summe)") +
+  theme_classic(base_size = 12)
+```
+
+::: {.callout-note}
+## Aufgabe 3: Das Assessment-Center evaluieren
+
+1. Die Firma will die **obersten 15 %** der Verspieltheit einstellen. Würde das mit Aufgabe A gelingen? Welche der drei Aufgaben wählen Sie aus — und warum?
+2. Aufgabe B korreliert mit `r round(cor(score_B, theta_gew), 2)` mit Gewissenhaftigkeit, aber nur mit `r round(cor(score_B, theta_ac), 2)` mit Verspieltheit. Was passiert, wenn Sie Aufgabe B trotzdem in das Assessment-Center aufnehmen und die Kandidat:innen nach der Summe aller Aufgaben auswählen?
+3. Aufgabe C erfasst nur eine **Unterform** von Verspieltheit (die intellektuell-kognitive, vgl. das OLIW-Modell von Proyer et al. 2018). Erklären Sie mit dem Streudiagramm, warum Aufgabe C trotzdem *nicht* komplett nutzlos wäre — aber was sie NICHT leisten kann.
+4. Das Rasch-Modell setzt voraus, dass alle Beobachtungseinheiten **gleich trennscharf** sind und sich nur in ihrer **Schwierigkeit** unterscheiden. Prüfen Sie an den ICCs von Aufgabe A: Wäre es einfacher, die obersten 15 % zu identifizieren, wenn alle Einheiten dieselbe Schwierigkeit hätten? Warum ist die Streuung der Schwierigkeiten hier ein Vorteil?
+5. Überlegen Sie: Welche der drei Aufgaben wäre geeignet, um eine **Guttman-Skala** zu bilden — vorausgesetzt, Sie könnten die Beobachtungseinheiten streng nach Intensität ordnen? Was müsste für die Guttman-Annahme gelten, das im Rasch-Modell nicht gelten muss?
+:::
+
+::: {.callout-tip}
+## Bonus: Auswählen mit der falschen Skala
+
+Simulieren Sie selbst (Code auf Anfrage): Wählen Sie die Kandidat:innen einmal nach `score_A` aus, einmal nach `score_A + score_B + score_C`. Wie viele der tatsächlich Verspieltesten finden sich in der Auswahl? Was sagt das über die Praxis aus, "mehr Messinformation" durch zusätzliche Aufgaben zu gewinnen — auch wenn diese ein anderes Konstrukt messen?
+:::
