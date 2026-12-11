@@ -9276,7 +9276,7 @@
     "href": "slides/05-Skalierung.html#does-every-body-count-2",
     "title": "Unterscheiden: Skalierung",
     "section": "Does every(-)body count?",
-    "text": "Does every(-)body count?\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Geschlecht\"]\n  T[\"θ: wahre Anzahl&lt;br/&gt;von Sexualpartnern\"]\nend\n\nsubgraph S2[\"**Item Response**\"]\ndirection TB\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\n  RA[\"Auf/Abrunden &lt;br/&gt; bei Unsicherheit\"]\n  SE[\"Soziale Erwünschtheit\"] --&gt; UO[\"Under-/Overreporting\"]\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: **Angabe** der Anzahl&lt;br/&gt; von Sexualpartnern\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  RA & UO ---|\"weiteres Element von\"| RF\n\n  S2 --&gt;|\"führt bei identischer Anzahl &lt;br/&gt;von Sexualpartnern &lt;br/&gt; zu Unterschieden in der\"| Y"
+    "text": "Does every(-)body count?"
   },
   {
     "objectID": "slides/05-Skalierung.html#does-every-body-count-3",
@@ -9290,14 +9290,14 @@
     "href": "slides/05-Skalierung.html#fühlen-sie-sich-öfter-einsam",
     "title": "Unterscheiden: Skalierung",
     "section": "Fühlen Sie sich öfter einsam?",
-    "text": "Fühlen Sie sich öfter einsam?\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Geschlecht\"]\n  T[\"θ: wahrem &lt;br/&gt; Einsamkeitsempfinden\"]\nend\n\nsubgraph S2[\"**Item Response**\"]\ndirection TB\n  G2[\"Geschlecht\"]\n  subgraph E[\"Aktivierung von\"]\n    GE([\"`Sozial einsam`\"])\n    IE([\"`Emotional einsam`\"])\n    AE([\"`Affiliativ einsam`\"])\n  end\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: ja/nein\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  G2 --&gt; E\n  E --&gt; RF\n\n  S2 --&gt;|\"führt bei gleichem θ &lt;br/&gt; zu Unterschieden in der Reaktion\"| Y"
+    "text": "Fühlen Sie sich öfter einsam?"
   },
   {
     "objectID": "slides/05-Skalierung.html#sexismus-in-evaluationen",
     "href": "slides/05-Skalierung.html#sexismus-in-evaluationen",
     "title": "Unterscheiden: Skalierung",
     "section": "Sexismus in Evaluationen",
-    "text": "Sexismus in Evaluationen\n\n\n\n\n\n\n%%{init: {\"layout\": \"dagre\", \"flowchart\": {\"htmlLabels\": false}, \"themeVariables\": {\"fontSize\": \"24px\"}}}%%\nflowchart LR\n\nsubgraph S1[\"**soziale Prozesse**\"]\n  G[\"Qualität der Lehre\"]\n  T[\"θ: wahrer &lt;br/&gt; Zufriedenheit\"]\nend\n\nsubgraph S2[\"**Item Response**\"]\ndirection LR\n  SE[\"Sexismus\"]\n  G2[\"Geschlecht Dozent:in\"]\n  RF[\"Reaktion auf Item &lt;br/&gt; (=response function)\"]\n  E@{shape: f-circ}\nend \n\nsubgraph S3[\"**Datenerhebung**\"]\n  Y[\"Y: Evaluationswert\"]\nend\n\n  G --&gt;|\"führt zu Unterschieden in\"| T\n  S1 ---|\"Grundlage für\"| S2 \n  G2 --- E --&gt; RF\n  SE --&gt; E\n  S2 --&gt;|\"führt bei gleichem θ &lt;br/&gt; zu Unterschieden in der Reaktion\"| Y"
+    "text": "Sexismus in Evaluationen"
   },
   {
     "objectID": "slides/05-Skalierung.html#der-daten-generierende-prozess-dgp",

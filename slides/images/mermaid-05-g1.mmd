@@ -1,0 +1,27 @@
+%%{init: {"layout": "dagre", "flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+
+subgraph S1["soziale Prozesse"]
+  G["Geschlecht"]
+  T["θ: wahre Anzahl<br/>von Sexualpartnern"]
+end
+
+subgraph S2["Item Response"]
+direction TB
+  RF["Reaktion auf Item <br/> (=response function)"]
+  RA["Auf/Abrunden <br/> bei Unsicherheit"]
+  SE["Soziale Erwünschtheit"] --> UO["Under-/Overreporting"]
+end 
+
+subgraph S3["Datenerhebung"]
+  Y["Y: Angabe der Anzahl<br/> von Sexualpartnern"]
+end
+
+  G -->|"führt zu Unterschieden in"| T
+  S1 ---|"Grundlage für"| S2 
+  RA & UO ---|"weiteres Element von"| RF
+
+  S2 -->|"führt bei identischer Anzahl <br/>von Sexualpartnern <br/> zu Unterschieden in der"| Y 
+
+
+  
