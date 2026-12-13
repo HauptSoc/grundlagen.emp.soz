@@ -77,7 +77,12 @@ Das B5T ([Satow 2021](https://www.testarchiv.eu/de/test/9008218)) erfasst *Offen
 | offen9 | Ich lese viel über wissenschaftliche Themen, neue Entdeckungen oder historische Begebenheiten. | 2.6 | 1.02 | .58 |
 | offen10 | Ich habe viele Ideen und viel Fantasie. | 3.1 | 0.80 | .58 |
 
-Wir simulieren für `r n` Personen die latente Offenheit $\theta$ aus einer Standardnormalverteilung und lassen jede Person die 10 Items so beantworten, wie es das Schwellenmodell aus der Vorlesung beschreibt:
+1. Ordnen Sie diese 10 Items nach der Stärke der ausgedrückten Offenheit. 
+2. Lässt sich mit den Angaben aus der Tabelle oben schon eine Tendenz feststellen, ob diese Ordnung der Items auch empirisch zutrifft? 
+
+## Simulierte Befragte
+
+Wir simulieren für `r n` Personen die latente Offenheit $\theta$. Diese kleinen Golems beantworten die Offenheitsitems einmal so, wie es das Likert-Modell unter idealen Bedingungen annimmt und einmal "falsch". Wir nutzen beide Varianten, um zu studieren, wie eine passende und eine unpassende Skala aussieht. 
 
 
 ```{r}
