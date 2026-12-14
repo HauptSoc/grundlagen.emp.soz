@@ -353,13 +353,16 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#warm-up-von-der-latenten-ausprägung-zur-antwort" id="toc-warm-up-von-der-latenten-ausprägung-zur-antwort" class="nav-link active" data-scroll-target="#warm-up-von-der-latenten-ausprägung-zur-antwort"><span class="header-section-number">1</span> Warm-up: Von der latenten Ausprägung zur Antwort</a></li>
+  <li><a href="#warm-up-von-der-latenten-ausprägung-zur-antwort" id="toc-warm-up-von-der-latenten-ausprägung-zur-antwort" class="nav-link active" data-scroll-target="#warm-up-von-der-latenten-ausprägung-zur-antwort"><span class="header-section-number">1</span> Warm-up: Von der latenten Ausprägung zur Antwort</a>
+  <ul class="collapse">
+  <li><a href="#simulierte-befragte" id="toc-simulierte-befragte" class="nav-link" data-scroll-target="#simulierte-befragte"><span class="header-section-number">1.1</span> Simulierte Befragte</a></li>
+  </ul></li>
   <li><a href="#teil-1-likert-skalierung-die-saubere-skala" id="toc-teil-1-likert-skalierung-die-saubere-skala" class="nav-link" data-scroll-target="#teil-1-likert-skalierung-die-saubere-skala"><span class="header-section-number">2</span> Teil 1: Likert-Skalierung — die “saubere” Skala</a>
   <ul class="collapse">
   <li><a href="#deskriptive-statistiken" id="toc-deskriptive-statistiken" class="nav-link" data-scroll-target="#deskriptive-statistiken"><span class="header-section-number">2.1</span> Deskriptive Statistiken</a></li>
   <li><a href="#auswertung-über-cutpoints" id="toc-auswertung-über-cutpoints" class="nav-link" data-scroll-target="#auswertung-über-cutpoints"><span class="header-section-number">2.2</span> Auswertung über Cutpoints</a></li>
   </ul></li>
-  <li><a href="#teil-2-likert-skalierung-wenn-items-falsch-messen" id="toc-teil-2-likert-skalierung-wenn-items-falsch-messen" class="nav-link" data-scroll-target="#teil-2-likert-skalierung-wenn-items-falsch-messen"><span class="header-section-number">3</span> Teil 2: Likert-Skalierung — wenn Items “falsch” messen</a>
+  <li><a href="#teil-2-items-mit-falschen-golems-messen" id="toc-teil-2-items-mit-falschen-golems-messen" class="nav-link" data-scroll-target="#teil-2-items-mit-falschen-golems-messen"><span class="header-section-number">3</span> Teil 2: Items mit “falschen Golems” messen</a>
   <ul class="collapse">
   <li><a href="#deskriptive-statistiken-1" id="toc-deskriptive-statistiken-1" class="nav-link" data-scroll-target="#deskriptive-statistiken-1"><span class="header-section-number">3.1</span> Deskriptive Statistiken</a></li>
   <li><a href="#auswertung-über-cutpoints-1" id="toc-auswertung-über-cutpoints-1" class="nav-link" data-scroll-target="#auswertung-über-cutpoints-1"><span class="header-section-number">3.2</span> Auswertung über Cutpoints</a></li>
@@ -404,7 +407,7 @@ window.Quarto = {
 
 <section id="warm-up-von-der-latenten-ausprägung-zur-antwort" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Warm-up: Von der latenten Ausprägung zur Antwort</h1>
-<p>Das B5T (<a href="https://www.testarchiv.eu/de/test/9008218">Satow 2021</a>) erfasst <em>Offenheit für Erfahrungen</em> mit 10 Items auf einer vierstufigen Antwortskala (1 = “trifft gar nicht zu” bis 4 = “trifft genau zu”). Aus der Verfahrensdokumentation:</p>
+<p>Zu den Big-5 gehöhrt auch <em>Offenheit für Erfahrungen</em> (<a href="https://www.testarchiv.eu/de/test/9008218">Satow 2021</a>). Sie kann mit 10 Items auf einer vierstufigen Antwortskala (1 = “trifft gar nicht zu” bis 4 = “trifft genau zu”) gemessen werden. Aus der Verfahrensdokumentation von Satow (2021) stammen die folgenden Kennwerte:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
@@ -495,9 +498,14 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Wir simulieren für 200 Personen die latente Offenheit <span class="math inline">\(\theta\)</span> aus einer Standardnormalverteilung und lassen jede Person die 10 Items so beantworten, wie es das Schwellenmodell aus der Vorlesung beschreibt:</p>
-<p><span class="math display">\[P(X_{vi} = k \mid \theta_v) \propto \exp\Big(\sum_{j \leq k} \alpha_i (\theta_v - \delta_{ij})\Big)\]</span></p>
-<p>Die Schwellen <span class="math inline">\(\delta_{ij}\)</span> (Cutpoints zwischen den Antwortkategorien) legen wir so, dass die simulierten Itemkennwerte den Werten aus der Verfahrensdokumentation entsprechen. Die Trennschärfen setzen wir bewusst hoch: Die Antworten sollen nur <strong>wenig Messfehler</strong> enthalten.</p>
+<ol type="1">
+<li>Ordnen Sie diese 10 Items nach der Stärke der ausgedrückten Offenheit.</li>
+<li>Lässt sich mit den Angaben aus der Tabelle oben schon eine Tendenz feststellen, ob diese Ordnung der Items auch empirisch zutrifft?</li>
+</ol>
+<section id="simulierte-befragte" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="simulierte-befragte"><span class="header-section-number">1.1</span> Simulierte Befragte</h2>
+<p>Wir simulieren für 200 Personen die latente Offenheit <span class="math inline">\(\theta\)</span>. Diese kleinen Golems beantworten die Offenheitsitems einmal so, wie es das Likert-Modell unter idealen Bedingungen annimmt und einmal “falsch”. Wir nutzen beide Varianten, um zu studieren, wie eine passende und eine unpassende Skala aussieht.</p>
+</section>
 </section>
 <section id="teil-1-likert-skalierung-die-saubere-skala" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Teil 1: Likert-Skalierung — die “saubere” Skala</h1>
@@ -624,12 +632,9 @@ Figure&nbsp;1: Antwortverteilungen der 10 Offenheits-Items (Szenario 1, n = 200)
 </div>
 </div>
 </div>
-<p>Der <strong>Summenscore</strong> hat M = 25.8 (SD = 8.5), Cronbachs α = 0.86 und korreliert mit 0.92 mit der wahren latenten Offenheit.</p>
 </section>
 <section id="auswertung-über-cutpoints" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="auswertung-über-cutpoints"><span class="header-section-number">2.2</span> Auswertung über Cutpoints</h2>
-<p>Wie in der Vorlesung (“05-Skalierung”) schätzen wir aus den beobachteten Antwortverteilungen die <strong>implizierten Cutpoints</strong> zurück: Unter der Annahme, dass <span class="math inline">\(\theta\)</span> normalverteilt ist, entspricht der Cutpoint zwischen Kategorie <span class="math inline">\(k\)</span> und <span class="math inline">\(k+1\)</span> dem Quantil der kumulierten Antworthäufigkeit:</p>
-<p><span class="math display">\[\hat{\delta}_{ik} = \Phi^{-1}\big(P(X_i \leq k)\big)\]</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-cutpoints1" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -664,8 +669,8 @@ Figure&nbsp;2: Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoi
 </div>
 </section>
 </section>
-<section id="teil-2-likert-skalierung-wenn-items-falsch-messen" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Teil 2: Likert-Skalierung — wenn Items “falsch” messen</h1>
+<section id="teil-2-items-mit-falschen-golems-messen" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Teil 2: Items mit “falschen Golems” messen</h1>
 <p>In der zweiten Simulation erfassen nur noch <strong>drei Items</strong> (offen1, offen5, offen9) die latente Offenheit mit hoher Trennschärfe. Die übrigen Items laden nur <strong>schwach</strong> oder — wie Item 4 — kaum entgegen der Erwartung.</p>
 <section id="deskriptive-statistiken-1" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="deskriptive-statistiken-1"><span class="header-section-number">3.1</span> Deskriptive Statistiken</h2>
@@ -803,8 +808,7 @@ Figure&nbsp;4: Cutpoints der zweiten Simulation. Bei den schwachen Items kollabi
 <li>Vergleichen Sie die Itemkennwerte der beiden Simulationen. Welche Items messen Offenheit, welche nicht? Woran erkennen Sie das?</li>
 <li>Betrachten Sie die Cutpoints der schwachen Items: Sie liegen eng beieinander (1|2 ≈ 2|3 ≈ 3|4). Was bedeutet das für die Ausprägungen, die diese Items unterscheiden können? <em>(Tipp: Erinnern Sie sich an die Vorlesung — Cutpoints teilen die latente Verteilung in Abschnitte.)</em></li>
 <li>Das Item offen4 („Alles soll so bleiben, wie es ist”) korreliert nach Umkodierung kaum noch mit dem Rest. Erklären Sie anhand des Antwortmusters, warum das Item inhaltlich <strong>kein</strong> guter Indikator für Offenheit ist — obwohl es im B5T-Manual gar nicht so schlecht dasteht.</li>
-<li>Berechnen Sie für beide Simulationen die Korrelation jedes Items mit allen anderen Items (Inter-Item-Korrelation). Wie unterscheiden sich die Muster?</li>
-<li>Die drei starken Items (offen1, offen5, offen9) korrelieren untereinander mit etwa .6. Die schwachen Items untereinander kaum. Was folgt daraus für die Konstruktion einer Skala aus diesem Itempool?</li>
+<li>Die drei starken Items (offen1, offen5, offen9) korrelieren in sinnvoller Höhe untereinander. Die schwachen Items untereinander kaum. Was folgt daraus für die Konstruktion einer Skala aus diesem Itempool?</li>
 </ol>
 </div>
 </div>
@@ -819,7 +823,7 @@ Figure&nbsp;4: Cutpoints der zweiten Simulation. Bei den schwachen Items kollabi
 <h2 data-number="4.1" class="anchored" data-anchor-id="die-drei-testaufgaben"><span class="header-section-number">4.1</span> Die drei Testaufgaben</h2>
 <p><strong>Aufgabe A — Improvisationsspiel.</strong> Die Kandidat:innen spielen in Kleingruppen sieben improvisierte Szenen. Beobachtet wird je Szene, ob spontan ein Spielangebot gemacht wird (eine neue Regel vorschlagen, eine Rolle übertrieben spielen, das Spiel bewusst “kapern” und weiterentwickeln). Die Szenen sind so konstruiert, dass sie <strong>verschieden schwer</strong> zu meistern sind: Die einfachste Szene zeigt fast jede verspielte Person, die schwerste nur die verspieltesten.</p>
 <p><strong>Aufgabe B — Fachpräsentation.</strong> Die Kandidat:innen halten eine vorbereitete Präsentation zu einem Fachthema. Beobachtet wird, ob sie strukturiert, präzise und selbstsicher vortragen.</p>
-<p><strong>Aufgabe C — Brainstorming.</strong> Die Kandidat:innen sammeln in einer Gruppe Ideen zu einer abstrakten Frage. Beobachtet wird, ob sie ungewöhnliche, geistreiche Ideen beisteuern.</p>
+<p><strong>Aufgabe C — Brainstorming.</strong> Die Kandidat:innen sammeln in einer Gruppe Ideen zu einer buchhalterischen Frage. Beobachtet wird, ob sie ungewöhnliche, geistreiche Ideen beisteuern.</p>
 </section>
 <section id="erwartete-aufgabenleistung" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="erwartete-aufgabenleistung"><span class="header-section-number">4.2</span> Erwartete Aufgabenleistung</h2>
@@ -906,25 +910,10 @@ Figure&nbsp;6: Aufgabenwerte gegen wahre latente Verspieltheit. Nur Aufgabe A tr
 </div>
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Die Firma will die <strong>obersten 15 %</strong> der Verspieltheit einstellen. Würde das mit Aufgabe A gelingen? Welche der drei Aufgaben wählen Sie aus — und warum?</li>
+<li>Die Firma will die <strong>obersten 15 %</strong> der verspieltesten Personen einstellen. Würde das mit Aufgabe A gelingen? Welche der drei Aufgaben wählen Sie aus — und warum?</li>
 <li>Aufgabe B korreliert mit 0.65 mit Gewissenhaftigkeit, aber nur mit 0.31 mit Verspieltheit. Was passiert, wenn Sie Aufgabe B trotzdem in das Assessment-Center aufnehmen und die Kandidat:innen nach der Summe aller Aufgaben auswählen?</li>
 <li>Aufgabe C erfasst nur eine <strong>Unterform</strong> von Verspieltheit (die intellektuell-kognitive, vgl. das OLIW-Modell von Proyer et al.&nbsp;2018). Erklären Sie mit dem Streudiagramm, warum Aufgabe C trotzdem <em>nicht</em> komplett nutzlos wäre — aber was sie NICHT leisten kann.</li>
-<li>Das Rasch-Modell setzt voraus, dass alle Beobachtungseinheiten <strong>gleich trennscharf</strong> sind und sich nur in ihrer <strong>Schwierigkeit</strong> unterscheiden. Prüfen Sie an den ICCs von Aufgabe A: Wäre es einfacher, die obersten 15 % zu identifizieren, wenn alle Einheiten dieselbe Schwierigkeit hätten? Warum ist die Streuung der Schwierigkeiten hier ein Vorteil?</li>
-<li>Überlegen Sie: Welche der drei Aufgaben wäre geeignet, um eine <strong>Guttman-Skala</strong> zu bilden — vorausgesetzt, Sie könnten die Beobachtungseinheiten streng nach Intensität ordnen? Was müsste für die Guttman-Annahme gelten, das im Rasch-Modell nicht gelten muss?</li>
 </ol>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Bonus: Auswählen mit der falschen Skala
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Simulieren Sie selbst (Code auf Anfrage): Wählen Sie die Kandidat:innen einmal nach <code>score_A</code> aus, einmal nach <code>score_A + score_B + score_C</code>. Wie viele der tatsächlich Verspieltesten finden sich in der Auswahl? Was sagt das über die Praxis aus, “mehr Messinformation” durch zusätzliche Aufgaben zu gewinnen — auch wenn diese ein anderes Konstrukt messen?</p>
 </div>
 </div>
 

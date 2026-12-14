@@ -62,7 +62,7 @@ knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
 
 # Warm-up: Von der latenten Ausprägung zur Antwort
 
-Das B5T ([Satow 2021](https://www.testarchiv.eu/de/test/9008218)) erfasst *Offenheit für Erfahrungen* mit 10 Items auf einer vierstufigen Antwortskala (1 = "trifft gar nicht zu" bis 4 = "trifft genau zu"). Aus der Verfahrensdokumentation:
+Zu den Big-5 gehöhrt auch  *Offenheit für Erfahrungen* ([Satow 2021](https://www.testarchiv.eu/de/test/9008218)). Sie kann mit 10 Items auf einer vierstufigen Antwortskala (1 = "trifft gar nicht zu" bis 4 = "trifft genau zu") gemessen werden. Aus der Verfahrensdokumentation von Satow (2021) stammen die folgenden Kennwerte:
 
 | Item | Aussage | M | SD | Trennschärfe |
 |---|---|---:|---:|---:|
@@ -155,7 +155,7 @@ ggplot(dens, aes(theta, d)) +
 4. Der Summenscore unterstellt **Äquidistanz** der Antwortkategorien und **gleiche Gewichtung** der Items. Prüfen Sie an den Cutpoints: Ist die Äquidistanz-Annahme hier gefährdet?
 :::
 
-# Teil 2: Likert-Skalierung — wenn Items "falsch" messen
+# Teil 2: Items mit "falschen Golems" messen
 
 In der zweiten Simulation erfassen nur noch **drei Items** (offen1, offen5, offen9) die latente Offenheit mit hoher Trennschärfe. Die übrigen Items laden nur **schwach** oder — wie Item 4 — kaum entgegen der Erwartung.
 
