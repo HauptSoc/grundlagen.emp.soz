@@ -708,14 +708,14 @@
     "href": "slides/04-Messen_Grundlagen.html#latente-und-manifeste-eigenschaften",
     "title": "Unterscheiden: Messtheoretische Grundlagen",
     "section": "Latente und manifeste Eigenschaften",
-    "text": "Latente und manifeste Eigenschaften\nWir können Eigenschaften danach unterscheiden, ob wir bei der Beobachtung ihrer Ausprägungen Störquellen annehmen oder nicht:\n\n\n\n\n\n\nflowchart TB\n    E[\"Eigenschaften\"] -- Störquelle ausgeschlossen --&gt; M[\"Manifest\"]\n    E -- Störquelle angenommen --&gt; L[\"Latent\"]\n    M --- M1[\"Alter\"] & M2[\"Torvorlagen\"] & M3[\"Blutgruppe\"]\n    L --- L1[\"Einstellungen\"] & L2[\"Armut\"] & L3[\"Einsamkeit\"]\n\n\n\n\n\n\n\nDas ist eine pragmatische Unterscheidung, die wir bei jeder Eigenschaft so oder so treffen können (siehe: Fühlen Sie sich öfter einsam?)"
+    "text": "Latente und manifeste Eigenschaften\nWir können Eigenschaften danach unterscheiden, ob wir bei der Beobachtung ihrer Ausprägungen Störquellen annehmen oder nicht:\n\n\n\n\n\nflowchart TB\n    E[\"Eigenschaften\"] -- Störquelle ausgeschlossen --&gt; M[\"Manifest\"]\n    E -- Störquelle angenommen --&gt; L[\"Latent\"]\n    M --- M1[\"Alter\"] & M2[\"Torvorlagen\"] & M3[\"Blutgruppe\"]\n    L --- L1[\"Einstellungen\"] & L2[\"Armut\"] & L3[\"Einsamkeit\"]\n\n\n\n\n\n\n\nDas ist eine pragmatische Unterscheidung, die wir bei jeder Eigenschaft so oder so treffen können (siehe: Fühlen Sie sich öfter einsam?)"
   },
   {
     "objectID": "slides/04-Messen_Grundlagen.html#alles-fliest---vor-allem-pragmatische-unterschiede",
     "href": "slides/04-Messen_Grundlagen.html#alles-fliest---vor-allem-pragmatische-unterschiede",
     "title": "Unterscheiden: Messtheoretische Grundlagen",
     "section": "Alles fliest - vor allem pragmatische Unterschiede",
-    "text": "Alles fliest - vor allem pragmatische Unterschiede\n\n\n\n\n\n\nflowchart TB\n\nB([Biologisches &lt;br&gt; Alter])\nA[Angegebenes &lt;br&gt; Alter]\nE1((Erinnerungsfehler)) \nE2((Keine &lt;br&gt; Geburtsurkunde))\nE3((Vordatierung))\nE4((Rückdatierung))\n\nE1@{ shape: text}\nE2@{ shape: text}\nE3@{ shape: text}\nE4@{ shape: text}\n\nB --&gt; A ~~~ E1 & E2 & E3 & E4\nE1 & E2 & E3 & E4 --&gt; A"
+    "text": "Alles fliest - vor allem pragmatische Unterschiede\n\n\n\n\n\nflowchart TB\n\nB([Biologisches &lt;br&gt; Alter])\nA[Angegebenes &lt;br&gt; Alter]\nE1((Erinnerungsfehler)) \nE2((Keine &lt;br&gt; Geburtsurkunde))\nE3((Vordatierung))\nE4((Rückdatierung))\n\nE1@{ shape: text}\nE2@{ shape: text}\nE3@{ shape: text}\nE4@{ shape: text}\n\nB --&gt; A ~~~ E1 & E2 & E3 & E4\nE1 & E2 & E3 & E4 --&gt; A"
   },
   {
     "objectID": "slides/04-Messen_Grundlagen.html#warum-das-alles",
@@ -8541,7 +8541,7 @@
     "href": "slides/04-Messen_Grundlagen.html#hochsensibilität-das-konzept",
     "title": "Unterscheiden: Messtheoretische Grundlagen",
     "section": "Hochsensibilität: Das Konzept",
-    "text": "Hochsensibilität: Das Konzept\nElaine N. Aron führte dieses Konzept ein, um Menschen danach zu unterscheiden, wie stark und schnell sie Reize verarbeiten.\nUrsprünglich als eindimensionale Eigenschaft gedacht, wird Hochsensibilität heute meist in drei Dimensionen unterschieden.\n\n\n\n\n\n\nflowchart TB\n    H([Hochsensibilität])\n    E([Leichte &lt;br&gt; Erregbarkeit])\n    L([Niedrige &lt;br&gt; Wahrnehmungsschwelle])\n    S([Hohe &lt;br&gt; Empfindsamkeit])\n    H --&gt; E & L & S"
+    "text": "Hochsensibilität: Das Konzept\nElaine N. Aron führte dieses Konzept ein, um Menschen danach zu unterscheiden, wie stark und schnell sie Reize verarbeiten.\nUrsprünglich als eindimensionale Eigenschaft gedacht, wird Hochsensibilität heute meist in drei Dimensionen unterschieden.\n\n\n\n\n\nflowchart TB\n    H([Hochsensibilität])\n    E([Leichte &lt;br&gt; Erregbarkeit])\n    L([Niedrige &lt;br&gt; Wahrnehmungsschwelle])\n    S([Hohe &lt;br&gt; Empfindsamkeit])\n    H --&gt; E & L & S"
   },
   {
     "objectID": "slides/04-Messen_Grundlagen.html#der-hsp-test-für-hochsensibilität",
@@ -8590,7 +8590,7 @@
     "href": "slides/04-Messen_Grundlagen.html#schritt-2-rohpunkte-werden-zu-dimensions--und-gesamtscores",
     "title": "Unterscheiden: Messtheoretische Grundlagen",
     "section": "Schritt 2: Rohpunkte werden zu Dimensions- und Gesamtscores",
-    "text": "Schritt 2: Rohpunkte werden zu Dimensions- und Gesamtscores\n\n\n\n\n\n\n\n\nflowchart LR\n    I1[Item 2] & I2[Item 5] & I3[Item 8] --&gt; E([EOE &lt;br&gt; 3–12])\n    I4[Item 1] & I5[Item 4] & I6[Item 9] --&gt; L([LST &lt;br&gt; 3–12])\n    I7[Item 3] & I8[Item 6] & I9[Item 7] --&gt; S([HSE &lt;br&gt; 3–12])\n    E & L & S --&gt; G([Gesamt &lt;br&gt; 9–36])\n\n\n\n\n\n\n\nDimensionsscore = Summe der Rohpunkte der Items einer Dimension (Kurzform: 3 bis 12; Langform: 8 bis 32).\nGesamtscore = Summe der drei Dimensionsscores (Kurzform: 9 bis 36; Langform: 24 bis 96).\nWarum addieren? Jedes Item ist eine fehlerbehaftete Beobachtung derselben Eigenschaft. In der Summe gleichen sich zufällige Ausreißer einzelner Antworten teilweise aus.\nFür die Kurzform wurden pro Dimension die drei Items gewählt, die am stärksten mit den übrigen Items ihrer Dimension zusammenhängen."
+    "text": "Schritt 2: Rohpunkte werden zu Dimensions- und Gesamtscores\n\n\n\n\n\n\n\nflowchart LR\n    I1[Item 2] & I2[Item 5] & I3[Item 8] --&gt; E([EOE &lt;br&gt; 3–12])\n    I4[Item 1] & I5[Item 4] & I6[Item 9] --&gt; L([LST &lt;br&gt; 3–12])\n    I7[Item 3] & I8[Item 6] & I9[Item 7] --&gt; S([HSE &lt;br&gt; 3–12])\n    E & L & S --&gt; G([Gesamt &lt;br&gt; 9–36])\n\n\n\n\n\n\n\nDimensionsscore = Summe der Rohpunkte der Items einer Dimension (Kurzform: 3 bis 12; Langform: 8 bis 32).\nGesamtscore = Summe der drei Dimensionsscores (Kurzform: 9 bis 36; Langform: 24 bis 96).\nWarum addieren? Jedes Item ist eine fehlerbehaftete Beobachtung derselben Eigenschaft. In der Summe gleichen sich zufällige Ausreißer einzelner Antworten teilweise aus.\nFür die Kurzform wurden pro Dimension die drei Items gewählt, die am stärksten mit den übrigen Items ihrer Dimension zusammenhängen."
   },
   {
     "objectID": "slides/04-Messen_Grundlagen.html#beispiel-eine-person-füllt-die-kurzform-aus",
@@ -9332,7 +9332,7 @@
     "href": "exercises/05-ex.html#auswertung-über-cutpoints",
     "title": "Übung: IRT und Skalierung",
     "section": "2.2 Auswertung über Cutpoints",
-    "text": "2.2 Auswertung über Cutpoints\n\n\n\n\n\n\n\n\nFigure 2: Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoints auf der latenten Achse (Szenario 1). Jede rote Linie ist ein Schwellenwert eines Items.\n\n\n\n\n\n\n\n\n\n\n\nNoteAufgabe 1: Die saubere Skala lesen\n\n\n\n\nVergleichen Sie die simulierten Itemkennwerte mit denen aus der Verfahrensdokumentation. Wo stimmen sie überein, wo nicht — und warum?\nDie Cutpoints liegen bei allen Items in etwa im selben Bereich der latenten Achse. Was würde passieren, wenn ein Item einen Cutpoint weit rechts hätte (z. B. \\(\\delta_3 = 2.5\\))? Was würde das für die Interpretation des Summenscores bedeuten?\nDas Item „Am liebsten ist es mir, wenn alles so bleibt, wie es ist.” wurde für die Auswertung umkodiert (5 − Antwortwert). Warum ist das bei einem Summenscore nötig? Was passiert, wenn man es vergisst?\nDer Summenscore unterstellt Äquidistanz der Antwortkategorien und gleiche Gewichtung der Items. Prüfen Sie an den Cutpoints: Ist die Äquidistanz-Annahme hier gefährdet?"
+    "text": "2.2 Auswertung über Cutpoints\n\n\n\n\n\n\n\n\nFigure 2: Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoints auf der latenten Achse (Szenario 1). Jede Linie ist ein Schwellenwert eines Items; Farbe und Linientyp kennzeichnen die Antwortrelation (1|2, 2|3, 3|4).\n\n\n\n\n\n\n\n\n\n\n\nNoteAufgabe 1: Die saubere Skala lesen\n\n\n\n\nVergleichen Sie die simulierten Itemkennwerte mit denen aus der Verfahrensdokumentation. Wo stimmen sie überein, wo nicht — und warum?\nDie Cutpoints liegen bei allen Items in etwa im selben Bereich der latenten Achse. Was würde passieren, wenn ein Item einen Cutpoint weit rechts hätte (z. B. \\(\\delta_3 = 2.5\\))? Was würde das für die Interpretation des Summenscores bedeuten?\nDas Item „Am liebsten ist es mir, wenn alles so bleibt, wie es ist.” wurde für die Auswertung umkodiert (5 − Antwortwert). Warum ist das bei einem Summenscore nötig? Was passiert, wenn man es vergisst?\nDer Summenscore unterstellt Äquidistanz der Antwortkategorien und gleiche Gewichtung der Items. Prüfen Sie an den Cutpoints: Ist die Äquidistanz-Annahme hier gefährdet?"
   },
   {
     "objectID": "exercises/05-ex.html#deskriptive-statistiken-1",

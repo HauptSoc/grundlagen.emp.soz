@@ -130,16 +130,18 @@ alpha1 <- (10/9) * (1 - sum(apply(df1, 2, var))/var(sum1))
 
 ```{r}
 #| label: fig-cutpoints1
-#| fig-cap: "Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoints auf der latenten Achse (Szenario 1). Jede rote Linie ist ein Schwellenwert eines Items."
+#| fig-cap: "Aus den beobachteten Antwortverteilungen zurückgerechnete Cutpoints auf der latenten Achse (Szenario 1). Jede Linie ist ein Schwellenwert eines Items; Farbe und Linientyp kennzeichnen die Antwortrelation (1|2, 2|3, 3|4)."
 th <- seq(-3.5, 3.5, length.out = 500)
 dens <- data.frame(theta = th, d = dnorm(th))
 cp1_long <- as.data.frame(t(cp1)) |>
   rownames_to_column("item") |>
   pivot_longer(-item, names_to = "k", values_to = "cut") |>
-  mutate(k_lab = paste0(item, " ", c("1|2","2|3","3|4")[as.integer(k)]))
+  mutate(Antwortrelation = factor(k, levels = c("1", "2", "3"), labels = c("1|2", "2|3", "3|4")))
 ggplot(dens, aes(theta, d)) +
   geom_area(fill = "grey85") +
-  geom_vline(data = cp1_long, aes(xintercept = cut), colour = "#b02a37", linewidth = 0.4) +
+  geom_vline(data = cp1_long, aes(xintercept = cut, colour = Antwortrelation, linetype = Antwortrelation), linewidth = 0.6) +
+  scale_colour_manual(values = c("1|2" = "#0072B2", "2|3" = "#E69F00", "3|4" = "#009E73")) +
+  scale_linetype_manual(values = c("1|2" = "solid", "2|3" = "dashed", "3|4" = "dotted")) +
   labs(title = "Szenario 1: Cutpoints aus den beobachteten Verteilungen",
        x = expression(theta ~ "(Offenheit)"), y = "Dichte") +
   theme_classic(base_size = 11) +
@@ -208,10 +210,13 @@ th <- seq(-3.5, 3.5, length.out = 500)
 dens2 <- data.frame(theta = th, d = dnorm(th))
 cp2_long <- as.data.frame(t(cp2)) |>
   rownames_to_column("item") |>
-  pivot_longer(-item, names_to = "k", values_to = "cut")
+  pivot_longer(-item, names_to = "k", values_to = "cut") |>
+  mutate(Antwortrelation = factor(k, levels = c("1", "2", "3"), labels = c("1|2", "2|3", "3|4")))
 ggplot(dens2, aes(theta, d)) +
   geom_area(fill = "grey85") +
-  geom_vline(data = cp2_long, aes(xintercept = cut), colour = "#b02a37", linewidth = 0.4) +
+  geom_vline(data = cp2_long, aes(xintercept = cut, colour = Antwortrelation, linetype = Antwortrelation), linewidth = 0.6) +
+  scale_colour_manual(values = c("1|2" = "#0072B2", "2|3" = "#E69F00", "3|4" = "#009E73")) +
+  scale_linetype_manual(values = c("1|2" = "solid", "2|3" = "dashed", "3|4" = "dotted")) +
   labs(title = "Szenario 2: Cutpoints der Items",
        x = expression(theta ~ "(Offenheit)"), y = "Dichte") +
   theme_classic(base_size = 11) +
