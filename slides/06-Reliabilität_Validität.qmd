@@ -1,0 +1,386 @@
+---
+title: "Gute Unterschiede: Reliabilität & Validität"
+slide-level: 2   # <— hier trennt Quarto an "##"
+lightbox: true
+css: global.css
+format: 
+  revealjs:
+    fig-format: svg
+    fig-width: 16
+    fig-asp: 0.618
+    out-width: "70%"
+    fig-align: center
+    auto-stretch: false
+    theme: style.scss
+    margin: 0.01
+    slideNumber: true
+    mermaid: 
+      theme: neutral
+      look: classic
+      layout: elk
+editor: source
+bibliography: grundlagen.bib
+bibliographystyle: apa
+tbl-cap-location: bottom
+execute: 
+  echo: false
+  cache: true
+  message: false
+  warning: false
+---
+
+## Es könnt' vieles so einfach sein (isses aber nicht...) {.smaller}
+
+Eine perfekte Messung ordnet einer (wahren) Ausprägung einer Eigenschaft ein-eindeutig einen (Zahlen)Wert zu. Die gleiche Ausprägung der Eigenschaft von verschiedenen Personen bei einem Messzeitpunkt oder von der gleichen Person über verschiedene Messzeitpunkte würde bei einer perfekten Messung den identischen Zahlenwert erhalten.
+
+In der Praxis ist es jederzeit möglich, dass
+
+1.  eine Messung unterschiedliche Ergebnisse bei gleicher Ausprägung einer Eigenschaft liefert, weil die Messung durch starke, aber **zufällige** Störfaktoren beeinflusst wird (= Problem der Reliabilität).
+
+2.  eine Messung nur in Teilen/gar nicht das misst, was sie messen soll und/oder **systematische** Einflüsse als Störfaktoren auftreten (= Problem der Validität).
+
+## Lügendetektoren: reliabel und valide? {.midi}
+
+Ein Lügendetektor (Polygraph) misst gleichzeitig Herzfrequenz, Blutdruck, Atmung, Schwitzen und Hautleitfähigkeit. Die Annahme: Wer lügt, gerät unter Stress und zeigt deshalb andere Werte als jemand, der die Wahrheit sagt.
+
+**Reliabilität:** Würde dieselbe Person auf dieselbe Frage zweimal getestet (ohne das ihr das bewusst ist!), kämen dieselben Werte heraus? Nervosität, Tagesform und Erwartungen schwanken von Test zu Test.
+
+**Validität:** Misst das Gerät tatsächlich Lügen? Es misst vor allem Erregung. Wer unschuldig verdächtigt wird und deshalb aufgeregt ist, zeigt ähnliche Werte wie ein Lügner.
+
+
+## Polygraph und Comparison-Question-Technik {.smaller}
+
+Die am häufigsten eingesetzte Form der Befragung mit einem Polygraphen ist die Comparison-Question-Technik (CQT). Sie vergleicht die Reaktionen auf drei Fragetypen, die vorab abgesprochen werden:
+
+- Neutrale Fragen, die alle wahrheitsgemäß beantworten sollen (z.B. "Wie heißen Sie?")
+- Kontrollfragen, die fast alle verneinen müssen oder schwer beantworten können (z.B. "Haben Sie jemals ein politisches Manifest verfasst?")
+- Relevante Fragen zur Tat (z.B. "Wo waren Sie am Sonntag Abend?")
+
+Das Problem: Die körperliche Erregung ist nicht eindeutig auf Lügen zurückzuführen. Auch die Angst vor dem Verdacht erzeugt sie, sodass Unschuldige bei relevanten Fragen auffällig reagieren können.
+
+ @brennenLieDetectionWhat2023 schätzen eine "korrekte Identifikation" bei 70%. Die Quote der "falschen Identifikation" sei jedoch nach wie vor unklar. 
+
+
+
+## Was ist ein Störfaktor? {.smaller}
+Ohne Anspruch auf Vollständigkeit! 
+
+| Unsystematisch                                                               	| Systematisch                                                	|
+|------------------------------------------------------------------------------	|-------------------------------------------------------------	|
+| Erinnerungsfehler                                                            	| Soziale Erwünschtheit                                       	|
+| (unbewusst) falsche Angaben                                                  	| Zwischenzeitliches Geschehen während der Datenerhebung      	|
+| Missverständnisse                                                            	| Auf- und Abrundungen von Angaben                            	|
+| Reaktionen müssen (unsystematisch) and die Reaktionsvorgabe angepasst werden 	| Reifungs- und Lernprozesse über den Verlauf der Beobachtung 	|
+| Protokollierungsfehler                                                       	| Langeweile, negative Emotionen gegenüber der Erhebung       	|
+| Einflüsse von Tages-/Jahreszeiten                                            	| Interviewereffekte                                          	|
+|                                                                              	| kulturell unterschiedliche Bedeutungen von Konzepten        	|
+|                                                                              	| Reaktionsvorgaben passen nicht zum Reaktionswunsch          	|
+
+
+# Reliabilität
+
+## Überall Fehler {.midi}
+
+::::: {.columns}
+
+:::: {.column width="30%"}
+![](images/faktor-beabachtung-error-auspr.svg){width=100%}
+::::
+
+:::: {.column width="70%"}
+Reminder:  Das Messergebnis $y_i$ (= Beobachteter Wert der Variable $Y$ einer Untersuchungseinheit $i$) wird mindestens von zwei Komponenten bestimmt:
+
+1.  die (wahre) Ausprägung $\tau$ (sprich: tau) eines Merkmals $\theta$ (sprich: theta)  sowie
+
+2.  einem Störfaktor $\epsilon$ (sprich: epsilon).
+
+Wenn sich beide Komponenten *additiv* verhalten, gilt: $y_i = \tau_i + \epsilon_i$
+::::
+
+:::::
+
+
+## Reliabilität - systematische und unsystematische Variation {.small}
+
+Wenn wir Untersuchungseinheiten mehrfach testen oder verschiedene Untersuchungseinheiten mit gleichen Ausprägungen testen, müssen wir praktischerweise davon ausgehen, dass die Messergebnisse ($y_i$) über die verschiedenen Messungen *variieren*.
+
+- Diese Variation - oder auch: Varianz - kürzen wir mit $()$ ab.
+
+- Die Varianz der Messergebnisse einer Eigenschaft $Y$ ist daher $Var(y)$.
+
+- Die Varianz der zugrunde liegenden Ausprägungen ist $Var(\tau)$. Diese Varianz ist die durch die Eigenschaft systematisch bedingte Unterschiedlichkeit unserer Messergebnisse.
+
+- Die Varianz der Störfaktoren ist $Var(\epsilon)$. Wir gehen (zunächst) davon aus, dass diese Störfaktoren *zufällig* sind und die damit verbundene Varianz daher unsystematisch mit den Messergebnissen verbunden ist.
+
+## Varianzberechnung Schritt 1: Mittelwert
+
+<iframe src="https://shiny-appserver.org/tangle/mittelwert/" width="100%" height="560" style="border:0;">
+
+</iframe>
+
+
+## Varianzberechnung Schritt 2: Differenzen zum Mittelwert
+
+<iframe src="https://shiny-appserver.org/tangle/varianz/" width="100%" height="560" style="border:0;">
+
+</iframe>
+
+
+## Reliabilität = Verhältnis von systematischer und unsystematischer Variation {.smaller}
+
+Wir können die Reliabilität einer Messung $Rel()$ definieren als den relativen Anteil Unterschiedlichkeit der Ausprägungen (in der Population) an der Varianz der beobachteten Messergebnisse. Wenn die Ausprägungen $\tau$ einer Eigenschaft $\theta$ stark variieren, sollten auch unsere Messergebnisse $y$ stark variieren. Untersuchungseinheiten mit gleichen Ausprägungen $\tau$ sollten bei (wiederholten) Messungen nur eine kleine Varianz der Messergebnisse aufweisen.
+
+$$Rel(y) = \frac{Var(\tau)}{Var(y)}$$
+
+Da die Reliabilität ein relativer Anteil ist, liegt ihr Wertebereich stets zwischen 0 und 1.
+
+## Reliabilität = Verhältnis von systematischer und unsystematischer Variation {.smaller}
+
+Da wir davon ausgehen, dass sich die Messergebnisse additiv aus $\tau$ und $\epsilon$ zusammensetzen, können wir die Gleichung umschreiben zu:
+
+$$Rel(y) = \frac{Var(\tau)}{Var(\tau) + Var(\epsilon)}$$
+
+Ist der Störfaktor groß, ist die Reliabilität der Messung klein. Reliabilität ist daher in Maß für die *Zuverlässigkeit* von Messungen. Ist die Messung stark beeinflusst von zufälligen Schwankungen der Reaktion oder der Zustände der Untersuchungseinheiten, ist sie nicht reliabel.
+
+## Gemeinsame Varianz (Covarianz) {.smaller}
+
+Wenn Reaktionen auf Items systematisch durch die zugrunde liegende Ausprägung $\tau$ und nur *unsystematisch* und *in geringem Maße* durch Störfaktoren hervorgerufen wird, müssen die Messergebnisse der einzelnen Items in systematischen Zusammenhang stehen. Dies bezeichnen wir ab sofort als *Covarianz* und kürzen sie mit $Cov()$ ab.
+
+Wir interessieren uns für mehrere Fälle: 
+
+| Abkürzung | Bedeutung |
+|--------------|----------------|
+|$Cov(y_i, \epsilon_i)$ | gemeinsame Variation von Messergebniss und Messfehler zu einem Messzeitpunkt  |
+|$Cov(y_{i1}, y_{i2})$ | gemeinsame Variation von Messergebnissen einer Person über mehrere Messungen |
+|$Cov(\epsilon_{i1}, \epsilon_{i2})$ | gemeinsame Variation von Messfehlern einer Person über mehrere Messungen |
+|$Cov(y_a, y_b)$ | gemeinsame Variation von zwei voneinander unabhängigen Messergebnissen |
+|$Cov(\epsilon_a, \epsilon_b)$ | gemeinsame Variation von zwei voneinander unabhängigen Messergebnissen |
+
+## Kovarianz berechnen {.smaller}
+
+<iframe src="https://shiny-appserver.org/tangle/kovarianz/" width="100%" height="560" style="border:0;">
+
+</iframe>
+
+## Fall 1: Störfaktoren bei Einfachmessungen {.midi}
+
+Wird eine Ausprägung durch *ein* Item gemessen, erhält jede Untersuchungseinheit genau einen Messwert $y_i = \tau_i + \epsilon_i$.
+
+Wir beobachten nur die Summe beider Komponenten. Es gibt zudem keine Covarianz zwischen Items, aus der wir einen systematischen Zusammenhang ablesen könnten. Die Reliabilität lässt sich aus dieser einen Messung daher nicht bestimmen.
+
+Bsp: "Wie zufrieden sind Sie insgesamt mit Ihrem Leben?"; "Fühlen Sie sich öfters einsam?"
+
+## Fall 1: Möglichkeiten Reliabilität zu testen 
+
+1.  Einfache Messwiederholung (Re-Test Korrelation)
+
+    - Personen erhalten zu zwei (oder mehr) Messzeitpunkten das gleiche Messinstrument. Ist die Messung reliabel (und die Eigenschaft wenig variabel über die Zeit!), sollten zwischen den Messungen stark vergleichbare Ergebnisse erhalten werden.
+
+2.  Parallel-Test
+
+    - Leicht unterschiedliche Varianten eines Items werden parallel eingesetzt. Sind die Störfaktoren klein und unsystematisch, sollten stark vergleichbare Messergebnisse vorliegen.
+
+
+## Fall 1: Reliabilität über eine zweite Messung {.smaller}
+
+Messen wir dieselbe Ausprägung ein zweites Mal (Re-Test oder Parallel-Test), entstehen zwei Messwerte:
+
+$$y_1 = \tau + \epsilon_1 \quad \text{und} \quad y_2 = \tau + \epsilon_2$$
+
+Sind $\epsilon_1$ und $\epsilon_2$ zufällig und (perfekt) unabhängig voneinander, gilt $Cov(y_1, y_2) = Var(\tau)$ sowie $\epsilon_1 - \epsilon_2 = 0$. Mit $Var(y) = Var(\tau) + Var(\epsilon)$ folgt bei gleicher Varianz beider Messungen:
+
+$$Rel(y) = \frac{Cov(y_1, y_2)}{Var(y)} \approx Cor(y_1, y_2) \,  \widehat{=} \, \underbrace{r_{y_1, y_2}}_{\text{Pearsons r}} $$
+Die Korrelation zwischen den beiden Messungen ist also ein Maß für die Reliabilität. 
+
+
+## Pearsons r berechnen {.smaller}
+
+<iframe src="https://shiny-appserver.org/tangle/pearson/" width="100%" height="560" style="border:0;">
+
+</iframe>
+
+## Fall 2: Störfaktoren bei Mehrfachmessungen
+
+::::: {.columns}
+:::: {.column width="30%"}
+![](images/faktor-multi-item.svg)
+::::
+
+:::: {.column width="70%"}
+- Messen wir *eine* Ausprägung einer Untersuchungseinheit durch mehrere Items, ist dies eine Form der Messwiederholung. 
+- Jede Reaktion ist daher ein eigener Messwert $y_{ki}$, der durch die Ausprägung $\tau_i$ der Eigenschaft $\theta$ sowie Item- und Personen-spezifische Störfaktoren $\epsilon_{ki}$ gebildet wird.
+ 
+::::
+:::::
+
+## Covarianz von Items bei Mehrfachmessungen {.smaller}
+
+::::: {.columns}
+:::: {.column width="30%"}
+![](images/faktor-multi-item.svg){width=100%}
+::::
+
+:::: {.column width="70%"}
+Eine reliable Skalierung mit mehreren Items basiert daher auf einem sehr hohen Anteil von systematischer Covarianz zwischen den Reaktionen auf Items.
+
+Wir gehen im links dargestellten Model davon aus, dass es keine Covarianz zwischen den Störfaktoren gibt.
+
+Eine Skala ist wenig reliabel, wenn einzelne oder mehrere Items ein hohes Maß an unsystematischer Varianz in die Messung einführen. In diesem Fall würden wir vielen Untersuchungseinheiten mit gleicher Ausprägung eines Merkmals unterschiedliche Messergebnisse zuweisen.
+::::
+:::::
+
+## Möglichkeiten bei Mehrfachmessungen {.midi}
+
+1.  Split-Half Korrelation: Die Menge aller Items wird in zwei Hälften geteilt. Wenn die Skalierung reliabel ist, müssten die beiden Hälften untereinader und in Bezug auf die gesamte Skalierung ähnliche Ergebnisse liefern.
+
+2.  interne Konsistenz: Wenn (!!) die Reaktion auf Items nur durch einen Faktor / eine Dimension hervorgerufen werden und die Störfaktoren voneinander unabhängig und klein sind, ist die Varianz der Skalenwerte in hohem Maße durch die Varianz über alle Itemreaktionen zu erklären. Befragte reagieren daher wiederholt systematisch (=konsistent) auf die Items und nicht in hohem Maße unsystematisch.
+
+##  Berechnung der internen Konsistenz bei Mehrfachmessungen {.midi}
+
+Interne Konsistenz lässt sich feststellen, wenn die Antworten auf die verschiedenen Items miteinander korrelieren. Die Maßzahl $\rho_{T}$ ist dafür ein Maß [^1], das auch als Maß der internen Konsitenz bezeichnet wird.
+
+$$ \rho_{T} = \frac{N\cdot \bar{r}}{1 + (N-1)\cdot \bar{r}} $$
+
+$N$ ist dabei die `Anzahl der benutzten Items` und $\bar{r}$ ist die durschschnittliche Korrelation aller Items untereinander.
+
+Als Faustregel (!!!) gilt: Eine Skala ist ab 0.7 intern konsistent. 
+
+[^1]: Alternative Bezeichnungen: tau-äquivalente Reliabilität oder Cronbachs Alpha. 
+
+## Reliabilität der Verspieltheitsskala {.smaller}
+
+Die OLIW-Verspieltheitsskala misst Verspieltheit im Erwachsenenalter mit 28 Items in vier Dimensionen. Jede Dimension wird über mehrere Items erfasst. @proyer2017 berechnete die interne Konsistenz pro Dimensionen über zwei unabhängige Stichproben:
+
+| Dimension | Stichprobe 1 | Stichprobe 2 |
+|---|---|---|
+| soziale Verspieltheit | 0.66 | 0.73 |
+| Unbeschwertheit | 0.79 | 0.76 |
+| Intellektuelle Verspieltheit | 0.68 | 0.69 |
+| Extravaganz | 0.78 | 0.78 |
+
+Darüber hinaus führte er eine Test-Wiederholung durch. Nach einer Woche und nach bis drei Monaten lagen die Retest-Korrelationen zwischen 0.67 und 0.87. 
+
+
+# Validität
+
+
+## Validität {.midi}
+
+Ein Merkmal wird valide gemessen, wenn das Messinstrument tatsächlich das Merkmal misst -- und nicht *systematisch* etwas anderes als man möchte.
+
+Im Unterschied zur Reliabilität beziehen sich Probleme der Validität auf *systematische* Fehler bei der Messung. Theoretisch kann ein Messinstrument sehr reliabel aber nicht valide sein. Wir können zum Beispiel systematisch eine Subdimension bei der Messung nicht einbeziehen, die anderen Subdimensionen eines Merkmals aber sehr reliabel messen.
+
+## Systematische Störungen von Messungen {.midi}
+
+::::: {.columns}
+:::: {.column width="30%"}
+![](images/faktor-validität.svg){width=100%}
+::::
+
+:::: {.column width="70%"}
+**Problem 1: Ein Teil der Messung bezieht sich systematisch auf einen anderen Faktor.**
+
+Im linken Modell soll $F_1$ mit vier Items gemessen werden. Reaktionen auf $I_4$ werden aber systematisch von einem anderen Faktor $F_2$ verursacht, der mit $F_1$ korreliert ist. Nur deshalb besteht auch eine Korrelation zwischen $I_4$ und $F_1$.
+
+Bsp: Wir wollen Leistungsfähigkeit u.a. durch schulische Hausaufgaben messen und messen dadurch systematisch auch den Einfluss des elterlichen Umfelds.
+::::
+:::::
+
+
+## Systematische Störungen von Messungen {.midi}
+
+::::: {.columns}
+:::: {.column width="30%"}
+![](images/faktor-validität.svg){width=100%}
+::::
+
+:::: {.column width="70%"}
+**Problem 2: Die Störfaktoren sind nicht zufällig.**
+
+Wir haben bisher angenommen, dass die Störfaktoren zufällig sind. Allerdings können diese auch systematisch sein. Im Modell werden die Störfaktoren von $I_2$ und $I_3$ von einem (nicht erfassten) Faktor $F_3$ beeinflusst. Da die beiden Störfaktoren systematisch von der gleichen Eigenschaft beeinflusst werden, sind diese auch nicht mehr voneinander unabhängig, sondern miteinander korreliert.
+
+::::
+:::::
+
+
+## Arten von Validität
+
+In der Literatur werden verschiedene Formen von Validität diskutiert, die im Kern verschiedene Facetten der **Gültigkeit** der wissenschaftlichen Untersuchung darstellen.
+
+Historisch wurden viele verschiedene Formen von Validiät eingeführt. Mittlerweile werden für Messungen vor allem zwei Formen verwendet:
+
+1.  Konstruktvalidität
+
+2.  Kriteriumsvalidität
+
+
+## Konstruktvalidität
+
+Wurden alle Dimensionen des Merkmals gemessen oder weniger oder Dimensionen, die nicht zum Merkmal gehören?
+
+- Diese Frage können Sie nur dann sinnvoll beantworten, wenn Sie vorher eine klare Konzeptspezifikation durchgeführt haben und es damit auch von anderen Konzepte, die potentiell in Zusammenhang mit Ihrem Konzept stehen könnten, abgegrenzt haben.
+
+- Typischerweise diskutieren Forschende bei der Konstruktvalidität die Fragen, ob ein Konstrukt uni- oder mehrdimensional ist oder ob man eine Subdimension vergessen hat.
+
+
+## Kriteriumsvalidität
+
+Steht das gemessene Konstrukt empirisch in erwarteten Zusammenhängen zu anderen Konstrukten?
+
+- Bei dieser Form von Validität geht es darum, ob ein Konstrukt
+
+  - in Zusammenhang mit Konstrukten steht, mit denen es bekanntermaßen einen Zusammenhang bildet (Verspieltheit $\leftrightarrow$ Neugier).
+
+  - in Zusammenhang mit Konstrukten steht, die theoretisch erwartet werden aber empirisch nicht erforscht sind (Verspieltheit $\rightarrow$ Art der KI-Nutzung).
+
+  - *nicht* oder nur in begrenztem Maß in Zusammenhang mit Konzepten steht, die etwas anderes messen (Verspieltheit $\not\leftrightarrow$ Empathie).
+
+
+## Verspieltheitsskala: Faktorstruktur {.midi}
+
+![Abbildung für das deutsche Sample nach: @rubinsteinAnalysisHebrewTranslation2023](images/verspieltheit-faktormodell.svg)
+
+
+## Verspieltheitsskala: Konvergenz {.smaller}
+
+Korrelationen der OLIW-Dimensionen mit zwei bestehenden Verspieltheitsskalen: Short Measure for Adult Playfulness (SMAP); Adult Playfulness Scale (APS)
+
+| Skala / Subskala | Intellectual | Lighthearted | Other-directed | Whimsical |
+|---|---|---|---|---|
+| SMAP | 0.50 | 0.49 | 0.64 | 0.45 |
+| APS: Spontaneous | 0.41 | 0.67 | 0.48 | 0.43 |
+| APS: Expressive | 0.26 | 0.41 | 0.47 | 0.31 |
+| APS: Fun | 0.39 | 0.40 | 0.52 | 0.18 |
+| APS: Creative | 0.44 | 0.30 | 0.36 | 0.42 |
+| APS: Silly | 0.27 | 0.44 | 0.48 | 0.33 |
+: {.smaller .hover .stripped}
+
+
+## Verspieltheitsskala: Abgrenzung zu den Big Five {.smaller}
+
+Partialkorrelationen der OLIW-Facetten mit den [Big-Five-Dimensionen](05-Skalierung.html##neurotizismus_in_den_big_five)
+
+| Dimension | Extraversion | Verträglichkeit | Gewissenhaftigkeit | Neurotizismus | Offenheit |
+|---|---|---|---|---|---|
+| Other-directed | 0.42 | 0.11 | −0.07 | 0.18 | 0.30 |
+| Lighthearted | 0.25 | 0.09 | −0.41 | 0.34 | 0.27|
+| Intellectual | 0.20 | 0.10 | −0.08 | 0.30 | 0.4 |
+| Whimsical | 0.12 | −0.05 | −0.17 | 0.08 | 0.50 |
+: {.smaller .hover .stripped}
+
+## Verspieltheitsskala: Fremdurteil {.midi}
+
+Selbstratings (N = 226) wurden mit Fremdratings von nahestehenden Personen korreliert (17.9 % Partner:innen, 4.5 % Geschwister, 13.4 % enge Freund:innen):
+
+| Selbst \ Fremd | Other-directed | Lighthearted | Intellectual | Whimsical |
+|---|---|---|---|---|
+| Other-directed | **0.44** | 0.13 | 0.08 | 0.04 |
+| Lighthearted | 0.18 | **0.49** | 0.23 | 0.11 |
+| Intellectual | 0.24 | 0.36 | **0.44** | 0.21 |
+| Whimsical | 0.10 | 0.25 | 0.24 | **0.57** |
+: {.smaller .hover .stripped}
+
+## Literatur
+
+::: {.refs} 
+:::

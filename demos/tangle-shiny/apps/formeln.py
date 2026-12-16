@@ -15,13 +15,30 @@ COL = {
     "one": "#6f5cbd",   # Gewichte 1/n und 1/(n-1)
     "sum": "#a23b78",   # Summenzeichen
     "var": "#7a5c00",   # Varianz s²
-    "sd": "#c0392b",    # Standardabweichung s
+    "sd": "#c0392b",    # Standardabweichung σ̂
+    "cov": "#2e7d32",   # Kovarianz σ̂_xy
+    "r": "#6a1b9a",     # Pearsons r̂
+    "yi": "#00838f",    # Wert y_i der zweiten Variable
 }
 
 STYLE = """
 /* Genug Platz oben für mehrzeilige Erläuterungen, sonst werden sie abgeschnitten. */
 .latex-tangle__stage {
   padding-top: 130px !important;
+}
+/* Formelfläche nahezu über die ganze Kachel. */
+.latex-tangle, .latex-tangle__stage {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#formel, #formel > div {
+  width: 100%;
+}
+.latex-tangle__stage {
+  min-height: 360px;
+}
+.latex-tangle .katex {
+  font-size: 1.35em;
 }
 .latex-tangle__label {
   max-width: min(300px, 70%);
@@ -43,6 +60,18 @@ STYLE = """
 
 def style_tag():
     return ui.tags.style(STYLE)
+
+
+def link_footer(name):
+    """Link unter der Karte, der die App in einem neuen Tab öffnet."""
+    return ui.card_footer(
+        ui.a(
+            "In neuem Tab öffnen",
+            href=f"https://shiny-appserver.org/tangle/{name}/",
+            target="_blank",
+        ),
+        class_="text-end",
+    )
 
 
 def inputs_ui():
@@ -115,14 +144,14 @@ def var_widget(xs):
     devs = " + ".join(f"({num(x)} - {num(m)})^{{2}}" for x in xs)
     latex = (
         r"\begin{aligned}"
-        r"\note{var}{s^2} &= \frac{\note{gewicht}{1}}{\note{nm1}{n-1}}"
+        r"\note{var}{\hat{\sigma}^2} &= \frac{\note{gewicht}{1}}{\note{nm1}{n-1}}"
         r" \sum_{i=1}^{6} (\note{xi}{x_i} - \note{xbar}{\bar{x}})^{2} \\"
         + rf" &= \frac{{{devs}}}{{{n1}}} \\"
         + r" &= \note{res}{\tangle{var}}"
         r"\end{aligned}"
     )
     notes = {
-        "var": note(r"**Varianz** $s^2$: mittlere quadrierte Abweichung vom Mittelwert", COL["var"]),
+        "var": note(r"**Varianz** $\hat{\sigma}^2$: mittlere quadrierte Abweichung vom Mittelwert", COL["var"]),
         "gewicht": note(r"Gewicht $\frac{1}{n-1}$: Stichprobenvarianz mit $n-1$ im Nenner", COL["one"]),
         "nm1": note(
             f"Freiheitsgrade: $n - 1 = {n1}$, weil der Mittelwert aus den Daten geschätzt wird",
@@ -145,15 +174,15 @@ def sd_widget(xs):
     v = xs.var(ddof=1)
     s = np.sqrt(v)
     latex = (
-        r"\note{sdname}{s} = \sqrt{\note{var}{\tangle{var}}}"
+        r"\note{sdname}{\hat{\sigma}} = \sqrt{\note{var}{\tangle{var}}}"
         r" = \note{res}{\tangle{sd}}"
     )
     notes = {
         "sdname": note(
-            r"**Standardabweichung** $s$: Wurzel aus der Varianz, in derselben Einheit wie die Daten",
+            r"**Standardabweichung** $\hat{\sigma}$: Wurzel aus der Varianz, in derselben Einheit wie die Daten",
             COL["sd"],
         ),
-        "var": note(r"**Varianz** $s^2$: Ergebnis der Varianz-Formel", COL["var"]),
+        "var": note(r"**Varianz** $\hat{\sigma}^2$: Ergebnis der Varianz-Formel", COL["var"]),
         "res": note("Ergebnis: die Standardabweichung der aktuellen Werte", COL["sd"]),
     }
     return TangleLatex(

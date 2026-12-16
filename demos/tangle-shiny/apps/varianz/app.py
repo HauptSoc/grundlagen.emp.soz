@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shiny import App, ui
 from shinywidgets import output_widget, render_widget
 
-from formeln import inputs_ui, style_tag, var_widget, werte
+from formeln import inputs_ui, link_footer, style_tag, var_widget, werte
 
 # Gewicht und Freiheitsgrade oben rechts in der Karte; ihre Pfeile entfallen,
 # das Hervorheben beim Überfahren der Formelteile bleibt erhalten.
@@ -31,7 +31,7 @@ app_ui = ui.page_fluid(
     style_tag(),
     ui.tags.style(VAR_CSS),
     inputs_ui(),
-    ui.card(ui.card_header("Varianz"), output_widget("formel")),
+    ui.card(ui.card_header("Varianz"), output_widget("formel"), link_footer("varianz")),
 )
 
 

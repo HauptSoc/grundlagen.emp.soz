@@ -11,6 +11,11 @@ $presentation-font-size-root: 36px;
 $link-color: #75AADB;
 $code-block-font-size: 0.75em;
 
+// Überschriften circa 25 % kleiner als die Quarto-Standardwerte (2.5em / 1.6em / 1.3em)
+$presentation-h1-font-size: 1.875em;
+$presentation-h2-font-size: 1.2em;
+$presentation-h3-font-size: 0.975em;
+
 /*-- scss:rules --*/
 
 .reveal .custom-title {

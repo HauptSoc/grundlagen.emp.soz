@@ -6,12 +6,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shiny import App, ui
 from shinywidgets import output_widget, render_widget
 
-from formeln import inputs_ui, mean_widget, style_tag, werte
+from formeln import inputs_ui, link_footer, mean_widget, style_tag, werte
 
 app_ui = ui.page_fluid(
     style_tag(),
     inputs_ui(),
-    ui.card(ui.card_header("Mittelwert"), output_widget("formel")),
+    ui.card(ui.card_header("Mittelwert"), output_widget("formel"), link_footer("mittelwert")),
 )
 
 
