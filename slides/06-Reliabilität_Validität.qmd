@@ -104,7 +104,7 @@ Wenn sich beide Komponenten *additiv* verhalten, gilt: $y_i = \tau_i + \epsilon_
 
 Wenn wir Untersuchungseinheiten mehrfach testen oder verschiedene Untersuchungseinheiten mit gleichen Ausprägungen testen, müssen wir praktischerweise davon ausgehen, dass die Messergebnisse ($y_i$) über die verschiedenen Messungen *variieren*.
 
-- Diese Variation - oder auch: Varianz - kürzen wir mit $()$ ab.
+- Diese Variation - oder auch: Varianz - kürzen wir mit $Var()$ ab.
 
 - Die Varianz der Messergebnisse einer Eigenschaft $Y$ ist daher $Var(y)$.
 
