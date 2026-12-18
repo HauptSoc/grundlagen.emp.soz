@@ -1,0 +1,176 @@
+---
+title: "Übung: Validität und Reliabilität"
+author: "Andreas Haupt, Sophia Horn"
+format: 
+  html: 
+    self-contained: false
+    fontsize: 1em
+    mainfont: sans-serif
+    number-sections: true
+    number-depth: 2
+    table-of-contents: true
+    section-divs: true
+    code-block-bg: "#76b5c5"
+    highlight-style: monochrome
+    mermaid:
+      theme: neutral
+editor: source
+bibliography: grundlagen.bib
+execute: 
+  echo: false
+  warning: false
+  message: false
+---
+
+## Erfassung der Intensität von Mikroaggressionen (gegen Frauen) am Arbeitsplatz 
+
+Die folgende Tabelle enthält die 16 Items der Mikroaggression-Skala von @algnerYourePrettierWhen2022  in deutscher Fassung.
+
+| Dimension | Nr. | Item (deutsch) |
+|:--------------|:---:|:----------------------------------------------------------------------------------|
+| Invalidations | 1 | Es kommt vor, dass männliche Kollegen ein Meeting fortsetzen, nachdem die Frauen den Raum verlassen haben. |
+| Invalidations | 2 | Ich habe das Gefühl, dass man mir weniger zutraut, weil ich eine Frau bin. |
+| Invalidations | 3 | Frauen bekommen Komplimente für ihr Äußeres, Männer für ihre Arbeitsleistung. |
+| Invalidations | 4 | Andere nehmen an, dass sich Familiengründung negativ auf die Arbeitsleistung von Frauen auswirkt. |
+| Invalidations | 5 | Meine Durchsetzungskraft wird im beruflichen Kontext negativ bewertet. |
+| Invalidations | 6 | Man hat mir schon einmal zu verstehen gegeben, dass meine berufliche Leistung anders bewertet wird, als die von Männern. |
+| Invalidations | 7 | Ich habe das Gefühl, ständig meine berufliche Qualifikation beweisen zu müssen. |
+| Invalidations | 8 | Vorschläge werden eher akzeptiert, wenn sie von einem Mann geäußert werden. |
+| Insults | 9 | Manchmal bekomme ich Komplimente, die ich unangebracht empfinde. |
+| Insults | 10 | Unter meinen Kolleg*innen werden manchmal anzügliche Witze gegenüber Frauen gemacht. |
+| Insults | 11 | Es ist schon vorgekommen, dass Kolleg*innen meine Kleidung kommentierten. |
+| Insults | 12 | Ich wurde in meinem Arbeitsumfeld schon nach meinem Menstruationszyklus gefragt. |
+| Insults | 13 | Ich bin im beruflichen Kontext sexualisiert worden. |
+| Insults | 14 | Es kam schon vor, dass man mir an meinem Arbeitsplatz anzügliche Kosenamen gegeben hat. |
+| Insults | 15 | Mein Verhalten wurde schon einmal aufgrund meines Geschlechts scherzhaft nachgeahmt. |
+| Insults | 16 | Ich habe das Gefühl, dass mein Aussehen mehr für meinen beruflichen Erfolg verantwortlich ist, als meine Qualifikation. |
+
+: Items der MIMI-16 (Microinvalidations und Microinsults Scale), deutsche Fassung {#tbl-mimi16}
+
+## Reliabilität und Validität
+
+```{r}
+#| label: setup
+#| echo: false
+#| cache: true 
+
+mimi <- read.csv2("../resources/microaggression/mimi_study2.csv", fileEncoding = "UTF-8")
+
+# CSE2, CSE4, CSE6, CSE8, CSE10, CSE12 und TIS2 sind negativ gepolt
+rev_items <- c(paste0("CSE", c(2, 4, 6, 8, 10, 12)), "TIS2")
+mimi[rev_items] <- 6 - mimi[rev_items]
+
+# Skalenwerte als Mittelwerte der Items
+mimi$mi_total  <- rowMeans(mimi[paste0("mi", 1:16)])
+mimi$mi_inval  <- rowMeans(mimi[paste0("mi", 1:8)])
+mimi$mi_insult <- rowMeans(mimi[paste0("mi", 9:16)])
+mimi$uwes <- rowMeans(mimi[paste0("UWES", 1:9)])
+mimi$cse  <- rowMeans(mimi[paste0("CSE", 1:12)])
+mimi$oss  <- rowMeans(mimi[paste0("OSS", 1:6)])
+mimi$tis  <- rowMeans(mimi[paste0("TIS", 1:3)])
+
+# rho_T nach der Formel aus der Vorlesung
+rho_T <- function(items) {
+  R <- cor(items)
+  N <- ncol(items)
+  rbar <- mean(R[upper.tri(R)])
+  N * rbar / (1 + (N - 1) * rbar)
+}
+
+f2 <- function(x) sprintf("%.2f", x)
+```
+
+
+
+### Interne Konsistenz
+
+Die Tabelle trägt Werte für die interne Konsistenz der Itemreaktionen für die gesamte Skala und die beiden Dimensionen ab. Was sagen uns diese Zahlen? 
+
+```{r}
+#| label: res-1
+rho_res <- c(
+  Gesamtskala = rho_T(mimi[paste0("mi", 1:16)]),
+  Mikroinvalidationen = rho_T(mimi[paste0("mi", 1:8)]),
+  Mikroinsulten = rho_T(mimi[paste0("mi", 9:16)])
+)
+knitr::kable(data.frame(Skala = names(rho_res), rho_T = f2(rho_res)), row.names = FALSE,
+             caption = "Interne Konsistenz (rho_T) der MIMI-16")
+```
+
+
+
+### Split-Half
+
+Für einen weiteren Test wurden alle geraden und ungeraden Items miteinander korreliert und alle Items von 1-8 zund 9-16 miteinander korreliert. Was sagen uns diese Werte? Was sagen uns die Unterschiede der Ergebnisse? 
+
+```{r}
+#| label: res-2
+sh_odd_even <- cor(rowSums(mimi[paste0("mi", seq(1, 15, 2))]), rowSums(mimi[paste0("mi", seq(2, 16, 2))]))
+sh_first_last <- cor(rowSums(mimi[paste0("mi", 1:8)]), rowSums(mimi[paste0("mi", 9:16)]))
+knitr::kable(data.frame(Aufteilung = c("ungerade gegen gerade Items", "Items 1 bis 8 gegen Items 9 bis 16"),
+                        r = f2(c(sh_odd_even, sh_first_last))), row.names = FALSE,
+             caption = "Split-Half-Korrelationen der Summenwerte")
+```
+
+
+### Itemanalyse
+Die Abbildung zeigt die Korrelation jedes Items mit der Summe aller Werte aller anderen 15 Items. Welche Items fallen auf und was sagt uns das? 
+```{r}
+#| label: res-3
+items <- paste0("mi", 1:16)
+it <- sapply(items, function(i) cor(mimi[[i]], rowSums(mimi[items]) - mimi[[i]]))
+```
+
+![Korrigierte Item-Skala-Korrelationen der 16 MIMI-16-Items (Studie 2)](../slides/images/mimi-itemanalyse.svg){#fig-itemanalyse}
+
+### Dimensionalität
+
+Bestehen Mikroaggressionen (am Arbeitsplatz) aus zwei Dimensionen oder mehr oder weniger? Was sagen die Korrelationen 
+
+- zwischen den Dimensionen, 
+- der Items innerhalb der Dimensionen ,
+- der Items der Dimension *A* mit den latenten Werten der Dimension *B* 
+
+aus? 
+
+```{r}
+#| label: res-4
+r_mat <- cor(mimi[paste0("mi", 1:16)])
+dim_res <- c(
+  "Korrelation der Subskalen" = cor(mimi$mi_inval, mimi$mi_insult),
+  "mittlere r innerhalb Mikroinvalidationen" = mean(r_mat[1:8, 1:8][upper.tri(r_mat[1:8, 1:8])]),
+  "mittlere r innerhalb Mikroinsulten" = mean(r_mat[9:16, 9:16][upper.tri(r_mat[9:16, 9:16])]),
+  "mittlere r zwischen den Subskalen" = mean(r_mat[1:8, 9:16])
+)
+```
+
+![Korrelationen innerhalb und zwischen den Subskalen der MIMI-16 (Studie 2)](../slides/images/mimi-dimensionalitaet.svg){#fig-dimensionalitaet}
+
+
+### Kriteriumsvalidität
+
+In der folgenden Tabelle werden die latenten Ausprägungen der Intensität von Mikroaggressionen mit anderen Merkmalen korreliert. Stehen die Werte in erwartbarem Zusammenhang? 
+
+```{r}
+#| label: res-5
+crit <- c(
+  Arbeitszufriedenheit = "jsat3",
+  Engagement = "uwes",
+  Kernselbstbewertung = "cse",
+  Selbstwirksamkeit = "oss",
+  Kuendigungsabsicht = "tis"
+)
+crit_res <- sapply(crit, function(v) c(
+  Gesamt = cor(mimi$mi_total, mimi[[v]]),
+  Mikroinvalidationen = cor(mimi$mi_inval, mimi[[v]]),
+  Mikroinsulten = cor(mimi$mi_insult, mimi[[v]])
+))
+crit_t <- t(crit_res)
+crit_tab <- data.frame(Kriterium = rownames(crit_t), lapply(as.data.frame(crit_t), f2), check.names = FALSE)
+knitr::kable(crit_tab, row.names = FALSE, caption = "Pearson-Korrelationen mit Kriterien")
+```
+
+
+## Frohe Weihnachten!
+
+Entwickeln Sie eine geschlechterneutrale Skala für Mikroaggressionen im familären Kontext. Beschränken Sie sich auf je drei Items für Mikroinvalidationen und Mikroinsulten. Lassen Sie uns diese Items per Mail zukommen! 

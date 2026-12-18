@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="28" font-size="16" fill="#333" font-weight="bold">Korrigierte Item-Skala-Korrelationen (MIMI-16, Studie 2)</text>
+<text x="140" y="63" text-anchor="end" font-size="13" fill="#333">Item 1</text>
+<rect x="150" y="50" width="475.5" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="631.5" y="63" font-size="13" fill="#333">.68</text>
+<text x="140" y="88" text-anchor="end" font-size="13" fill="#333">Item 2</text>
+<rect x="150" y="75" width="502.1" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="658.1" y="88" font-size="13" fill="#333">.72</text>
+<text x="140" y="113" text-anchor="end" font-size="13" fill="#333">Item 3</text>
+<rect x="150" y="100" width="459.2" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="615.2" y="113" font-size="13" fill="#333">.66</text>
+<text x="140" y="138" text-anchor="end" font-size="13" fill="#333">Item 4</text>
+<rect x="150" y="125" width="385.0" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="541.0" y="138" font-size="13" fill="#333">.55</text>
+<text x="140" y="163" text-anchor="end" font-size="13" fill="#333">Item 5</text>
+<rect x="150" y="150" width="460.2" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="616.2" y="163" font-size="13" fill="#333">.66</text>
+<text x="140" y="188" text-anchor="end" font-size="13" fill="#333">Item 6</text>
+<rect x="150" y="175" width="440.6" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="596.6" y="188" font-size="13" fill="#333">.63</text>
+<text x="140" y="213" text-anchor="end" font-size="13" fill="#333">Item 7</text>
+<rect x="150" y="200" width="445.6" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="601.6" y="213" font-size="13" fill="#333">.64</text>
+<text x="140" y="238" text-anchor="end" font-size="13" fill="#333">Item 8</text>
+<rect x="150" y="225" width="336.3" height="18" rx="3" fill="#eeeeee" stroke="#999" stroke-width="1"/>
+<text x="492.3" y="238" font-size="13" fill="#333">.48</text>
+<text x="140" y="263" text-anchor="end" font-size="13" fill="#333">Item 9</text>
+<rect x="150" y="250" width="343.7" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="499.7" y="263" font-size="13" fill="#333">.49</text>
+<text x="140" y="288" text-anchor="end" font-size="13" fill="#333">Item 10</text>
+<rect x="150" y="275" width="444.8" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="600.8" y="288" font-size="13" fill="#333">.64</text>
+<text x="140" y="313" text-anchor="end" font-size="13" fill="#333">Item 11</text>
+<rect x="150" y="300" width="336.8" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="492.8" y="313" font-size="13" fill="#333">.48</text>
+<text x="140" y="338" text-anchor="end" font-size="13" fill="#333">Item 12</text>
+<rect x="150" y="325" width="270.3" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="426.3" y="338" font-size="13" fill="#333">.39</text>
+<text x="140" y="363" text-anchor="end" font-size="13" fill="#333">Item 13</text>
+<rect x="150" y="350" width="443.0" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="599.0" y="363" font-size="13" fill="#333">.63</text>
+<text x="140" y="388" text-anchor="end" font-size="13" fill="#333">Item 14</text>
+<rect x="150" y="375" width="471.1" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="627.1" y="388" font-size="13" fill="#333">.67</text>
+<text x="140" y="413" text-anchor="end" font-size="13" fill="#333">Item 15</text>
+<rect x="150" y="400" width="406.6" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="562.6" y="413" font-size="13" fill="#333">.58</text>
+<text x="140" y="438" text-anchor="end" font-size="13" fill="#333">Item 16</text>
+<rect x="150" y="425" width="366.1" height="18" rx="3" fill="#d9d9d9" stroke="#999" stroke-width="1"/>
+<text x="522.1" y="438" font-size="13" fill="#333">.52</text>
+<line x1="500" y1="48" x2="500" y2="450" stroke="#555" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="500" y="466" text-anchor="middle" font-size="13" fill="#555">.50</text>
+<rect x="20" y="480" width="14" height="14" rx="3" fill="#eeeeee" stroke="#999"/>
+<text x="40" y="492" font-size="13" fill="#333">Mikroinvalidationen (Items 1 bis 8)</text>
+<rect x="300" y="480" width="14" height="14" rx="3" fill="#d9d9d9" stroke="#999"/>
+<text x="320" y="492" font-size="13" fill="#333">Mikroinsulten (Items 9 bis 16)</text>
+<text x="20" y="522" font-size="13" fill="#555">Balken: Korrelation jedes Items mit der Summe der übrigen 15 Items.</text>
+</svg>
